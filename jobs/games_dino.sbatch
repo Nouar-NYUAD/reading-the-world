@@ -25,13 +25,14 @@ S=${SEED:-0}; SX=$([ $S = 0 ] || echo _seed$S)
 SNAP=".code_${SLURM_JOB_ID}"; mkdir -p "$SNAP"; cp lunar/*.py "$SNAP"/
 case $GAME in ll_common) EV=2;; rc_common) EV=4;; bic_common) EV=2;; esac
 WM=$([ $S = 0 ] && echo $WM0 || echo results/$R/wm_seed$S.pt)
-RD=results/$R/readers; N=dino$SX; O=results/$R/dino; mkdir -p $O
-echo "$(date) node $(hostname) game $GAME seed $S"
+DN=${DNAME:-dino}; export DINO_INIT_SEED=$S   # DNAME=dinorand with DINO_RANDOM_INIT=1: the random-init control
+RD=results/$R/readers; N=$DN$SX; O=results/$R/$DN; mkdir -p $O
+echo "$(date) node $(hostname) game $GAME seed $S name ${DNAME:-dino} random_init ${DINO_RANDOM_INIT:-0}"
 [ -f $RD/$N/metrics.json ] || python $SNAP/ll_reader.py --arch dino --data $RDATA --val_rc $VAL --nf 3 --gap 2 --p_rc 0.5 \
     --seed $S --epochs $EV --out $RD/$N
 C=results/counterfactual
-python $SNAP/cf_reader.py score --pairs $C/reader_$R.npz --readers $N --out $C/reader_${R}_dino_seed${S}_scores.json | grep -v -i warn | tail -8
-python $SNAP/cf_pipeline.py score --pairs $C/pipe_$R.npz --wm $WM0 --readers $N --out $C/pipe_${R}_dino_seed${S}_scores.json | grep -v -i warn | grep -E "all|faster"
+python $SNAP/cf_reader.py score --pairs $C/reader_$R.npz --readers $N --out $C/reader_${R}_${DN}_seed${S}_scores.json | grep -v -i warn | tail -8
+python $SNAP/cf_pipeline.py score --pairs $C/pipe_$R.npz --wm $WM0 --readers $N --out $C/pipe_${R}_${DN}_seed${S}_scores.json | grep -v -i warn | grep -E "all|faster"
 T=$(mktemp)
 add(){ o=${@: -1}; grep -q '"ret"' "$o" 2>/dev/null || echo "$*" >> $T; }
 for k in $(seq 0 29); do

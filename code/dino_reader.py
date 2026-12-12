@@ -16,14 +16,23 @@ LORA_RE = r".*layer\.\d+\.attention\.((attention\.)?(query|key|value)|output\.de
 
 
 class DINOReader:
-    def __init__(self, dev, n_out, size=(224, 224), repo=DINO, lora_r=16, train=True):
+    def __init__(self, dev, n_out, size=(224, 224), repo=DINO, lora_r=16, train=True, random_init=None):
         import torch
         import torch.nn as nn
-        from transformers import Dinov2Model
+        from transformers import Dinov2Config, Dinov2Model
         self.torch, self.dev, self.repo = torch, dev, repo
         self.size = (int(size[0]) // 14 * 14, int(size[1]) // 14 * 14)
-        base = Dinov2Model.from_pretrained(repo).to(dev)
-        if train:
+        # control for pretraining (DINO_RANDOM_INIT=1): the same DINOv2-base architecture with random weights, all of them
+        # trained (LoRA on frozen random weights would leave nothing useful to adapt); everything else unchanged
+        self.random_init = (os.environ.get("DINO_RANDOM_INIT") == "1") if random_init is None else random_init
+        if self.random_init and train:
+            torch.manual_seed(int(os.environ.get("DINO_INIT_SEED", "0")))
+            base = Dinov2Model(Dinov2Config.from_pretrained(repo)).to(dev)
+        else:
+            base = Dinov2Model.from_pretrained(repo).to(dev)
+        if self.random_init and train:
+            self.model = base                                  # full training, every parameter requires grad
+        elif train:
             from peft import LoraConfig, get_peft_model
             self.model = get_peft_model(base, LoraConfig(r=lora_r, lora_alpha=2 * lora_r, lora_dropout=0.05,
                                                          target_modules=LORA_RE))
@@ -53,10 +62,14 @@ class DINOReader:
         self.model.train(on); self.head.train(on)
 
     def save(self, d):
-        self.model.save_pretrained(os.path.join(d, "adapter"))
+        self.model.save_pretrained(os.path.join(d, "full" if self.random_init else "adapter"))
         self.torch.save(self.head.state_dict(), os.path.join(d, "head.pt"))
 
     def load(self, d):
-        from peft import PeftModel
-        self.model = PeftModel.from_pretrained(self.model, os.path.join(d, "adapter")).to(self.dev).eval()
+        if os.path.isdir(os.path.join(d, "full")):            # random-init control: the whole trained encoder
+            from transformers import Dinov2Model
+            self.model = Dinov2Model.from_pretrained(os.path.join(d, "full")).to(self.dev).eval()
+        else:
+            from peft import PeftModel
+            self.model = PeftModel.from_pretrained(self.model, os.path.join(d, "adapter")).to(self.dev).eval()
         self.head.load_state_dict(self.torch.load(os.path.join(d, "head.pt"), map_location=self.dev)); self.head.eval()
