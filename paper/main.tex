@@ -350,36 +350,37 @@ one can read, check, and ask questions of.
 
 \clearpage
 \appendix
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{12pt}\makeatother
 \section{Full results}\label{app:full}
 Mean $\pm$ sd over three training seeds (superscript: fewer seeds finished) for every system and variant.
-\begin{table}[h]\centeringootnotesize
+\begin{table}[!htbp]\centering\small
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/full_obst.tex}}
 \caption{CarRacing with obstacles: return on the 20 test tracks. Planner: world model of the same training seed.}
 \label{tab:full_obst}
 \end{table}
-\begin{table}[h]\centeringootnotesize
+\begin{table}[!htbp]\centering\small
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/full_lunar.tex}}
 \caption{LunarLander: return and share of episodes that land.}
 \label{tab:full_lunar}
 \end{table}
-\begin{table}[h]\centeringootnotesize
+\begin{table}[!htbp]\centering\small
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/full_reacher.tex}}
 \caption{Reacher: return (closer to 0 is better) and share of episodes that end with the fingertip within 2\,cm of the
 target.}
 \label{tab:full_reacher}
 \end{table}
-\begin{table}[h]\centeringootnotesize
+\begin{table}[!htbp]\centering\small
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/full_bic.tex}}
 \caption{Ball-in-Cup: return.}
 \label{tab:full_bic}
 \end{table}
-\begin{table}[h]\centeringootnotesize
+\begin{table}[!htbp]\centering\small
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/perturb.tex}}
 \caption{CarRacing with obstacles under test-time image changes applied to the reader's input only (Gaussian pixel
 noise, blur, blocks drawn as triangles with the same hit area): return of the DAgger students.}
 \label{tab:perturb}
 \end{table}
-\clearpage
+\FloatBarrier
 
 \section{Settings chosen on the tuning seeds}\label{app:settings}
 Planner (horizon $P$, candidates, $\lambda$, world model): CarRacing $P=15$, 128, $\lambda=3$, one-step MLP; LunarLander
@@ -408,14 +409,14 @@ read-out, folds split by episode, frames with the car on the road; Table~\ref{ta
 the lane geometry. Asked for numbers, Qwen3-VL (2B, 4B, 8B) answers almost every frame with the same default (at most
 28 distinct answers in 500 frames); Florence-2's~\citep{xiao2024florence2} segmentation of ``the road'' is unrelated to
 the road pixels.
-\begin{table}[h]\centering\scriptsize
+\begin{table}[!htbp]\centering\scriptsize
 \input{tables/screening.tex}
 \caption{Frozen encoders on CarRacing (without obstacles): read-out $R^2$ on on-road frames (best of linear and
 boosted read-out), frame-to-frame jitter relative to the true state, and time per frame.}
 \label{tab:screening}
 \end{table}
 
-\newpage
+\clearpage
 \section*{ICWM Paper Checklist}
 
 \begin{enumerate}
