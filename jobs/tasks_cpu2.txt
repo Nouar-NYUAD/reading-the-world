@@ -1,0 +1,100 @@
+mpc_drive.py --encoder true --dynamics mlp --P 10 --seeds 0 --out results/runs/true_mlp_P10_s0.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --seeds 1 --out results/runs/true_mlp_P10_s1.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --seeds 2 --out results/runs/true_mlp_P10_s2.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --seeds 3 --out results/runs/true_mlp_P10_s3.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --seeds 4 --out results/runs/true_mlp_P10_s4.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --seeds 5 --out results/runs/true_mlp_P10_s5.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --seeds 6 --out results/runs/true_mlp_P10_s6.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --seeds 7 --out results/runs/true_mlp_P10_s7.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --seeds 8 --out results/runs/true_mlp_P10_s8.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --seeds 9 --out results/runs/true_mlp_P10_s9.json
+mpc_drive.py --encoder true --dynamics knn --P 10 --seeds 0 --out results/runs/true_knn_P10_s0.json
+mpc_drive.py --encoder true --dynamics knn --P 10 --seeds 1 --out results/runs/true_knn_P10_s1.json
+mpc_drive.py --encoder true --dynamics knn --P 10 --seeds 2 --out results/runs/true_knn_P10_s2.json
+mpc_drive.py --encoder true --dynamics knn --P 10 --seeds 3 --out results/runs/true_knn_P10_s3.json
+mpc_drive.py --encoder true --dynamics knn --P 10 --seeds 4 --out results/runs/true_knn_P10_s4.json
+mpc_drive.py --encoder true --dynamics knn --P 10 --seeds 5 --out results/runs/true_knn_P10_s5.json
+mpc_drive.py --encoder true --dynamics knn --P 10 --seeds 6 --out results/runs/true_knn_P10_s6.json
+mpc_drive.py --encoder true --dynamics knn --P 10 --seeds 7 --out results/runs/true_knn_P10_s7.json
+mpc_drive.py --encoder true --dynamics knn --P 10 --seeds 8 --out results/runs/true_knn_P10_s8.json
+mpc_drive.py --encoder true --dynamics knn --P 10 --seeds 9 --out results/runs/true_knn_P10_s9.json
+mpc_drive.py --encoder true --dynamics lgp --P 10 --seeds 0 --out results/runs/true_lgp_P10_s0.json
+mpc_drive.py --encoder true --dynamics lgp --P 10 --seeds 1 --out results/runs/true_lgp_P10_s1.json
+mpc_drive.py --encoder true --dynamics lgp --P 10 --seeds 2 --out results/runs/true_lgp_P10_s2.json
+mpc_drive.py --encoder true --dynamics lgp --P 10 --seeds 3 --out results/runs/true_lgp_P10_s3.json
+mpc_drive.py --encoder true --dynamics lgp --P 10 --seeds 4 --out results/runs/true_lgp_P10_s4.json
+mpc_drive.py --encoder true --dynamics lgp --P 10 --seeds 5 --out results/runs/true_lgp_P10_s5.json
+mpc_drive.py --encoder true --dynamics lgp --P 10 --seeds 6 --out results/runs/true_lgp_P10_s6.json
+mpc_drive.py --encoder true --dynamics lgp --P 10 --seeds 7 --out results/runs/true_lgp_P10_s7.json
+mpc_drive.py --encoder true --dynamics lgp --P 10 --seeds 8 --out results/runs/true_lgp_P10_s8.json
+mpc_drive.py --encoder true --dynamics lgp --P 10 --seeds 9 --out results/runs/true_lgp_P10_s9.json
+mpc_drive.py --encoder vae --dynamics mlp --P 10 --seeds 0 --out results/runs/vae_mlp_P10_s0.json
+mpc_drive.py --encoder vae --dynamics mlp --P 10 --seeds 1 --out results/runs/vae_mlp_P10_s1.json
+mpc_drive.py --encoder vae --dynamics mlp --P 10 --seeds 2 --out results/runs/vae_mlp_P10_s2.json
+mpc_drive.py --encoder vae --dynamics mlp --P 10 --seeds 3 --out results/runs/vae_mlp_P10_s3.json
+mpc_drive.py --encoder vae --dynamics mlp --P 10 --seeds 4 --out results/runs/vae_mlp_P10_s4.json
+mpc_drive.py --encoder vae --dynamics mlp --P 10 --seeds 5 --out results/runs/vae_mlp_P10_s5.json
+mpc_drive.py --encoder vae --dynamics mlp --P 10 --seeds 6 --out results/runs/vae_mlp_P10_s6.json
+mpc_drive.py --encoder vae --dynamics mlp --P 10 --seeds 7 --out results/runs/vae_mlp_P10_s7.json
+mpc_drive.py --encoder vae --dynamics mlp --P 10 --seeds 8 --out results/runs/vae_mlp_P10_s8.json
+mpc_drive.py --encoder vae --dynamics mlp --P 10 --seeds 9 --out results/runs/vae_mlp_P10_s9.json
+mpc_drive.py --encoder vae --dynamics knn --P 10 --seeds 0 --out results/runs/vae_knn_P10_s0.json
+mpc_drive.py --encoder vae --dynamics knn --P 10 --seeds 1 --out results/runs/vae_knn_P10_s1.json
+mpc_drive.py --encoder vae --dynamics knn --P 10 --seeds 2 --out results/runs/vae_knn_P10_s2.json
+mpc_drive.py --encoder vae --dynamics knn --P 10 --seeds 3 --out results/runs/vae_knn_P10_s3.json
+mpc_drive.py --encoder vae --dynamics knn --P 10 --seeds 4 --out results/runs/vae_knn_P10_s4.json
+mpc_drive.py --encoder vae --dynamics knn --P 10 --seeds 5 --out results/runs/vae_knn_P10_s5.json
+mpc_drive.py --encoder vae --dynamics knn --P 10 --seeds 6 --out results/runs/vae_knn_P10_s6.json
+mpc_drive.py --encoder vae --dynamics knn --P 10 --seeds 7 --out results/runs/vae_knn_P10_s7.json
+mpc_drive.py --encoder vae --dynamics knn --P 10 --seeds 8 --out results/runs/vae_knn_P10_s8.json
+mpc_drive.py --encoder vae --dynamics knn --P 10 --seeds 9 --out results/runs/vae_knn_P10_s9.json
+mpc_drive.py --encoder vae --dynamics lgp --P 10 --seeds 0 --out results/runs/vae_lgp_P10_s0.json
+mpc_drive.py --encoder vae --dynamics lgp --P 10 --seeds 1 --out results/runs/vae_lgp_P10_s1.json
+mpc_drive.py --encoder vae --dynamics lgp --P 10 --seeds 2 --out results/runs/vae_lgp_P10_s2.json
+mpc_drive.py --encoder vae --dynamics lgp --P 10 --seeds 3 --out results/runs/vae_lgp_P10_s3.json
+mpc_drive.py --encoder vae --dynamics lgp --P 10 --seeds 4 --out results/runs/vae_lgp_P10_s4.json
+mpc_drive.py --encoder vae --dynamics lgp --P 10 --seeds 5 --out results/runs/vae_lgp_P10_s5.json
+mpc_drive.py --encoder vae --dynamics lgp --P 10 --seeds 6 --out results/runs/vae_lgp_P10_s6.json
+mpc_drive.py --encoder vae --dynamics lgp --P 10 --seeds 7 --out results/runs/vae_lgp_P10_s7.json
+mpc_drive.py --encoder vae --dynamics lgp --P 10 --seeds 8 --out results/runs/vae_lgp_P10_s8.json
+mpc_drive.py --encoder vae --dynamics lgp --P 10 --seeds 9 --out results/runs/vae_lgp_P10_s9.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --reward model --seeds 0 --out results/runs/true_mlp_P10_rewmodel_s0.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --reward model --seeds 1 --out results/runs/true_mlp_P10_rewmodel_s1.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --reward model --seeds 2 --out results/runs/true_mlp_P10_rewmodel_s2.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --reward model --seeds 3 --out results/runs/true_mlp_P10_rewmodel_s3.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --reward model --seeds 4 --out results/runs/true_mlp_P10_rewmodel_s4.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --reward model --seeds 5 --out results/runs/true_mlp_P10_rewmodel_s5.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --reward model --seeds 6 --out results/runs/true_mlp_P10_rewmodel_s6.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --reward model --seeds 7 --out results/runs/true_mlp_P10_rewmodel_s7.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --reward model --seeds 8 --out results/runs/true_mlp_P10_rewmodel_s8.json
+mpc_drive.py --encoder true --dynamics mlp --P 10 --reward model --seeds 9 --out results/runs/true_mlp_P10_rewmodel_s9.json
+mpc_drive.py --encoder true --dynamics mlp --P 1 --seeds 0 --out results/runs/true_mlp_P1_s0.json
+mpc_drive.py --encoder true --dynamics mlp --P 1 --seeds 1 --out results/runs/true_mlp_P1_s1.json
+mpc_drive.py --encoder true --dynamics mlp --P 1 --seeds 2 --out results/runs/true_mlp_P1_s2.json
+mpc_drive.py --encoder true --dynamics mlp --P 1 --seeds 3 --out results/runs/true_mlp_P1_s3.json
+mpc_drive.py --encoder true --dynamics mlp --P 1 --seeds 4 --out results/runs/true_mlp_P1_s4.json
+mpc_drive.py --encoder true --dynamics mlp --P 1 --seeds 5 --out results/runs/true_mlp_P1_s5.json
+mpc_drive.py --encoder true --dynamics mlp --P 1 --seeds 6 --out results/runs/true_mlp_P1_s6.json
+mpc_drive.py --encoder true --dynamics mlp --P 1 --seeds 7 --out results/runs/true_mlp_P1_s7.json
+mpc_drive.py --encoder true --dynamics mlp --P 1 --seeds 8 --out results/runs/true_mlp_P1_s8.json
+mpc_drive.py --encoder true --dynamics mlp --P 1 --seeds 9 --out results/runs/true_mlp_P1_s9.json
+mpc_drive.py --encoder true --dynamics mlp --P 3 --seeds 0 --out results/runs/true_mlp_P3_s0.json
+mpc_drive.py --encoder true --dynamics mlp --P 3 --seeds 1 --out results/runs/true_mlp_P3_s1.json
+mpc_drive.py --encoder true --dynamics mlp --P 3 --seeds 2 --out results/runs/true_mlp_P3_s2.json
+mpc_drive.py --encoder true --dynamics mlp --P 3 --seeds 3 --out results/runs/true_mlp_P3_s3.json
+mpc_drive.py --encoder true --dynamics mlp --P 3 --seeds 4 --out results/runs/true_mlp_P3_s4.json
+mpc_drive.py --encoder true --dynamics mlp --P 3 --seeds 5 --out results/runs/true_mlp_P3_s5.json
+mpc_drive.py --encoder true --dynamics mlp --P 3 --seeds 6 --out results/runs/true_mlp_P3_s6.json
+mpc_drive.py --encoder true --dynamics mlp --P 3 --seeds 7 --out results/runs/true_mlp_P3_s7.json
+mpc_drive.py --encoder true --dynamics mlp --P 3 --seeds 8 --out results/runs/true_mlp_P3_s8.json
+mpc_drive.py --encoder true --dynamics mlp --P 3 --seeds 9 --out results/runs/true_mlp_P3_s9.json
+mpc_drive.py --encoder true --dynamics mlp --P 5 --seeds 0 --out results/runs/true_mlp_P5_s0.json
+mpc_drive.py --encoder true --dynamics mlp --P 5 --seeds 1 --out results/runs/true_mlp_P5_s1.json
+mpc_drive.py --encoder true --dynamics mlp --P 5 --seeds 2 --out results/runs/true_mlp_P5_s2.json
+mpc_drive.py --encoder true --dynamics mlp --P 5 --seeds 3 --out results/runs/true_mlp_P5_s3.json
+mpc_drive.py --encoder true --dynamics mlp --P 5 --seeds 4 --out results/runs/true_mlp_P5_s4.json
+mpc_drive.py --encoder true --dynamics mlp --P 5 --seeds 5 --out results/runs/true_mlp_P5_s5.json
+mpc_drive.py --encoder true --dynamics mlp --P 5 --seeds 6 --out results/runs/true_mlp_P5_s6.json
+mpc_drive.py --encoder true --dynamics mlp --P 5 --seeds 7 --out results/runs/true_mlp_P5_s7.json
+mpc_drive.py --encoder true --dynamics mlp --P 5 --seeds 8 --out results/runs/true_mlp_P5_s8.json
+mpc_drive.py --encoder true --dynamics mlp --P 5 --seeds 9 --out results/runs/true_mlp_P5_s9.json

@@ -1,0 +1,769 @@
+"""Tables, numbers and figures of the paper (v4: four tasks, three training seeds) straight from the result files.
+Run in /scratch/$USER/carracing:  python code/paper_v4.py   -> paper_v4/{tables/*.tex, figures/*.pdf, numbers.tex, all.json}
+Every number in the paper comes from here: means over the three training seeds of the per-seed mean over the test
+episodes (30 test seeds; CarRacing with obstacles: test tracks 10-29), +- the standard deviation over the seeds.
+File names are matched exactly (<name>_s<k>.json), so e.g. <name>_shape_s<k>.json is never counted as <name>."""
+import glob
+import json
+import os
+import re
+import sys
+
+import numpy as np
+
+OUT = "paper_v4"
+TAB, FIG = f"{OUT}/tables", f"{OUT}/figures"
+os.makedirs(TAB, exist_ok=True); os.makedirs(FIG, exist_ok=True)
+NUM = {}          # macro name -> text
+ALL = {}          # everything, for checking
+
+
+# ------------------------------------------------------------------------------------------------ loading
+def episodes(d, name, tracks=None):
+    """episodes of <d>/<name>_s<k>.json (exact name), k in tracks (None: all)."""
+    E = []
+    for f in glob.glob(os.path.join(d, f"{glob.escape(name)}_s*.json")):
+        m = re.fullmatch(re.escape(name) + r"_s(\d+)\.json", os.path.basename(f))
+        if not m or (tracks is not None and int(m[1]) not in tracks):
+            continue
+        try:
+            E += json.load(open(f)).get("episodes", [])
+        except (ValueError, OSError):
+            BAD.add(f)                    # unreadable (e.g. empty after a crash): left out and listed at the end
+    return E
+
+
+BAD = set()
+
+
+def dreamer(game, s, aug, mode):
+    d = f"results/dreamerv3/{game}_size50m{'_aug' if aug else ''}_seed{s}"
+    f = f"{d}/test_{mode}.jsonl"
+    if not os.path.exists(f):
+        return []
+    E = {}
+    for line in open(f):
+        e = json.loads(line); E.setdefault(e["seed"], e)
+    n = 20 if game == "carobst" else 30
+    return [E[k] for k in sorted(E)][:n]
+
+
+CAR_TRACKS = set(range(10, 30))
+GAMES = ["obst", "lunar", "reacher", "bic"]
+GNAME = {"obst": "CarRacing with obstacles", "lunar": "LunarLander", "reacher": "Reacher", "bic": "Ball-in-Cup"}
+METRIC = {"obst": "ret", "lunar": "landed", "reacher": "landed", "bic": "ret"}     # main metric per task
+N_EP = {"obst": 20, "lunar": 30, "reacher": 30, "bic": 30}
+
+
+def seed_files(game, row, mode):
+    """[(dir, name, tracks)] for seeds 0, 1, 2 of a row; mode '' (training colours) or '_rc' (unseen colours)."""
+    rc = mode
+    if game == "obst":
+        T = CAR_TRACKS
+        S = lambda s: "" if s == 0 else f"_seed{s}"  # noqa: E731
+        main = lambda s: "results/main_obst" if s == 0 else "results/seeds/obst"  # noqa: E731
+        table = {
+            "planner_vlm": lambda s: ("results/seeds/obst", f"ob_vlmnz_wm_seed{s}{rc}", T),
+            "planner_cnn": lambda s: ("results/seeds/obst", f"ob_cnnnz_wm_seed{s}{rc}", T),
+            "planner_true": lambda s: ("results/seeds/obst", f"ob_true_wm_seed{s}", T),
+            "student_vlm": lambda s: (main(s), f"ob_vlmnz_wmpriv{S(s)}_student{rc}", T),
+            "student_cnn": lambda s: (main(s), f"ob_cnnnz_wmpriv{S(s)}_student{rc}", T),
+            "student_gemma": lambda s: (main(s), f"ob_gemmanz_wmpriv{S(s)}_student{rc}", T),
+            "student_dino": lambda s: ("results/seeds/obst", f"ob_dinonz_wmpriv_seed{s}_student{rc}", T),
+            "planner_dino": lambda s: ("results/dino/obst", f"ob_dino_wm_seed{s}{rc}", T),
+            "imag_vlm": lambda s: ("results/seeds/obst", f"ob_vlmnz_dream_seed{s}{rc}", T),
+            "imag_cnn": lambda s: ("results/seeds/obst", f"ob_cnnnz_dream_seed{s}{rc}", T),
+            "imag_true": lambda s: ("results/seeds/obst", f"ob_true_dream_seed{s}", T),
+            "vae": lambda s: (main(s), f"ob_vae_wm{S(s)}{rc}", T),
+            "vaedr": lambda s: (main(s), f"ob_vaedr_wm{S(s)}{rc}", T),
+            "norc_vlm": lambda s: ("results/norc/obst", f"ob_vlm_norc_wm_seed{s}{rc}", T),
+            "norc_cnn": lambda s: ("results/norc/obst", f"ob_cnn_norc_wm_seed{s}{rc}", T),
+            "cfaug_vlm": lambda s: ("results/cfaug/obst", f"ob_vlm_cfaug_wm_seed{s}{rc}", T),
+            "cfaug_cnn": lambda s: ("results/cfaug/obst", f"ob_cnn_cfaug_wm_seed{s}{rc}", T),
+        }
+        for p in ("noise", "blur", "shape"):
+            if mode == f"_{p}":
+                table = {f"student_{k}": (lambda s, k=k, p=p: (main(s), f"ob_{k}nz_wmpriv{S(s)}_student_{p}", T))
+                         for k in ("vlm", "cnn", "gemma")}
+                table["student_dino"] = (lambda s, p=p: ("results/seeds/obst", f"ob_dinonz_wmpriv_seed{s}_student_{p}", T))
+        return {k: [f(s) for s in range(3)] for k, f in table.items()}.get(row)
+    R = game
+    V, C = ("vlm2", "cnn2") if game == "lunar" else ("vlm", "cnn")
+    S = lambda s: "" if s == 0 else f"_seed{s}"  # noqa: E731
+    main = lambda s: f"results/{R}/main" if s == 0 else f"results/seeds/{R}"  # noqa: E731
+    fix = lambda s: f"results/{R}/fix/main" if s == 0 else f"results/seeds/{R}/fix"  # noqa: E731
+    img = lambda s: f"results/{R}/imag/main" if s == 0 else f"results/seeds/{R}/imag"  # noqa: E731
+    vn = lambda s: V if s == 0 else "vlm"  # noqa: E731
+    cn = lambda s: C if s == 0 else "cnn"  # noqa: E731
+    table = {
+        # the planner as tuned on the tuning seeds (fix: P / candidates / lam / world model; LunarLander: unchanged)
+        "planner_vlm": lambda s: (fix(s), f"planner_{vn(s)}{S(s)}{rc}", None),
+        "planner_cnn": lambda s: (fix(s), f"planner_{cn(s)}{S(s)}{rc}", None),
+        "planner_true": lambda s: (fix(s), f"planner_true{S(s)}", None),
+        # the first planner settings (all readers alike; the backbone comparison uses these)
+        "planner0_vlm": lambda s: (main(s), f"planner_{vn(s)}{S(s)}{rc}", None),
+        "planner0_cnn": lambda s: (main(s), f"planner_{cn(s)}{S(s)}{rc}", None),
+        "planner0_gemma": lambda s: (f"results/seeds/{R}", f"planner_gemma_seed{s}{rc}", None),
+        "planner0_dino": lambda s: (f"results/{R}/dino", f"planner_dino{S(s)}{rc}", None),
+        "planner0_true": lambda s: (main(s), f"planner_true{S(s)}", None),
+        "student_vlm": lambda s: (main(s), f"{V}_wmpriv{S(s)}_student{rc}", None),
+        "student_cnn": lambda s: (main(s), f"{C}_wmpriv{S(s)}_student{rc}", None),
+        "student_gemma": lambda s: (f"results/seeds/{R}", f"gemma_wmpriv_seed{s}_student{rc}", None),
+        "imag_vlm": lambda s: (img(s), f"actor_{vn(s)}{S(s)}{rc}", None),
+        "imag_cnn": lambda s: (img(s), f"actor_{cn(s)}{S(s)}{rc}", None),
+        "imag_true": lambda s: (img(s), f"actor_true{S(s)}", None),
+        "vae": lambda s: (main(s), f"vae_wm{rc}" if s == 0 else f"vae_seed{s}_wm{rc}", None),
+        "vaedr": lambda s: (main(s), f"vaedr_wm{rc}" if s == 0 else f"vaedr_seed{s}_wm{rc}", None),
+        "norc_vlm": lambda s: (f"results/{R}/norc", f"planner_vlm_norc{S(s)}{rc}", None),
+        "norc_cnn": lambda s: (f"results/{R}/norc", f"planner_cnn_norc{S(s)}{rc}", None),
+        # readers trained with moved scenes (seed 0 only; first planner settings)
+        "cfaug_vlm": lambda s: (f"results/{R}/cfaug", f"planner_{V}_cfaug{rc}" if s == 0 else f"planner_vlm_cfaug_seed{s}{rc}", None),
+        "cfaug_cnn": lambda s: (f"results/{R}/cfaug", f"planner_{C}_cfaug{rc}" if s == 0 else f"planner_cnn_cfaug_seed{s}{rc}", None),
+    }
+    return [table[row](s) for s in range(3)] if row in table else None
+
+
+def stat(game, row, mode="", metric=None):
+    """(mean over seeds, sd over seeds, per-seed means, episodes per seed) or None."""
+    metric = metric or METRIC[game]
+    if row in ("dreamer", "dreamer_aug"):
+        g = {"obst": "carobst"}.get(game, game)
+        per = [dreamer(g, s, row == "dreamer_aug", "rc" if mode == "_rc" else "std") for s in range(3)]
+    else:
+        spec = seed_files(game, row, mode)
+        if spec is None:
+            return None
+        per = [episodes(d, n, t) for d, n, t in spec]
+    vals, ns = [], []
+    for E in per:
+        if len(E) < N_EP[game]:           # incomplete runs are left out (never averaged in silently)
+            ns.append(len(E)); continue
+        v = [float(e[metric]) for e in E[:N_EP[game]]] if metric != "landed" else [float(bool(e["landed"])) for e in E[:N_EP[game]]]
+        vals.append(np.mean(v) * (100 if metric == "landed" else 1)); ns.append(len(E))
+    if not vals:
+        return None
+    return float(np.mean(vals)), float(np.std(vals)), vals, ns
+
+
+def cell(game, row, mode="", bold=False, metric=None):
+    r = stat(game, row, mode, metric)
+    key = f"{game}/{row}{mode}/{metric or METRIC[game]}"
+    ALL[key] = r
+    if r is None:
+        return "--"
+    m, sd, vals, _ = r
+    dec = 1 if (game == "reacher" and (metric or METRIC[game]) == "ret") else 0      # Reacher returns are small
+    txt = (f"{m:.{dec}f}".replace("-", "$-$") + (f"$\\pm${sd:.{dec}f}" if len(vals) > 1 else "")
+           + ("" if len(vals) == 3 else f"$^{{{len(vals)}}}$"))
+    return f"\\textbf{{{txt}}}" if bold else txt
+
+
+def macro(name, value):
+    NUM[name] = value
+
+
+def mval(game, row, mode=""):
+    r = stat(game, row, mode)
+    return None if r is None else r[0]
+
+
+# ------------------------------------------------------------------------------------------------ main table
+def table_main():
+    rows = [("Ours: planner, VLM reader (Qwen3-VL-2B)", "planner_vlm"),
+            ("Ours: planner, CNN reader", "planner_cnn"),
+            ("Ours: DAgger student, VLM reader", "student_vlm"),
+            ("Ours: DAgger student, CNN reader", "student_cnn"),
+            ("Ours: actor in imagination, VLM reader", "imag_vlm"),
+            ("World Models VAE + planner", "vae"),
+            ("VAE with recolouring + planner", "vaedr"),
+            ("DreamerV3", "dreamer"),
+            ("DreamerV3 with recolouring", "dreamer_aug"),
+            ("\\emph{Planner on the simulator state}", "planner_true")]
+    best = {}
+    for g in GAMES:
+        for mode in ("", "_rc"):
+            vals = [(mval(g, r, mode) if r != "planner_true" else None) for _, r in rows]
+            vals = [v if v is not None else -1e9 for v in vals]
+            best[(g, mode)] = int(np.argmax(vals))
+    L = ["\\begin{tabular}{l" + "rr" * 4 + "}", "\\toprule",
+         " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{GNAME[g]}}}" for g in GAMES) + " \\\\",
+         " & " + " & ".join(["\\multicolumn{2}{c}{return}", "\\multicolumn{2}{c}{landed (\\%)}",
+                             "\\multicolumn{2}{c}{on target (\\%)}", "\\multicolumn{2}{c}{return}"]) + " \\\\",
+         " ".join(f"\\cmidrule(lr){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(4)),
+         " & " + " & ".join(["train", "unseen"] * 4) + " \\\\", "\\midrule"]
+    for i, (lab, r) in enumerate(rows):
+        if r == "planner_true":
+            L.append("\\midrule")
+        cells = []
+        for g in GAMES:
+            for mode in ("", "_rc"):
+                if r in ("planner_true", "imag_true") and mode == "_rc":
+                    cells.append(""); continue
+                cells.append(cell(g, r, mode, bold=(best[(g, mode)] == i)))
+        L.append(lab + " & " + " & ".join(cells) + " \\\\")
+    L += ["\\bottomrule", "\\end{tabular}"]
+    open(f"{TAB}/main.tex", "w").write("\n".join(L) + "\n")
+
+
+# ------------------------------------------------------------------------------------------------ backbones
+def table_backbone():
+    """Qwen vs Gemma vs CNN with the same downstream (games: the first planner settings; CarRacing: the student)."""
+    rows = [("Qwen3-VL-2B (LoRA)", "vlm"), ("Gemma 4 E2B (LoRA)", "gemma"), ("DINOv2-base (LoRA)", "dino"),
+            ("CNN from scratch", "cnn")]
+    key = {"obst": "student_{}", "lunar": "planner0_{}", "reacher": "planner0_{}", "bic": "planner0_{}"}
+    L = ["\\begin{tabular}{l" + "rr" * 4 + "}", "\\toprule",
+         " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{GNAME[g]}}}" for g in GAMES) + " \\\\",
+         " & " + " & ".join(["\\multicolumn{2}{c}{student: return}", "\\multicolumn{2}{c}{planner: landed (\\%)}",
+                             "\\multicolumn{2}{c}{planner: on target (\\%)}", "\\multicolumn{2}{c}{planner: return}"]) + " \\\\",
+         " ".join(f"\\cmidrule(lr){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(4)),
+         " & " + " & ".join(["train", "unseen"] * 4) + " \\\\", "\\midrule"]
+    for lab, r in rows:
+        cells = []
+        for g in GAMES:
+            for mode in ("", "_rc"):
+                vals = {rr: mval(g, key[g].format(rr), mode) for _, rr in rows}
+                b = max(vals, key=lambda k: -1e9 if vals[k] is None else vals[k])
+                cells.append(cell(g, key[g].format(r), mode, bold=(b == r)))
+        L.append(lab + " & " + " & ".join(cells) + " \\\\")
+    L += ["\\bottomrule", "\\end{tabular}"]
+    open(f"{TAB}/backbone.tex", "w").write("\n".join(L) + "\n")
+
+
+# ------------------------------------------------------------------------------------------------ what-if
+def j(p):
+    return json.load(open(p)) if os.path.exists(p) else None
+
+
+def whatif():
+    out = {}
+    # (1) world model on the simulator state: median relative effect error at h = 10 over all interventions, seeds 0-2
+    # (relative to the true effect; Ball-in-Cup: relative to the size of the change, since its effect dies out: the
+    # cup is pulled back, |E_10| -> 0)
+    for g in ("lunar", "reacher", "bic"):
+        errs, pers = [], []
+        for s in range(3):
+            d = j(f"results/counterfactual/{g}_wm_seed{s}.json")
+            if d is None:
+                continue
+            if g == "bic":
+                z = np.load(f"results/counterfactual/{g}_wm_seed{s}.npz")
+                e_k, p_k = [], []
+                for k in d["kinds"]:
+                    E, Eh, B = z[f"{k}_E"], z[f"{k}_Ehat"], z[f"{k}_base"]
+                    n0 = np.linalg.norm(B[:, 0], axis=1) + 1e-9
+                    e_k.append(np.median(np.linalg.norm(Eh[:, 9] - E[:, 9], axis=1) / n0))
+                    p_k.append(np.median(np.linalg.norm(B[:, 9] - E[:, 9], axis=1) / n0))
+                errs.append(np.mean(e_k)); pers.append(np.mean(p_k))
+                continue
+            errs.append(np.mean([k["rel_err_median"]["10"] for k in d["kinds"].values()]))
+            pers.append(np.mean([k["rel_err_persist_median"]["10"] for k in d["kinds"].values()]))
+        out[f"wm_{g}"] = (errs, pers)
+    errs, pers = [], []
+    for s in range(3):
+        d = j(f"results/counterfactual/whatif_ext/ms_seed{s}.json")        # CarRacing, rich state, multi-step trained
+        d0 = j(f"results/counterfactual/whatif_ext/base_seed{s}.json")     # the planner's one-step MLP
+        if d and d0:
+            errs.append((np.mean([k["rel_err_median"]["10"] for k in d0["kinds"].values()]),
+                         np.mean([k["rel_err_median"]["10"] for k in d["kinds"].values()])))
+            pers.append(np.mean([k["rel_err_persist_median"]["10"] for k in d["kinds"].values()]))
+    out["wm_obst"] = (errs, pers)
+    dp = j("results/counterfactual/whatif_ext/phys_aug_ms_seed0.json")
+    out["wm_obst_phys"] = [np.mean([k["rel_err_median"]["10"] for k in j(f"results/counterfactual/whatif_ext/phys_aug_ms_seed{s}.json")["kinds"].values()])
+                           for s in range(3) if j(f"results/counterfactual/whatif_ext/phys_aug_ms_seed{s}.json")] if dp else []
+    # (2) the reader: correlation of its change with the true change; spurious change of the other variables / own error
+    def reader_scores(path, fam):
+        d = j(path)
+        if d is None:
+            return None
+        rs = [r for r in d["readers"] if r.startswith(fam) and ("cfaug" in fam or "cfaug" not in r) and "norc" not in r]
+        corr = [np.mean([np.mean([v["corr"] for v in x["changed"].values()]) for x in d["readers"][r].values()]) for r in rs]
+        spur = [np.mean([np.mean([v["reader_change"] / max(v["reader_error"], 1e-6) for v in x["unchanged"].values()])
+                         for x in d["readers"][r].values()]) for r in rs]
+        return corr, spur
+    for g in ("lunar", "reacher", "bic"):
+        p = f"results/counterfactual/reader_{g}_all_scores.json"
+        if not os.path.exists(p):
+            p = f"results/counterfactual/reader_{g}_scores.json"
+        for fam in ("vlm", "cnn", "gemma"):
+            out[f"reader_{g}_{fam}"] = reader_scores(p, fam)
+        ds = [reader_scores(f"results/counterfactual/reader_{g}_dino_seed{k}_scores.json", "dino") for k in range(3)]
+        ds = [d_ for d_ in ds if d_ and d_[0]]
+        out[f"reader_{g}_dino"] = ([x for d_ in ds for x in d_[0]], [x for d_ in ds for x in d_[1]]) if ds else None
+        V = "vlm2" if g == "lunar" else "vlm"
+        cs = [reader_scores(f"results/counterfactual/reader_{g}_cfaug_scores.json", V + "_cfaug")]
+        cs += [reader_scores(f"results/counterfactual/reader_{g}_cfaug_seed{k}_scores.json", f"vlm_cfaug_seed{k}") for k in (1, 2)]
+        cs = [c for c in cs if c and c[0]]
+        out[f"reader_{g}_vlm_cfaug"] = ([x for c in cs for x in c[0]], [x for c in cs for x in c[1]]) if cs else None
+    # CarRacing: blocks mirrored; obs_lat correlation and road-variable change / own error
+    for fam, pat in (("vlm", "qwen2b_obst_nz*"), ("gemma", "gemma4_obst_nz*"), ("dino", "dino_obst_nz*"), ("cnn", "cnn_obst_nz*")):
+        corr, spur = [], []
+        for f in sorted(glob.glob(f"results/counterfactual/obst_reader_{pat}.json")):
+            if "_norc" in f or "_cfaug" in f:
+                continue
+            d = j(f)
+            corr.append(d["obs_lat_change_corr"])
+            spur.append(np.mean([d["road_change_std"][k] / max(d["road_err_std"][k], 1e-6) for k in d["road_change_std"]]))
+        out[f"reader_obst_{fam}"] = (corr, spur) if corr else None
+    corr, spur = [], []
+    for f in sorted(glob.glob("results/counterfactual/obst_reader_qwen2b_obst_nz_cfaug*.json")):
+        d = j(f)
+        corr.append(d["obs_lat_change_corr"])
+        spur.append(np.mean([d["road_change_std"][k] / max(d["road_err_std"][k], 1e-6) for k in d["road_change_std"]]))
+    out["reader_obst_vlm_cfaug"] = (corr, spur) if corr else None
+    # (3) the whole method from pixels: median error at h = 10 relative to the size of the change, all interventions
+    def pipe(path, srcs):
+        d = j(path)
+        if d is None:
+            return {}
+        res = {}
+        for s in srcs:
+            ks = [k for k in d["sources"] if (k == s or re.fullmatch(s + r"(_seed\d)?", k))]
+            vals = [d["sources"][k]["all"].get("err_vs_change_median", d["sources"][k]["all"]["rel_err_median"])["10"] for k in ks]
+            res[s] = vals
+        return res
+    for g in ("lunar", "reacher", "bic"):
+        V, C = ("vlm2", "cnn2") if g == "lunar" else ("vlm", "cnn")
+        p = f"results/counterfactual/pipe_{g}_all_scores.json"
+        a = pipe(p if os.path.exists(p) else f"results/counterfactual/pipe_{g}_cfaug_scores.json", ["oracle", "vlm", "cnn", "gemma", V, C])
+        b = pipe(f"results/counterfactual/pipe_{g}_cfaug_scores.json", [V + "_cfaug", C + "_cfaug"])
+        bs = [pipe(f"results/counterfactual/pipe_{g}_cfaug_seed{k}_scores.json", [f"vlm_cfaug_seed{k}", f"cnn_cfaug_seed{k}"]) for k in (1, 2)]
+        out[f"pipe_{g}"] = {"oracle": a.get("oracle", []),
+                            "vlm": a.get("vlm", []) + (a.get(V, []) if V != "vlm" else []),
+                            "cnn": a.get("cnn", []) + (a.get(C, []) if C != "cnn" else []),
+                            "gemma": a.get("gemma", []),
+                            "dino": [x for k in range(3) for x in pipe(f"results/counterfactual/pipe_{g}_dino_seed{k}_scores.json",
+                                                                         ["dino"]).get("dino", [])],
+                            "vlm_cfaug": b.get(V + "_cfaug", []) + [x for k, d_ in zip((1, 2), bs) for x in d_.get(f"vlm_cfaug_seed{k}", [])],
+                            "cnn_cfaug": b.get(C + "_cfaug", []) + [x for k, d_ in zip((1, 2), bs) for x in d_.get(f"cnn_cfaug_seed{k}", [])]}
+    d = j("results/counterfactual/pipe_obst_scores.json")
+    if d:
+        res = {}
+        for fam, pat in (("oracle", "oracle"), ("vlm", "qwen2b_obst_nz"), ("gemma", "gemma4_obst_nz"), ("cnn", "cnn_obst_nz")):
+            vals = {"multistep_mlp": [], "planner_mlp": [], "persist": []}
+            for kind, srcs in d["results"].items():
+                for src, wms in srcs.items():
+                    if (fam == "oracle" and src == "oracle") or (fam != "oracle" and pat in src
+                                                                 and "_norc" not in src and "_cfaug" not in src):
+                        vals["multistep_mlp"].append((kind, wms["multistep_mlp"]["rel_err_median"]["10"]))
+                        vals["planner_mlp"].append((kind, wms["planner_mlp"]["rel_err_median"]["10"]))
+                        vals["persist"].append((kind, wms["multistep_mlp"]["rel_err_persist_median"]["10"]))
+            res[fam] = vals
+        vd = {"multistep_mlp": [], "planner_mlp": [], "persist": []}
+        for f in sorted(glob.glob("results/counterfactual/pipe_obst_dino_seed*_scores.json")):
+            for kind, srcs in j(f)["results"].items():
+                for src, wms in srcs.items():
+                    if "dino_obst_nz" in src:
+                        vd["multistep_mlp"].append((kind, wms["multistep_mlp"]["rel_err_median"]["10"]))
+                        vd["planner_mlp"].append((kind, wms["planner_mlp"]["rel_err_median"]["10"]))
+        res["dino"] = vd
+        vals = []
+        for f in sorted(glob.glob("results/counterfactual/pipe_obst_cfaug_seed*_scores.json")):
+            for kind, srcs in j(f)["results"].items():
+                for src, wms in srcs.items():
+                    if "qwen2b_obst_nz_cfaug" in src:
+                        vals.append((kind, wms["multistep_mlp"]["rel_err_median"]["10"]))
+        res["vlm_cfaug"] = {"multistep_mlp": vals, "planner_mlp": [], "persist": []}
+        out["pipe_obst"] = res
+    ALL["whatif"] = out
+    return out
+
+
+def table_whatif(W):
+    f = lambda v: "--" if not v else (f"{np.mean(v):.2f}" + (f"$\\pm${np.std(v):.2f}" if len(v) > 1 else ""))  # noqa: E731
+    L = ["\\begin{tabular}{lcccc}", "\\toprule",
+         " & " + " & ".join(GNAME[g] for g in GAMES) + " \\\\", "\\midrule",
+         "\\multicolumn{5}{l}{\\emph{World model on the simulator state} (error of the predicted effect after 10 steps)} \\\\"]
+    e_o = [x[0] for x in W["wm_obst"][0]]                 # the planner's own (one-step) world model, as for the games
+    L.append("\\quad our world model & " + " & ".join([f(e_o)] + [f(W[f"wm_{g}"][0]) for g in ("lunar", "reacher", "bic")]) + " \\\\")
+    L.append("\\quad change persists (reference) & " + " & ".join([f(W["wm_obst"][1])] + [f(W[f"wm_{g}"][1]) for g in ("lunar", "reacher", "bic")]) + " \\\\")
+    L.append("\\multicolumn{5}{l}{\\emph{Reader on a changed image} (correlation of its change with the true change)} \\\\")
+    for fam, lab in (("vlm", "Qwen3-VL-2B"), ("gemma", "Gemma 4 E2B"), ("dino", "DINOv2-base"), ("cnn", "CNN")):
+        L.append(f"\\quad {lab} & " + " & ".join(f(W.get(f"reader_{g}_{fam}", ([], []))[0] if W.get(f"reader_{g}_{fam}") else [])
+                                                 for g in GAMES) + " \\\\")
+    L.append("\\multicolumn{5}{l}{\\emph{\\quad\\ldots\\ change of the other readings, relative to the reader's own error}} \\\\")
+    for fam, lab in (("vlm", "Qwen3-VL-2B"), ("gemma", "Gemma 4 E2B"), ("dino", "DINOv2-base"), ("cnn", "CNN")):
+        L.append(f"\\quad {lab} & " + " & ".join(f(W.get(f"reader_{g}_{fam}")[1] if W.get(f"reader_{g}_{fam}") else [])
+                                                 for g in GAMES) + " \\\\")
+    L.append("\\quad Qwen3-VL-2B, moved-scene training & " + " & ".join(
+        f(W.get(f"reader_{g}_vlm_cfaug")[1] if W.get(f"reader_{g}_vlm_cfaug") else []) for g in GAMES) + " \\\\")
+    L.append("\\multicolumn{5}{l}{\\emph{Whole method from pixels} (error of the predicted effect after 10 steps, relative to the change)} \\\\")
+    po = W.get("pipe_obst", {})
+    blk = lambda fam: [v for k, v in po.get(fam, {}).get("multistep_mlp", []) if k == "block_mirror"]  # noqa: E731
+    for fam, lab in (("oracle", "simulator state (reference)"), ("vlm", "Qwen3-VL-2B reader"), ("gemma", "Gemma 4 E2B reader"),
+                     ("dino", "DINOv2-base reader"),
+                     ("cnn", "CNN reader")):
+        L.append(f"\\quad {lab} & " + " & ".join([f(blk(fam))] + [f(W[f"pipe_{g}"].get(fam, [])) for g in ("lunar", "reacher", "bic")]) + " \\\\")
+    L.append("\\quad Qwen3-VL-2B reader, moved-scene training & " + " & ".join(
+        [f(blk("vlm_cfaug"))] + [f(W[f"pipe_{g}"].get("vlm_cfaug", [])) for g in ("lunar", "reacher", "bic")]) + " \\\\")
+    L += ["\\bottomrule", "\\end{tabular}"]
+    open(f"{TAB}/whatif.tex", "w").write("\n".join(L) + "\n")
+
+
+# ------------------------------------------------------------------------------------------------ data
+STEPS_PER_EP = {"lunar": None, "reacher": 50, "bic": 1000}       # simulator steps per episode of our offline data
+REPEAT = {"lunar": 2, "reacher": 1, "bic": 4, "obst": 4}
+
+
+def data_steps(game, n_eps_total):
+    """simulator steps (the env's own step: LunarLander / CarRacing frames, Reacher / Ball-in-Cup control steps) of the
+    offline data of n episodes (mean episode length of the training data)."""
+    d = {"lunar": "data/lunar/train", "reacher": "data/reacher/train", "bic": "data/bic/train"}.get(game)
+    if game == "obst":
+        z = np.load("data/states_truerich_obst.npz")
+        return int(n_eps_total * (z["n_act"].mean() * 4 + 50))
+    fs = sorted(glob.glob(f"{d}/ep_*.npz"))[:200]
+    T = np.mean([len(np.load(f)["actions"]) for f in fs]) * REPEAT[game]
+    return int(n_eps_total * T)
+
+
+def dreamer_curve(game, aug=False):
+    """training-episode scores vs simulator steps (DreamerV3 counts decisions; x REPEAT for our games adapter)."""
+    g = {"obst": "carobst"}.get(game, game)
+    curves = []
+    for s in range(3):
+        f = f"results/dreamerv3/{g}_size50m{'_aug' if aug else ''}_seed{s}/train/scores.jsonl"
+        if not os.path.exists(f):
+            continue
+        E = [json.loads(l) for l in open(f)]
+        st = np.array([e["step"] for e in E], float) * (1 if game == "bic" else REPEAT[game])
+        sc = np.array([e["episode/score"] for e in E], float)
+        curves.append((st, sc))
+    return curves
+
+
+def scale_points(game):
+    """(simulator steps, mean, sd, n seeds) per data size for the VLM and the CNN reader (games: planner with lam
+    re-tuned per data size; CarRacing: the DAgger student), metric: return."""
+    pts = {"vlm": [], "cnn": [], "true": []}
+    if game == "obst":
+        for F in ("0.1", "0.25", "0.5", "1"):
+            n = int(round(float(F) * 270)) + 30
+            for r in ("vlm", "cnn"):
+                vals = []
+                for s in range(3):
+                    if F == "1":
+                        d, nm = ("results/main_obst" if s == 0 else "results/seeds/obst"), f"ob_{r}nz_wmpriv{'' if s == 0 else f'_seed{s}'}_student"
+                    else:
+                        d, nm = "results/scale/obst", f"ob_{r}nz_f{F}{'' if s == 0 else f'_seed{s}'}_student"
+                    E = episodes(d, nm, CAR_TRACKS)
+                    if len(E) == 20:
+                        vals.append(np.mean([e["ret"] for e in E]))
+                if vals:
+                    pts[r].append((data_steps(game, n), float(np.mean(vals)), float(np.std(vals)), len(vals)))
+        return pts
+    sizes = {"lunar": [50, 150, 400], "reacher": [25, 75, 150], "bic": [20, 50, 100]}[game]
+    full = {"lunar": 970, "reacher": 370, "bic": 170}[game]
+    for n in sizes + ["full"]:
+        dirs = [f"results/{game}/scale/n{n}{'' if s == 0 else f'_seed{s}'}/tuned/main" for s in range(3)]
+        for r in ("vlm", "cnn", "true"):
+            vals = []
+            for d in dirs:
+                E = episodes(d, f"planner_{r}")
+                if len(E) == 30:
+                    vals.append(np.mean([e["ret"] for e in E]))
+            if vals:
+                pts[r].append((data_steps(game, (full if n == "full" else n) + 30), float(np.mean(vals)), float(np.std(vals)), len(vals)))
+    return pts
+
+
+# ------------------------------------------------------------------------------------------------ figures
+def figures(W):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8, "xtick.labelsize": 7,
+                         "ytick.labelsize": 7, "legend.fontsize": 6.5, "axes.spines.top": False,
+                         "axes.spines.right": False, "axes.edgecolor": "#888888", "axes.linewidth": 0.6,
+                         "pdf.fonttype": 42})
+    C = {"planner_vlm": "#2a78d6", "student_vlm": "#7fb0ea", "planner_cnn": "#eb6834", "vae": "#a3a3a3",
+         "vaedr": "#5f5f5f", "dreamer": "#2e9e5b", "dreamer_aug": "#145a32"}
+    LAB = {"planner_vlm": "ours: planner (VLM)", "student_vlm": "ours: student (VLM)", "planner_cnn": "ours: planner (CNN)",
+           "vae": "World Models VAE", "vaedr": "VAE + recolouring", "dreamer": "DreamerV3", "dreamer_aug": "DreamerV3 + recolouring"}
+    # main results
+    fig, axs = plt.subplots(1, 4, figsize=(7.0, 2.1))
+    for ax, g in zip(axs, GAMES):
+        rows = list(C)
+        x = np.arange(len(rows))
+        for k, mode in enumerate(("", "_rc")):
+            ms, sds = [], []
+            for r in rows:
+                st = stat(g, r, mode)
+                ms.append(np.nan if st is None else st[0]); sds.append(0 if st is None else st[1])
+            ax.bar(x + (k - 0.5) * 0.4, ms, 0.38, yerr=sds, color=[C[r] for r in rows], edgecolor="white",
+                   hatch=None if k == 0 else "////", error_kw=dict(lw=0.6, capsize=1.5, ecolor="#333333"))
+        ax.set_xticks([]); ax.set_title(GNAME[g])
+        ax.set_ylabel({"ret": "return", "landed": "success (%)"}[METRIC[g]])
+        ax.axhline(0, color="#888888", lw=0.5)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=C[r]) for r in C] + [plt.Rectangle((0, 0), 1, 1, fc="white", ec="#333333", hatch="////")]
+    fig.legend(handles, [LAB[r] for r in C] + ["unseen colours"], loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.17))
+    fig.tight_layout()
+    fig.savefig(f"{FIG}/main_results.pdf", bbox_inches="tight"); plt.close(fig)
+    # data
+    fig, axs = plt.subplots(1, 4, figsize=(7.0, 1.9))
+    for ax, g in zip(axs, GAMES):
+        for aug, col, lab in ((False, C["dreamer"], "DreamerV3 (training episodes)"), (True, C["dreamer_aug"], "DreamerV3 + recolouring")):
+            cv = dreamer_curve(g, aug)
+            if cv:
+                grid = np.linspace(0, min(c[0].max() for c in cv), 60)
+                ys = []
+                for st, sc in cv:
+                    k = 20
+                    sm = np.convolve(sc, np.ones(k) / k, mode="valid"); stm = st[k - 1:]
+                    ys.append(np.interp(grid, stm, sm))
+                ax.plot(grid, np.mean(ys, 0), color=col, lw=1, label=lab)
+        P = scale_points(g)
+        for r, col, lab in (("vlm", C["planner_vlm"], "ours, VLM reader"), ("cnn", C["planner_cnn"], "ours, CNN reader"),
+                            ("true", "#222222", "ours, simulator state")):
+            if P.get(r):
+                xs, ms, sds, _ = zip(*P[r])
+                ax.errorbar(xs, ms, yerr=sds, color=col, marker="o", ms=3, lw=1, capsize=1.5, label=lab)
+        ax.set_xscale("log"); ax.set_title(GNAME[g]); ax.set_xlabel("simulator steps of data")
+        ax.set_ylabel("return")
+    hs, ls = {}, {}
+    for ax in axs:
+        for h, l in zip(*ax.get_legend_handles_labels()):
+            hs.setdefault(l, h)
+    fig.legend(list(hs.values()), list(hs.keys()), loc="lower center", ncol=5, frameon=False, bbox_to_anchor=(0.5, -0.12))
+    fig.tight_layout()
+    fig.savefig(f"{FIG}/data.pdf", bbox_inches="tight"); plt.close(fig)
+    ALL["scale"] = {g: scale_points(g) for g in GAMES}
+
+
+def fig_envs():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    sys.path.insert(0, "code")
+    from paper_figs import frame_of
+    tasks = [("CarRacing with obstacles", "data/rollouts_obst", "data/rollouts_obst_dreval", "obst", (0, 2)),
+             ("LunarLander", "data/lunar/train", "data/lunar/val_rc", "lunar", (0, 0)),
+             ("Reacher (MuJoCo)", "data/reacher/train", "data/reacher/val_rc", "reacher", (0, 0)),
+             ("Ball-in-Cup (DMC)", "data/bic/train", "data/bic/val_rc", "bic", (0, 0))]
+    states = ["offset, heading, road angle\nat 4 distances, speed, yaw\nrate, grass, nearest block (11)",
+              "position, velocity, angle,\nangular velocity, leg\ncontacts (8; 3 frames)",
+              "joint angles, velocities,\ntarget, fingertip-to-\ntarget offset (10; 3 frames)",
+              "cup position, ball relative\nto the cup, both velocities\n(8; 3 frames)"]
+    fig = plt.figure(figsize=(6.9, 4.05))
+    gs = fig.add_gridspec(3, 4, height_ratios=[1, 1, 0.42], hspace=0.08, wspace=0.06)
+    for jj, (name, dstd, drc, how, (e1, e2)) in enumerate(tasks):
+        for i, (d, ep, lab) in enumerate(((dstd, e1, "training colours"), (drc, e2, "unseen colours (test)"))):
+            ax = fig.add_subplot(gs[i, jj])
+            if how == "bic":
+                F = np.load(os.path.join(d, f"ep_{ep:04d}.npz"))["frames"]; img = F[int(0.3 * len(F))]
+            else:
+                img = frame_of(d, ep, how)
+            ax.imshow(img, interpolation="bilinear"); ax.set_xticks([]); ax.set_yticks([]); ax.set_aspect("auto")
+            for s in ax.spines.values():
+                s.set_visible(True); s.set_color("#bbbbbb"); s.set_linewidth(0.5)
+            if i == 0:
+                ax.set_title(name, fontweight="bold")
+            if jj == 0:
+                ax.set_ylabel(lab, color="#666666")
+        ax = fig.add_subplot(gs[2, jj]); ax.axis("off")
+        ax.text(0.5, 0.95, states[jj], ha="center", va="top", fontsize=6.3, color="#666666", transform=ax.transAxes)
+    fig.savefig(f"{FIG}/envs.pdf", bbox_inches="tight"); plt.close(fig)
+
+
+# ------------------------------------------------------------------------------------------------ appendix tables
+def table_full(game):
+    rows = [("planner, VLM reader (Qwen)", "planner_vlm"), ("planner, CNN reader", "planner_cnn"),
+            ("planner, simulator state", "planner_true")]
+    if game != "obst":
+        rows += [("planner, first settings, VLM reader", "planner0_vlm"), ("planner, first settings, Gemma reader", "planner0_gemma"),
+                 ("planner, first settings, DINOv2 reader", "planner0_dino"),
+                 ("planner, first settings, CNN reader", "planner0_cnn"), ("planner, first settings, simulator state", "planner0_true")]
+    if game == "obst":
+        rows += [("planner, DINOv2 reader", "planner_dino"), ("DAgger student, DINOv2 reader", "student_dino")]
+    rows += [("DAgger student, VLM reader (Qwen)", "student_vlm"), ("DAgger student, Gemma reader", "student_gemma"),
+             ("DAgger student, CNN reader", "student_cnn"), ("actor in imagination, VLM reader", "imag_vlm"),
+             ("actor in imagination, CNN reader", "imag_cnn"), ("actor in imagination, simulator state", "imag_true"),
+             ("planner, VLM reader without recolouring", "norc_vlm"), ("planner, CNN reader without recolouring", "norc_cnn"),
+             ("planner, first settings, VLM reader with moved scenes", "cfaug_vlm"),
+             ("planner, first settings, CNN reader with moved scenes", "cfaug_cnn"),
+             ("World Models VAE + planner", "vae"), ("VAE with recolouring + planner", "vaedr"),
+             ("DreamerV3", "dreamer"), ("DreamerV3 with recolouring", "dreamer_aug")]
+    two = game in ("lunar", "reacher")
+    head = "& \\multicolumn{2}{c}{return} " + ("& \\multicolumn{2}{c}{success (\\%)} " if two else "") + "\\\\"
+    L = ["\\begin{tabular}{l" + ("rrrr" if two else "rr") + "}", "\\toprule", head,
+         "& train & unseen " + ("& train & unseen " if two else "") + "\\\\", "\\midrule"]
+    if game == "obst":
+        rows = [(lab.replace("planner, first settings,", "planner,"), r) for lab, r in rows]
+    for lab, r in rows:
+        cs = []
+        for metric in (["ret", "landed"] if two else ["ret"]):
+            for mode in ("", "_rc"):
+                cs.append("" if (r.endswith("true") and mode) else cell(game, r, mode, metric=metric))
+        if all(c in ("--", "") for c in cs):
+            continue
+        L.append(lab + " & " + " & ".join(cs) + " \\\\")
+    L += ["\\bottomrule", "\\end{tabular}"]
+    open(f"{TAB}/full_{game}.tex", "w").write("\n".join(L) + "\n")
+
+
+def table_perturb():
+    L = ["\\begin{tabular}{lrrrrr}", "\\toprule", " & train & unseen colours & pixel noise & blur & triangular blocks \\\\", "\\midrule"]
+    for lab, r in (("DAgger student, Qwen reader", "vlm"), ("DAgger student, Gemma reader", "gemma"),
+                   ("DAgger student, DINOv2 reader", "dino"), ("DAgger student, CNN reader", "cnn")):
+        cs = [cell("obst", f"student_{r}", m) for m in ("", "_rc", "_noise", "_blur", "_shape")]
+        L.append(lab + " & " + " & ".join(cs) + " \\\\")
+    L += ["\\bottomrule", "\\end{tabular}"]
+    open(f"{TAB}/perturb.tex", "w").write("\n".join(L) + "\n")
+
+
+def numbers():
+    """inline numbers of the text"""
+    def put(name, game, row, mode="", metric=None):
+        r = stat(game, row, mode, metric)
+        fmt = "{:.1f}" if (game == "reacher" and metric == "ret") else "{:.0f}"
+        f = lambda v: fmt.format(v).replace("-", "$-$")  # noqa: E731
+        macro(name, "--" if r is None else f(r[0]))
+        macro(name + "Sd", "--" if r is None else f(r[1]))
+        macro(name + "N", "--" if r is None else str(len(r[2])))          # seeds behind the number
+    for g, G in (("obst", "Obst"), ("lunar", "Lunar"), ("reacher", "Reacher"), ("bic", "Bic")):
+        for row, R in (("planner_vlm", "PlanVlm"), ("planner_cnn", "PlanCnn"), ("planner_true", "PlanTrue"),
+                       ("student_vlm", "StudVlm"), ("student_cnn", "StudCnn"), ("student_gemma", "StudGemma"),
+                       ("imag_vlm", "ImagVlm"), ("imag_true", "ImagTrue"), ("vae", "Vae"), ("vaedr", "Vaedr"),
+                       ("dreamer", "Dream"), ("dreamer_aug", "DreamAug"), ("planner0_vlm", "PlanZVlm"),
+                       ("planner0_gemma", "PlanZGemma"), ("planner0_cnn", "PlanZCnn"), ("norc_vlm", "NorcVlm"), ("norc_cnn", "NorcCnn"),
+                       ("planner0_dino", "PlanZDino"), ("student_dino", "StudDino"), ("planner_dino", "PlanDino")):
+            for mode, M in (("", ""), ("_rc", "Rc")):
+                put(f"{G}{R}{M}", g, row, mode)
+                if g in ("lunar", "reacher"):
+                    put(f"{G}{R}{M}Ret", g, row, mode, metric="ret")
+
+
+def numbers_whatif(W):
+    m = lambda v: "--" if not v else f"{np.mean(v):.2f}"  # noqa: E731
+    G = {"obst": "Obst", "lunar": "Lunar", "reacher": "Reacher", "bic": "Bic"}
+    for g in ("lunar", "reacher", "bic"):
+        macro(f"WmErr{G[g]}", m(W[f"wm_{g}"][0])); macro(f"WmPersist{G[g]}", m(W[f"wm_{g}"][1]))
+        for k in ("oracle", "vlm", "cnn", "gemma", "dino", "vlm_cfaug", "cnn_cfaug"):
+            macro(f"Pipe{G[g]}{k.replace('_cfaug', 'Aug').capitalize()}", m(W[f"pipe_{g}"].get(k, [])))
+    macro("WmErrObst", m([x[0] for x in W["wm_obst"][0]])); macro("WmErrObstMs", m([x[1] for x in W["wm_obst"][0]]))
+    macro("WmPersistObst", m(W["wm_obst"][1])); macro("WmErrObstPhys", m(W["wm_obst_phys"]))
+    for g in GAMES:
+        for fam in ("vlm", "cnn", "gemma", "dino", "vlm_cfaug"):
+            r = W.get(f"reader_{g}_{fam}")
+            nm = fam.replace("_cfaug", "Aug").capitalize()
+            macro(f"RdCorr{G[g]}{nm}", m(r[0]) if r else "--"); macro(f"RdSpur{G[g]}{nm}", m(r[1]) if r else "--")
+    po = W.get("pipe_obst", {})
+    for fam in ("oracle", "vlm", "cnn", "gemma", "dino", "vlm_cfaug"):
+        for kind, K in (("block_mirror", "Block"), ("lat_shift", "Lat"), ("fwd_faster", "Fwd")):
+            v = [x for k, x in po.get(fam, {}).get("multistep_mlp", []) if k == kind]
+            v0 = [x for k, x in po.get(fam, {}).get("planner_mlp", []) if k == kind]
+            pr = [x for k, x in po.get(fam, {}).get("persist", []) if k == kind]
+            F = fam.replace("_cfaug", "aug").capitalize()
+            macro(f"PipeObst{K}{F}", m(v)); macro(f"PipeObst{K}{F}One", m(v0))
+            if fam == "oracle":
+                macro(f"PipeObst{K}Persist", m(pr))
+
+
+def table_readers():
+    """reader accuracy: R^2 on held-out episodes (CarRacing: frames on the road), mean over the state variables and over
+    the three training seeds; training colours / unseen colours. Velocity-like variables separately."""
+    rd = {"obst": lambda f, s: f"results/vlmft/{ {'vlm': 'qwen2b_obst_nz', 'gemma': 'gemma4_obst_nz', 'dino': 'dino_obst_nz', 'cnn': 'cnn_obst_nz'}[f] }{'' if s == 0 else f'_seed{s}'}",
+          "lunar": lambda f, s: f"results/lunar/readers/{ {'vlm': 'vlm2', 'cnn': 'cnn2'}.get(f, f) if s == 0 else f }{'_seed0' if (f == 'gemma' and s == 0) else ('' if s == 0 else f'_seed{s}')}",
+          "reacher": lambda f, s: f"results/reacher/readers/{f}{'_seed0' if (f == 'gemma' and s == 0) else ('' if s == 0 else f'_seed{s}')}",
+          "bic": lambda f, s: f"results/bic/readers/{f}{'_seed0' if (f == 'gemma' and s == 0) else ('' if s == 0 else f'_seed{s}')}"}
+    VEL = {"obst": ["fwd_speed", "yaw_rate"], "lunar": ["vx", "vy", "angvel"], "reacher": ["dq1", "dq2"],
+           "bic": ["cup_vx", "cup_vz", "dvx", "dvz"]}
+    L = ["\\begin{tabular}{l" + "cc" * 4 + "}", "\\toprule",
+         " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{GNAME[g]}}}" for g in GAMES) + " \\\\",
+         " & " + " & ".join(["all", "velocities"] * 4) + " \\\\", "\\midrule"]
+    for lab, fam in (("Qwen3-VL-2B", "vlm"), ("Gemma 4 E2B", "gemma"), ("DINOv2-base", "dino"), ("CNN", "cnn")):
+        for mode, ML in (("val", "training colours"), ("rc", "unseen colours")):
+            cells = []
+            for g in GAMES:
+                a_all, a_vel = [], []
+                for s in range(3):
+                    p = os.path.join(rd[g](fam, s), "metrics.json")
+                    if not os.path.exists(p):
+                        continue
+                    m = json.load(open(p))
+                    key = {"obst": {"val": "val_onroad_r2", "rc": "dr_onroad_r2"}}.get(g, {"val": "val_r2", "rc": "rc_r2"})[mode]
+                    r2 = {k: v for k, v in m.get(key, {}).items() if k != "on_grass" and v == v}
+                    if not r2:
+                        continue
+                    a_all.append(np.mean(list(r2.values()))); a_vel.append(np.mean([r2[k] for k in VEL[g] if k in r2]))
+                ALL[f"readers/{g}/{fam}/{mode}"] = (a_all, a_vel)
+                for v in (a_all, a_vel):
+                    cells.append("--" if not v else f"{np.mean(v):.2f}" + ("" if len(v) == 3 else f"$^{{{len(v)}}}$"))
+            L.append(f"{lab}, {ML} & " + " & ".join(cells) + " \\\\")
+    L += ["\\bottomrule", "\\end{tabular}"]
+    open(f"{TAB}/readers.tex", "w").write("\n".join(L) + "\n")
+
+
+def numbers_data():
+    """our data size (simulator steps) and DreamerV3's training score at that point of its training (mean of the 3 seeds,
+    running mean over 20 training episodes), and the steps DreamerV3 took to pass our VLM agent's test score."""
+    G = {"obst": "Obst", "lunar": "Lunar", "reacher": "Reacher", "bic": "Bic"}
+    for g in GAMES:
+        P = scale_points(g)
+        full = P["vlm"][-1][0] if P["vlm"] else None
+        macro(f"Steps{G[g]}", "--" if full is None else f"{full / 1000:.0f}k")
+        for aug, A in ((False, ""), (True, "Aug")):
+            cv = dreamer_curve(g, aug)
+            if not cv or full is None:
+                macro(f"DreamAt{A}{G[g]}", "--"); macro(f"DreamTotal{A}{G[g]}", "--"); continue
+            at, tot = [], []
+            for st, sc in cv:
+                k = 20; sm = np.convolve(sc, np.ones(k) / k, mode="valid"); stm = st[k - 1:]
+                at.append(np.interp(full, stm, sm)); tot.append(st.max())
+            macro(f"DreamAt{A}{G[g]}", f"{np.mean(at):.0f}".replace("-", "$-$")); macro(f"DreamTotal{A}{G[g]}", f"{np.mean(tot) / 1000:.0f}k")
+
+
+def numbers_cfaug():
+    """seed-0 comparison of the planner (first settings) on the reader trained with moved scenes vs. the usual reader of
+    the same training seed: Cf<Game><Vlm|Cnn>[Rc] and Cf<Game><Vlm|Cnn>[Rc]Base (seed 0 of planner0)."""
+    G = {"lunar": ("Lunar", "landed"), "reacher": ("Reacher", "landed"), "bic": ("Bic", "ret"), "obst": ("Obst", "ret")}
+    for g, (n, m) in G.items():
+        for r, R in (("vlm", "Vlm"), ("cnn", "Cnn")):
+            for rc, RC in (("", ""), ("_rc", "Rc")):
+                base = "planner" if g == "obst" else "planner0"
+                a, b = ALL.get(f"{g}/cfaug_{r}{rc}/{m}"), ALL.get(f"{g}/{base}_{r}{rc}/{m}")
+                # per-seed means list only the complete seeds; a[3] / b[3] hold the episode count of each seed 0-2
+                ok = lambda x: [s_ for s_ in range(3) if x[3][s_] >= N_EP[g]] if x else []  # noqa: E731
+                sa, sb = ok(a), ok(b)
+                both = [s_ for s_ in sa if s_ in sb]
+                va = [a[2][sa.index(s_)] for s_ in both]; vb = [b[2][sb.index(s_)] for s_ in both]
+                macro(f"Cf{n}{R}{RC}", f"{np.mean(va):.0f}" if both else "--")
+                macro(f"Cf{n}{R}{RC}Base", f"{np.mean(vb):.0f}" if both else "--")
+                macro(f"Cf{n}{R}{RC}N", str(len(both)))
+
+
+def numbers_value():
+    """planner + terminal value (games_value / obst_value): seed-0 tuning returns for w = 0 (the planner as it is) and the
+    best w > 0, from choice_w.txt (first field: the chosen w)."""
+    G = {"obst": ("Obst", "results/value_obst/choice_w.txt"), "lunar": ("Lunar", "results/lunar/value/choice_w.txt"),
+         "reacher": ("Reacher", "results/reacher/value/choice_w.txt"), "bic": ("Bic", "results/bic/value/choice_w.txt")}
+    for g, (n, f) in G.items():
+        if not os.path.exists(f):
+            for k in ("ValChosen", "ValBase", "ValBest", "ValBestW"):
+                macro(f"{k}{n}", "--")
+            continue
+        w, js = open(f).read().split(" ", 1)
+        d = {k: v[0] for k, v in json.loads(js).items()}
+        bw = max((k for k in d if k != "0"), key=lambda k: d[k])
+        fmt = (lambda v: f"{v:.2f}") if g == "reacher" else (lambda v: f"{v:.0f}")
+        macro(f"ValChosen{n}", w); macro(f"ValBase{n}", fmt(d["0"]).replace("-", "$-$"))
+        macro(f"ValBest{n}", fmt(d[bw]).replace("-", "$-$")); macro(f"ValBestW{n}", bw)
+        ALL[f"value/{g}"] = d
+
+
+if __name__ == "__main__":
+    table_main(); table_backbone(); numbers_data(); table_readers()
+    W = whatif(); table_whatif(W); numbers_whatif(W)
+    for g in GAMES:
+        table_full(g)
+    table_perturb(); numbers(); numbers_cfaug(); numbers_value()
+    figures(W); fig_envs()
+    with open(f"{OUT}/numbers.tex", "w") as fh:
+        fh.write("% generated by code/paper_v4.py from the result files - do not edit\n")
+        for k, v in sorted(NUM.items()):
+            fh.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")
+    json.dump(ALL, open(f"{OUT}/all.json", "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
+    print("written", OUT)
+    if BAD:
+        print(f"{len(BAD)} unreadable result files (left out):")
+        for f in sorted(BAD):
+            print("  ", f)

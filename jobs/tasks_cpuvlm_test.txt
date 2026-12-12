@@ -1,0 +1,1 @@
+mpc_drive.py --encoder vlmstate:results/vlmft/qwen2b_v3 --states data/states_truerich_v2.npz --dynamics mlp --pessimism 10 --n_pool_eps 200 --P 10 --T 10 --seeds 0 --out results/cpu_vlm_speedtest.json

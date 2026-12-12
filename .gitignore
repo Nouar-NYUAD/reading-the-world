@@ -1,0 +1,7 @@
+data/
+models/
+logs/
+results/*.npz
+__pycache__/
+.code_*/
+results/video/

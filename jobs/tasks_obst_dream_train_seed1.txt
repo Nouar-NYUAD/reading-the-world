@@ -1,0 +1,1 @@
+dream.py --out results/dream_obst/lam3_seed1 --lam 3 --seed 1 --states data/states_truerich_obst.npz --n_pool_eps 300

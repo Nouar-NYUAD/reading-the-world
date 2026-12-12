@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{CarRacing with obstacles} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{Reacher} & \multicolumn{2}{c}{Ball-in-Cup} \\
+ & \multicolumn{2}{c}{student: return} & \multicolumn{2}{c}{planner: landed (\%)} & \multicolumn{2}{c}{planner: on target (\%)} & \multicolumn{2}{c}{planner: return} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+ & train & unseen & train & unseen & train & unseen & train & unseen \\
+\midrule
+Qwen3-VL-2B (LoRA) & 572$\pm$61 & 580$\pm$52 & 32$\pm$17 & 22$\pm$11 & 43$\pm$12 & 30$\pm$3 & 704$\pm$117 & 632$\pm$117 \\
+Gemma 4 E2B (LoRA) & 597$\pm$128 & 611$\pm$121 & \textbf{53$\pm$12} & \textbf{39$\pm$13} & 56$\pm$3 & \textbf{43$\pm$5} & \textbf{781$\pm$27} & \textbf{722$\pm$105} \\
+DINOv2-base (LoRA) & \textbf{631$\pm$108} & \textbf{625$\pm$107} & 26$\pm$2 & 22$\pm$9 & \textbf{58$\pm$7} & 39$\pm$4 & 629$\pm$112 & 555$\pm$122 \\
+CNN from scratch & 525$\pm$153 & 549$\pm$114 & 2$\pm$2 & 0$\pm$0 & 11$\pm$2 & 2$\pm$3 & 408$\pm$59 & 264$\pm$10 \\
+\bottomrule
+\end{tabular}

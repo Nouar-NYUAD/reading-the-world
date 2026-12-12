@@ -1,0 +1,2 @@
+cf_reader_obst.py --encoder vlmstate:results/vlmft/qwen2b_obst_nz --out results/counterfactual/obst_reader_vlm.json
+cf_reader_obst.py --encoder cnnstate:results/vlmft/cnn_obst_nz --out results/counterfactual/obst_reader_cnn.json

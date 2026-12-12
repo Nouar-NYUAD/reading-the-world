@@ -1,0 +1,29 @@
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{return} & \multicolumn{2}{c}{success (\%)} \\
+& train & unseen & train & unseen \\
+\midrule
+planner, VLM reader (Qwen) & $-$4.8$\pm$0.1 & $-$5.3$\pm$0.1 & 44$\pm$10 & 27$\pm$5 \\
+planner, CNN reader & $-$5.5$\pm$0.1 & $-$7.5$\pm$0.1 & 13$\pm$5 & 2$\pm$2 \\
+planner, simulator state & $-$4.3$\pm$0.0 &  & 96$\pm$2 &  \\
+planner, first settings, VLM reader & $-$5.3$\pm$0.1 & $-$5.6$\pm$0.1 & 43$\pm$12 & 30$\pm$3 \\
+planner, first settings, Gemma reader & $-$5.0$\pm$0.0 & $-$5.2$\pm$0.0 & 56$\pm$3 & 43$\pm$5 \\
+planner, first settings, DINOv2 reader & $-$5.1$\pm$0.1 & $-$5.4$\pm$0.1 & 58$\pm$7 & 39$\pm$4 \\
+planner, first settings, CNN reader & $-$5.9$\pm$0.1 & $-$7.6$\pm$0.0 & 11$\pm$2 & 2$\pm$3 \\
+planner, first settings, simulator state & $-$4.7$\pm$0.0 &  & 87$\pm$5 &  \\
+DAgger student, VLM reader (Qwen) & $-$5.4$\pm$0.3 & $-$5.8$\pm$0.5 & 19$\pm$10 & 11$\pm$8 \\
+DAgger student, Gemma reader & $-$4.8$\pm$0.2 & $-$5.0$\pm$0.2 & 28$\pm$6 & 16$\pm$8 \\
+DAgger student, CNN reader & $-$5.5$\pm$0.0 & $-$6.9$\pm$0.1 & 11$\pm$6 & 2$\pm$3 \\
+actor in imagination, VLM reader & $-$6.2$\pm$0.5 & $-$6.9$\pm$0.6 & 48$\pm$7 & 28$\pm$3 \\
+actor in imagination, CNN reader & $-$7.8$\pm$0.3 & $-$9.8$\pm$0.6 & 8$\pm$2 & 4$\pm$2 \\
+actor in imagination, simulator state & $-$4.5$\pm$0.2 &  & 96$\pm$2 &  \\
+planner, VLM reader without recolouring & $-$5.4$\pm$0.1 & $-$7.4$\pm$0.2 & 32$\pm$4 & 8$\pm$2 \\
+planner, CNN reader without recolouring & $-$5.9$\pm$0.1 & $-$24.7$\pm$9.7 & 10$\pm$7 & 1$\pm$2 \\
+planner, first settings, VLM reader with moved scenes & $-$5.2$\pm$0.1 & $-$5.5$\pm$0.1 & 56$\pm$4 & 28$\pm$8 \\
+planner, first settings, CNN reader with moved scenes & $-$5.9$\pm$0.0 & $-$7.9$\pm$0.1 & 9$\pm$4 & 2$\pm$2 \\
+World Models VAE + planner & $-$15.8$\pm$4.1 & $-$32.9$\pm$22.1 & 0$\pm$0 & 0$\pm$0 \\
+VAE with recolouring + planner & $-$12.9$\pm$0.7 & $-$23.0$\pm$1.8 & 1$\pm$2 & 2$\pm$2 \\
+DreamerV3 & $-$5.0$\pm$0.1 & $-$12.6$\pm$0.5 & 99$\pm$2 & 0$\pm$0 \\
+DreamerV3 with recolouring & $-$5.3$\pm$0.1 & $-$6.8$\pm$0.1 & 83$\pm$7 & 20$\pm$5 \\
+\bottomrule
+\end{tabular}
