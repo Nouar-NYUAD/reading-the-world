@@ -184,7 +184,8 @@ def table_main():
         for mode in ("", "_rc"):
             vals = [(mval(g, r, mode) if r != "planner_true" else None) for _, r in rows]
             vals = [v if v is not None else -1e9 for v in vals]
-            best[(g, mode)] = int(np.argmax(vals))
+            dec = 1 if g == "reacher" and METRIC[g] == "ret" else 0       # ties at the printed precision all bold
+            best[(g, mode)] = {k for k, v in enumerate(vals) if round(v, dec) == round(max(vals), dec)}
     L = ["\\begin{tabular}{l" + "rr" * 4 + "}", "\\toprule",
          " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{GNAME[g]}}}" for g in GAMES) + " \\\\",
          " & " + " & ".join(["\\multicolumn{2}{c}{return}", "\\multicolumn{2}{c}{landed (\\%)}",
@@ -199,7 +200,7 @@ def table_main():
             for mode in ("", "_rc"):
                 if r in ("planner_true", "imag_true") and mode == "_rc":
                     cells.append(""); continue
-                cells.append(cell(g, r, mode, bold=(best[(g, mode)] == i)))
+                cells.append(cell(g, r, mode, bold=(i in best[(g, mode)])))
         L.append(lab + " & " + " & ".join(cells) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
     open(f"{TAB}/main.tex", "w").write("\n".join(L) + "\n")

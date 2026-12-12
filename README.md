@@ -29,7 +29,8 @@ latent has no fixed meaning: one cannot read a variable, set it, or ask what wou
 
 We fine-tune a large **pretrained vision model** (Qwen3-VL-2B, Gemma 4 E2B or DINOv2-base, each with LoRA and a
 regression head) to **read an interpretable state** from the camera frames: positions, velocities, the road ahead, the
-next obstacle. A world model (MLP) learned on that state from offline, reward-free data **plans** with the cross-entropy
+next obstacle. A world model (MLP) learned on that state from offline expert trajectories with simulator state labels (on CarRacing
+also the recorded rewards) **plans** with the cross-entropy
 method and a data-support penalty, and **teaches a fast policy** with DAgger. Because the state has a fixed meaning, we
 can test **what-if** queries against the simulator.
 
@@ -46,7 +47,7 @@ can test **what-if** queries against the simulator.
 
 Every system is tested on 30 test seeds (CarRacing: 20 test tracks) in the training colours and in colours never seen
 in training. Readers, world models and policies are trained with **three training seeds**; we report mean ± sd over
-seeds.
+seeds (population sd; with three seeds, differences are descriptive).
 
 ## Results
 
@@ -76,12 +77,13 @@ Reader backbones, same recipe (CarRacing: DAgger student; the others: planner; f
 
 What we find:
 
-- Every pretrained reader beats the same reader trained from scratch on every task, and the vision-only DINOv2 is about
-  as good as the VLMs: large-scale pretraining matters more than language.
-- Pixel-latent world models (World Models' VAE) fail wherever the task depends on a few-pixel object.
+- Every tested pretrained reader beats our CNN reader trained from scratch on every task, and the vision-only DINOv2 is
+  about as good as the VLMs, so a language model is not required. The CNN also differs in architecture and input size,
+  so this does not isolate pretraining; Gemma's batch 8 gives it 4x the updates on the three smaller tasks.
+- The World Models VAE baseline fails on the three tasks that depend on a few-pixel object.
 - DreamerV3 is stronger in the training colours on three tasks and on par on Ball-in-Cup. In unseen colours it collapses
   unless it gets the same kind of colour augmentation; with it, it is as robust as our agent. Robustness comes largely
-  from augmentation, but without augmentation the pretrained reader keeps part of it on two tasks and a CNN on none.
+  from augmentation, but without augmentation the pretrained reader keeps much of it on two tasks, while the CNN reader loses most of it on all four.
 - What if (`paper/tables/whatif.tex`): after a push or a moved object, our world model predicts the effect after ten
   steps with a median error of 0.08 (LunarLander) and 0.07 (Reacher) of the effect, against 0.21 and 0.63 for assuming
   the change persists. From pixels, reading errors dominate; training the reader on moved scenes reduces them.
