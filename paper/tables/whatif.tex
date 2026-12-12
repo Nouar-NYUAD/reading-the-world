@@ -5,6 +5,7 @@
 \multicolumn{5}{l}{\emph{World model on the simulator state} (error of the predicted effect after 10 steps)} \\
 \quad our world model & 6.56$\pm$0.57 & 0.08$\pm$0.00 & 0.07$\pm$0.01 & 0.62$\pm$0.08 \\
 \quad change persists (reference) & 1.14$\pm$0.00 & 0.21$\pm$0.00 & 0.63$\pm$0.00 & 1.00$\pm$0.00 \\
+\quad no effect predicted (reference) & 1.00 & 1.00 & 1.00 & 0.01$\pm$0.00 \\
 \multicolumn{5}{l}{\emph{Reader on a changed image} (correlation of its change with the true change)} \\
 \quad Qwen3-VL-2B & 0.99$\pm$0.00 & 0.96$\pm$0.00 & 0.99$\pm$0.00 & 0.97$\pm$0.00 \\
 \quad Gemma 4 E2B & 0.99$\pm$0.00 & 0.96$\pm$0.00 & 0.99$\pm$0.00 & 0.98$\pm$0.00 \\
@@ -18,6 +19,7 @@
 \quad Qwen3-VL-2B, moved-scene training & 0.35$\pm$0.08 & 1.20$\pm$0.03 & 1.07$\pm$0.05 & 0.73$\pm$0.01 \\
 \multicolumn{5}{l}{\emph{Whole method from pixels} (error of the predicted effect after 10 steps, relative to the change)} \\
 \quad simulator state (reference) & 1.12 & 0.11 & 0.08 & 0.05 \\
+\quad no effect predicted (reference) & 1.00 & 1.00 & 1.01 & 0.03 \\
 \quad Qwen3-VL-2B reader & 1.17$\pm$0.03 & 1.15$\pm$0.02 & 0.83$\pm$0.03 & 0.05$\pm$0.00 \\
 \quad Gemma 4 E2B reader & 1.15$\pm$0.01 & 0.65$\pm$0.04 & 0.48$\pm$0.02 & 0.05$\pm$0.00 \\
 \quad DINOv2-base reader & 1.19$\pm$0.01 & 1.05$\pm$0.04 & 0.55$\pm$0.00 & 0.05$\pm$0.00 \\

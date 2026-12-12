@@ -11,6 +11,26 @@ import sys
 
 import numpy as np
 
+if os.environ.get("PAPER_TRACE") == "1":                  # record every input file read -> paper_v4/inputs.txt (release)
+    import atexit
+    import builtins
+    _READ = set()
+    _open, _npload = builtins.open, np.load
+
+    def _rec(f, mode="r"):
+        if isinstance(f, (str, os.PathLike)) and "r" in str(mode) and os.path.isfile(f):
+            _READ.add(os.path.relpath(os.path.abspath(f)))
+
+    def _traced_open(f, mode="r", *a, **k):
+        _rec(f, mode)
+        return _open(f, mode, *a, **k)
+
+    def _traced_npload(f, *a, **k):
+        _rec(f)
+        return _npload(f, *a, **k)
+    builtins.open, np.load = _traced_open, _traced_npload
+    atexit.register(lambda: _open("paper_v4/inputs.txt", "w").write("\n".join(sorted(_READ)) + "\n"))
+
 OUT = "paper_v4"
 TAB, FIG = f"{OUT}/tables", f"{OUT}/figures"
 os.makedirs(TAB, exist_ok=True); os.makedirs(FIG, exist_ok=True)
@@ -241,24 +261,26 @@ def whatif():
     # (relative to the true effect; Ball-in-Cup: relative to the size of the change, since its effect dies out: the
     # cup is pulled back, |E_10| -> 0)
     for g in ("lunar", "reacher", "bic"):
-        errs, pers = [], []
+        errs, pers, zero = [], [], []
         for s in range(3):
             d = j(f"results/counterfactual/{g}_wm_seed{s}.json")
             if d is None:
                 continue
             if g == "bic":
                 z = np.load(f"results/counterfactual/{g}_wm_seed{s}.npz")
-                e_k, p_k = [], []
+                e_k, p_k, z_k = [], [], []
                 for k in d["kinds"]:
                     E, Eh, B = z[f"{k}_E"], z[f"{k}_Ehat"], z[f"{k}_base"]
                     n0 = np.linalg.norm(B[:, 0], axis=1) + 1e-9
                     e_k.append(np.median(np.linalg.norm(Eh[:, 9] - E[:, 9], axis=1) / n0))
                     p_k.append(np.median(np.linalg.norm(B[:, 9] - E[:, 9], axis=1) / n0))
-                errs.append(np.mean(e_k)); pers.append(np.mean(p_k))
+                    z_k.append(np.median(np.linalg.norm(E[:, 9], axis=1) / n0))   # predicting no effect: |E| / |Delta|
+                errs.append(np.mean(e_k)); pers.append(np.mean(p_k)); zero.append(np.mean(z_k))
                 continue
             errs.append(np.mean([k["rel_err_median"]["10"] for k in d["kinds"].values()]))
             pers.append(np.mean([k["rel_err_persist_median"]["10"] for k in d["kinds"].values()]))
         out[f"wm_{g}"] = (errs, pers)
+        out[f"wm_{g}_zero"] = zero if g == "bic" else [1.0]          # |E|-normalised: no effect scores exactly 1
     errs, pers = [], []
     for s in range(3):
         d = j(f"results/counterfactual/whatif_ext/ms_seed{s}.json")        # CarRacing, rich state, multi-step trained
@@ -328,6 +350,9 @@ def whatif():
         a = pipe(p if os.path.exists(p) else f"results/counterfactual/pipe_{g}_cfaug_scores.json", ["oracle", "vlm", "cnn", "gemma", V, C])
         b = pipe(f"results/counterfactual/pipe_{g}_cfaug_scores.json", [V + "_cfaug", C + "_cfaug"])
         bs = [pipe(f"results/counterfactual/pipe_{g}_cfaug_seed{k}_scores.json", [f"vlm_cfaug_seed{k}", f"cnn_cfaug_seed{k}"]) for k in (1, 2)]
+        dz = j(p if os.path.exists(p) else f"results/counterfactual/pipe_{g}_cfaug_scores.json")
+        tz = (dz or {}).get("sources", {}).get("oracle", {}).get("all", {}).get("true_effect_vs_change_median")
+        out[f"pipe_{g}_zero"] = [tz["10"]] if tz else []
         out[f"pipe_{g}"] = {"oracle": a.get("oracle", []),
                             "vlm": a.get("vlm", []) + (a.get(V, []) if V != "vlm" else []),
                             "cnn": a.get("cnn", []) + (a.get(C, []) if C != "cnn" else []),
@@ -377,6 +402,7 @@ def table_whatif(W):
     e_o = [x[0] for x in W["wm_obst"][0]]                 # the planner's own (one-step) world model, as for the games
     L.append("\\quad our world model & " + " & ".join([f(e_o)] + [f(W[f"wm_{g}"][0]) for g in ("lunar", "reacher", "bic")]) + " \\\\")
     L.append("\\quad change persists (reference) & " + " & ".join([f(W["wm_obst"][1])] + [f(W[f"wm_{g}"][1]) for g in ("lunar", "reacher", "bic")]) + " \\\\")
+    L.append("\\quad no effect predicted (reference) & " + " & ".join([f([1.0])] + [f(W.get(f"wm_{g}_zero", [])) for g in ("lunar", "reacher", "bic")]) + " \\\\")
     L.append("\\multicolumn{5}{l}{\\emph{Reader on a changed image} (correlation of its change with the true change)} \\\\")
     for fam, lab in (("vlm", "Qwen3-VL-2B"), ("gemma", "Gemma 4 E2B"), ("dino", "DINOv2-base"), ("cnn", "CNN")):
         L.append(f"\\quad {lab} & " + " & ".join(f(W.get(f"reader_{g}_{fam}", ([], []))[0] if W.get(f"reader_{g}_{fam}") else [])
@@ -394,6 +420,8 @@ def table_whatif(W):
                      ("dino", "DINOv2-base reader"),
                      ("cnn", "CNN reader")):
         L.append(f"\\quad {lab} & " + " & ".join([f(blk(fam))] + [f(W[f"pipe_{g}"].get(fam, [])) for g in ("lunar", "reacher", "bic")]) + " \\\\")
+        if fam == "oracle":                               # CarRacing block is |E|-normalised (no effect = 1), the games |Delta|
+            L.append("\\quad no effect predicted (reference) & " + " & ".join([f([1.0])] + [f(W.get(f"pipe_{g}_zero", [])) for g in ("lunar", "reacher", "bic")]) + " \\\\")
     L.append("\\quad Qwen3-VL-2B reader, moved-scene training & " + " & ".join(
         [f(blk("vlm_cfaug"))] + [f(W[f"pipe_{g}"].get("vlm_cfaug", [])) for g in ("lunar", "reacher", "bic")]) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
@@ -408,13 +436,28 @@ REPEAT = {"lunar": 2, "reacher": 1, "bic": 4, "obst": 4}
 def data_steps(game, n_eps_total):
     """simulator steps (the env's own step: LunarLander / CarRacing frames, Reacher / Ball-in-Cup control steps) of the
     offline data of n episodes (mean episode length of the training data)."""
+    return int(n_eps_total * steps_per_episode(game))
+
+
+DATA_SUMMARY = "results/data_summary.json"     # mean simulator steps per offline episode, so the paper can be rebuilt
+                                               # from the released result files without the frame data (data/)
+
+
+def steps_per_episode(game):
+    S = json.load(open(DATA_SUMMARY)) if os.path.exists(DATA_SUMMARY) else {}
     d = {"lunar": "data/lunar/train", "reacher": "data/reacher/train", "bic": "data/bic/train"}.get(game)
-    if game == "obst":
+    if game == "obst" and os.path.exists("data/states_truerich_obst.npz"):
         z = np.load("data/states_truerich_obst.npz")
-        return int(n_eps_total * (z["n_act"].mean() * 4 + 50))
-    fs = sorted(glob.glob(f"{d}/ep_*.npz"))[:200]
-    T = np.mean([len(np.load(f)["actions"]) for f in fs]) * REPEAT[game]
-    return int(n_eps_total * T)
+        S[game] = float(z["n_act"].mean() * 4 + 50)
+    elif game != "obst" and glob.glob(f"{d}/ep_*.npz"):
+        fs = sorted(glob.glob(f"{d}/ep_*.npz"))[:200]
+        S[game] = float(np.mean([len(np.load(f)["actions"]) for f in fs]) * REPEAT[game])
+    elif game not in S:
+        raise FileNotFoundError(f"neither the offline data of {game} nor {DATA_SUMMARY}")
+    else:
+        return S[game]
+    json.dump(S, open(DATA_SUMMARY, "w"), indent=1)
+    return S[game]
 
 
 def dreamer_curve(game, aug=False):
@@ -531,6 +574,9 @@ def figures(W):
 
 
 def fig_envs():
+    if not os.path.isdir("data/rollouts_obst"):         # example frames need the offline data; keep the released figure
+        print("fig_envs: no offline frame data (data/), figures/envs.pdf left as released")
+        return
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -638,6 +684,7 @@ def numbers_whatif(W):
     G = {"obst": "Obst", "lunar": "Lunar", "reacher": "Reacher", "bic": "Bic"}
     for g in ("lunar", "reacher", "bic"):
         macro(f"WmErr{G[g]}", m(W[f"wm_{g}"][0])); macro(f"WmPersist{G[g]}", m(W[f"wm_{g}"][1]))
+        macro(f"WmZero{G[g]}", m(W.get(f"wm_{g}_zero", []))); macro(f"PipeZero{G[g]}", m(W.get(f"pipe_{g}_zero", [])))
         for k in ("oracle", "vlm", "cnn", "gemma", "dino", "vlm_cfaug", "cnn_cfaug"):
             macro(f"Pipe{G[g]}{k.replace('_cfaug', 'Aug').capitalize()}", m(W[f"pipe_{g}"].get(k, [])))
     macro("WmErrObst", m([x[0] for x in W["wm_obst"][0]])); macro("WmErrObstMs", m([x[1] for x in W["wm_obst"][0]]))

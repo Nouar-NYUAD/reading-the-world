@@ -1,0 +1,16 @@
+seed_ll_1.out:vlm: 113021 train stacks, 3652 val stacks (nf 3, gap 2), 7062 steps
+seed_ll_1.out:cnn: 113021 train stacks, 3652 val stacks (nf 3, gap 2), 28248 steps
+seed_rc_1.out:vlm: 18870 train stacks, 1530 val stacks (nf 3, gap 2), 2356 steps
+seed_rc_1.out:cnn: 18870 train stacks, 1530 val stacks (nf 3, gap 2), 11780 steps
+seed_bic_1.out:vlm: 42670 train stacks, 7530 val stacks (nf 3, gap 2), 2666 steps
+seed_bic_1.out:cnn: 42670 train stacks, 7530 val stacks (nf 3, gap 2), 13330 steps
+gm_lunar_seed1.out:vlm: 113021 train stacks, 3652 val stacks (nf 3, gap 2), 28254 steps
+gm_reacher_seed1.out:vlm: 18870 train stacks, 1530 val stacks (nf 3, gap 2), 9432 steps
+gm_bic_seed1.out:vlm: 42670 train stacks, 7530 val stacks (nf 3, gap 2), 10666 steps
+dino_ll_s1.out:dino: 113021 train stacks, 3652 val stacks (nf 3, gap 2), 7062 steps
+dino_rc_s1.out:dino: 18870 train stacks, 1530 val stacks (nf 3, gap 2), 2356 steps
+dino_bic_s1.out:dino: 42670 train stacks, 7530 val stacks (nf 3, gap 2), 2666 steps
+ob_rd_vlm_seed1.out: ARCH=vlm EPOCHS=4 "steps": 7892
+ob_rd_gemma_seed1.out: ARCH=vlm EPOCHS=4 "steps": 7892
+ob_rd_cnn_seed1.out: ARCH=cnn EPOCHS=10 "steps": 2470
+dino_rd_obst_seed0.out: ARCH=dino EPOCHS=4 "steps": 7892
