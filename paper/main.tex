@@ -40,8 +40,9 @@ on the world model controls the agent and teaches a fast policy. We compare thre
 vision--language models (Qwen3-VL-2B, Gemma~4~E2B) and the vision-only DINOv2, with a CNN reader trained from scratch,
 on four tasks (CarRacing with obstacles, LunarLander, MuJoCo Reacher and DeepMind Control Ball-in-Cup), each also tested
 in unseen colours, with three training seeds. Every tested pretrained reader beats our from-scratch CNN on every task,
-and the vision-only DINOv2 is about as good as Qwen3-VL, so a language model is not required; the same DINOv2
-architecture trained from random weights with the same recipe does not learn to read the state. The World Models VAE
+and the vision-only DINOv2 is about as good as Qwen3-VL, so a language model is not required; trained from random weights
+under the same schedule, the same DINOv2 architecture reads the state far less accurately and fails in control on all
+four tasks. The World Models VAE
 baseline fails on the three tasks that depend on a few-pixel object. Against the official DreamerV3, our agent is on
 par on Ball-in-Cup (\BicPlanVlm\ vs.\ \BicDream) and keeps its skill in unseen colours, where DreamerV3 trained on the
 standard colours collapses on three tasks; trained with the same kind of colour augmentation, however, DreamerV3 is as
@@ -83,13 +84,14 @@ would choose. The world model is learned on this state from the simulator labels
 the read state. On top of it we plan with the cross-entropy method and distil the planner into a fast policy with
 DAgger~\citep{ross2011dagger}.
 
-Our contributions are:
+Our contributions are empirical lessons about readable world models:
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \item \emph{A world-model agent with a readable state from pixels}, evaluated on four tasks, each also in unseen
 colours, with three training seeds.
 \item \emph{Pretrained readers beat a scratch CNN, and language is not required:} Qwen3-VL, Gemma~4 and the
 vision-only DINOv2 all beat a CNN reader trained from scratch on every task, DINOv2 is about as good as the VLMs, and
-DINOv2's architecture trained from random weights with the same recipe fails on every task.
+DINOv2's architecture trained from random weights under the same schedule reads the state far less accurately and
+fails in control on every task.
 \item \emph{A comparison with pixel-latent baselines} (the official DreamerV3, with and without our colour
 augmentation, and World Models' VAE): the VAE baseline fails on the three tasks with a few-pixel object, and robustness
 to new colours comes largely from augmentation, although the pretrained reader keeps part of it without augmentation and
@@ -325,12 +327,13 @@ as good as Qwen3-VL: better on CarRacing (student \ObstStudDino) and Reacher (\R
 (Tables~\ref{tab:whatif} and~\ref{tab:readers}). A language model is thus not required. Because our CNN differs from
 the pretrained readers in architecture and input size, we also trained the DINOv2-base architecture from random
 weights with the same data, labels, augmentation, epochs and controller (all weights trained, since LoRA on random
-weights would leave nothing to adapt). It does not learn to read the state: its mean $R^2$ is \RtwoLunarDinorand\ on
+weights would leave nothing to adapt). It reads the state far less accurately, though it learns a few variables (Table~\ref{tab:readers_full}): its
+mean $R^2$ is \RtwoLunarDinorand\ on
 LunarLander, \RtwoReacherDinorand\ on Reacher, \RtwoBicDinorand\ on Ball-in-Cup and \RtwoObstDinorand\ on CarRacing,
 against \RtwoLunarDino, \RtwoReacherDino, \RtwoBicDino\ and \RtwoObstDino\ when pretrained, and the agent fails on
 every task (\LunarPlanZDinorand\% landed, \ReacherPlanZDinorand\% on target, Ball-in-Cup \BicPlanZDinorand, CarRacing
-student \ObstStudDinorand; Table~\ref{tab:backbone}). With our data and training budget the pretrained weights are thus
-what makes this backbone work. Gemma~4 shows that a stronger model can be dropped in.
+student \ObstStudDinorand; Table~\ref{tab:backbone}). Pretrained initialisation is thus effective with our data and budget,
+which does not show that training from scratch cannot work. Gemma~4 shows that a stronger model can be dropped in.
 
 \subsection{Readers without colour augmentation}\label{sec:norc}
 To separate what the VLM's pretraining contributes from what the augmentation contributes, we trained the VLM and CNN
@@ -374,7 +377,8 @@ weight chosen on the tuning seeds) lowered the tuning return on every task (with
 The reader and the world model are trained with simulator labels (the CNN and DINOv2 readers use the same labels) on
 offline data from noisy expert controllers; DreamerV3 needs neither. The comparison with DreamerV3 also differs in input
 ($64\times64$ frames) and, on Ball-in-Cup, in action repeat (1 for DreamerV3, 4 for our agent). The randomly initialised DINOv2 was
-trained with the pretrained readers' recipe; a longer schedule designed for training from scratch might narrow the gap.
+trained with the pretrained readers' schedule, all weights trained (the pretrained one uses LoRA); a schedule for
+training from scratch, or full fine-tuning of the pretrained model, would match them more closely.
 The backbones' training budgets differ (Table~\ref{tab:backbone}). With three seeds
 and close results (e.g.\ the CarRacing students), small differences are not conclusive. The whole-method what-if test
 uses one world model. On CarRacing and LunarLander the test colourings come from the same random family as the training
@@ -459,7 +463,35 @@ first three tasks (memory), 28,254 / 9,432 / 10,666 / 7,892 updates; CNN, 8 / 20
 CarRacing), 28,248 / 11,780 / 13,330 / 2,470 updates. The numbers are taken from the training logs (excerpts in \texttt{results/reader\_training\_steps.txt}).
 The randomly initialised DINOv2 uses the pretrained DINOv2's batch, epochs and updates. Compute: all jobs of this
 project, including tuning, preliminary and failed runs, used about 600 GPU-hours (NVIDIA A100) and 9,300 CPU core-hours
-(cluster accounting).
+(cluster accounting). Table~\ref{tab:compute} gives the resources and wall time of each kind of run; every GPU job used
+one NVIDIA A100 (40 or 80\,GB).
+
+\begin{table}[h]
+\centering\scriptsize
+\caption{Resources per run of one training seed (cluster accounting): CPU cores and memory requested, GPUs, and the
+median wall time over seeds. Several game jobs bundle stages, as listed.}\label{tab:compute}
+\begin{tabular}{p{6.5cm}llp{3.0cm}}
+\toprule
+run & cores / memory & GPUs & wall time (h) \\
+\midrule
+CarRacing reader: Qwen3-VL / Gemma~4 / DINOv2 / DINOv2 random init / CNN & 8 / 96\,GB & 1 & 1.6 / 2.5 / 0.2 / 0.3 / 0.4 \\
+CarRacing DAgger student (any reader) & 8 / 96\,GB & 1 & 0.7--1.4 \\
+CarRacing planner, 30 test seeds in both colourings & 12 / 110\,GB & 1 & 1.0 \\
+Games (LunarLander / Reacher / Ball-in-Cup): world model, Qwen3-VL and CNN readers, planner tests & 8 / 128\,GB & 1 & 4.9 / 1.4 / 1.5 \\
+Games: Gemma~4 reader and planner tests & 8 / 128\,GB & 1 & 6.6 / 1.3 / 1.8 \\
+Games: DINOv2 reader, what-if scores and planner tests & 16 / 160\,GB & 1 & 0.4 / 0.1 / 0.2 \\
+\quad the same, random init & 16 / 160\,GB & 1 & 0.8 / 0.2 / 0.3 \\
+Games: DAgger student & 8 / 96\,GB & 1 & 0.1--0.7 \\
+DreamerV3 (CarRacing / LunarLander / Reacher / Ball-in-Cup) & 16 / 110\,GB & 1 & 9.9 / 4.3 / 2.6 / 4.3 \\
+\quad the same, with recolouring & 16 / 110\,GB & 1 & 6.4 / 3.7 / 4.2 / 4.3 \\
+World Models VAE baseline, CarRacing & 32 / 480\,GB & 0 & 1.9 \\
+World Models VAE baseline, games (with or without recolouring) & 12 / 110\,GB & 1 & 0.1--0.5 \\
+What-if tests of the whole method, all seeds & 16--32 / 96--160\,GB & 0--1 & 1.2--1.5 \\
+Ablations (data size, no recolouring), per task and seed & 8--16 / 96--160\,GB & 1 & 0.1--4.7 \\
+Offline data collection, per task & 12--32 / 64--480\,GB & 0--1 & $<$0.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Reader accuracy per variable}\label{app:readers}
 \begin{table}[!htbp]\centering\scriptsize
@@ -520,7 +552,7 @@ not comparable across rows).}
 \item {\bf Limitations}
     \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Section~5 (Limitations): simulator labels, expert offline data, differences from DreamerV3 in input and action repeat, the randomly initialised DINOv2 trained with the pretrained recipe only, different backbone training budgets, three seeds, one world model in the whole-method what-if test, the colour family of the test colourings, DINOv2 tested with augmentation only, what-if limits on CarRacing, simulated scenes.
+    \item[] Justification: Section~5 (Limitations): simulator labels, expert offline data, differences from DreamerV3 in input and action repeat, the randomly initialised DINOv2 trained with the pretrained schedule only (all weights vs.\ LoRA), different backbone training budgets, three seeds, one world model in the whole-method what-if test, the colour family of the test colourings, DINOv2 tested with augmentation only, what-if limits on CarRacing, simulated scenes.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer NA means that the paper has no limitation while the answer No means that the paper has limitations, but those are not discussed in the paper. 
@@ -617,7 +649,7 @@ with one world model (Table~2 caption).
 \item {\bf Experiments compute resources}
     \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
     \item[] Answer: \answerYes{}
-    \item[] Justification: We state the hardware (NVIDIA A100 GPUs), the time to read the state (0.02--0.12\,s per decision, Section~5), the reader training budgets and the total compute of all jobs of the project, including tuning, preliminary and failed runs (Appendix~B).
+    \item[] Justification: We state the hardware (NVIDIA A100 GPUs), the time to read the state (0.02--0.12\,s per decision, Section~5), the reader training budgets, the cores, memory, GPUs and wall time of each kind of run (Table~\ref{tab:compute}) and the total compute of all jobs of the project, including tuning, preliminary and failed runs (Appendix~B).
     \item[] Guidelines:
     \begin{itemize}
         \item The answer NA means that the paper does not include experiments.

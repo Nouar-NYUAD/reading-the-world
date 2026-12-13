@@ -27,13 +27,13 @@ if [ -f $B/main.tex ]; then
   if [ "${RENDER:-0}" = 1 ]; then          # page images (for checking the layout off the cluster) + where sections start
     rm -rf pages; mkdir -p pages
     $PY - <<'PYR'
-import fitz
+import fitz, os
 d = fitz.open("main.pdf")
 for i, pg in enumerate(d):
-    if i < 12:
+    if i < int(os.environ.get("RENDER_MAX", 12)):
         pg.get_pixmap(dpi=110).save(f"pages/p{i + 1:02d}.png")
     t = pg.get_text()
-    for key in ("Limitations", "Conclusion", "Code and data availability", "References", "Full results", "ICWM Paper Checklist"):
+    for key in ("Limitations", "Conclusion", "Code and data availability", "References", "Full results", "Resources per run", "ICWM Paper Checklist"):
         if key in t:
             print(f"page {i + 1}: {key}")
 print("pages", len(d))

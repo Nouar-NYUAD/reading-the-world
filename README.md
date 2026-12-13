@@ -80,8 +80,9 @@ What we find:
 
 - Every tested pretrained reader beats our CNN reader trained from scratch on every task, and the vision-only DINOv2 is
   about as good as the VLMs, so a language model is not required. The same DINOv2-base architecture trained from random
-  weights with the same recipe does not learn to read the state (mean R² −0.09 to 0.47 against 0.85 to 0.96 pretrained)
-  and fails on every task, so with our data and budget the pretrained weights are what make this backbone work. Gemma's
+  weights under the same schedule reads the state far less accurately (mean R² −0.09 to 0.47 against 0.85 to 0.96
+  pretrained) and fails in control on every task: pretrained initialisation is effective with our data and budget,
+  which does not show that training from scratch cannot work (the random one trains all weights, the pretrained one LoRA). Gemma's
   batch 8 gives it 4x the updates on the three smaller tasks.
 - The World Models VAE baseline fails on the three tasks that depend on a few-pixel object.
 - DreamerV3 is stronger in the training colours on three tasks and on par on Ball-in-Cup. In unseen colours it collapses
