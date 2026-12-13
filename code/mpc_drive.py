@@ -243,10 +243,8 @@ if __name__ == "__main__":
     p.add_argument("--encoder", default="vae")
     p.add_argument("--states", default=None, help="pool file; default data/latents.npz for vae, "
                                                   "data/states_<encoder>.npz otherwise")
-    p.add_argument("--dynamics", default="tabpfn", choices=["tabpfn", "tabpfn-perdim", "knn", "lgp", "mlp", "mlp_ms"])
+    p.add_argument("--dynamics", default="mlp", choices=["mlp", "mlp_ms"])
     p.add_argument("--strategy", default="trajretrieval", choices=["trajretrieval", "retrieval", "random"])
-    p.add_argument("--version", default="v3.5-fast")
-    p.add_argument("--n_est", type=int, default=1)
     p.add_argument("--H", type=int, default=200)
     p.add_argument("--P", type=int, default=10)
     p.add_argument("--n_cand", type=int, default=64)
@@ -309,7 +307,7 @@ if __name__ == "__main__":
             from distill import Policy
             ctl = Policy(a.policy)
         else:
-            ctl = CEMCtl(Dy.make_dynamics(a.dynamics, X, Y, a.version, a.n_est, a.wm_seed), pool, D, a, rng, rew)
+            ctl = CEMCtl(Dy.make_dynamics(a.dynamics, X, Y, seed=a.wm_seed), pool, D, a, rng, rew)
         r = run_episode(ctl, enc, a, a.seed_offset + s)          # test tracks: seeds never used for data
         print(f"seed {s}: return {r['ret']:.1f} in {r['steps']} steps, progress {r['progress']:.2f}, "
               f"grass {r['grass_frac']:.2f}, {r['step_s_median']:.2f} s/step", flush=True)

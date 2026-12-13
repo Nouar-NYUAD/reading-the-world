@@ -1,0 +1,12 @@
+# Environment snapshot at finalization, not a historical lockfile.
+torch==2.14.1
+transformers==5.24.1
+peft==0.22.0
+gymnasium==1.4.0
+dm_control==1.0.52
+mujoco==4.0.1
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+Pillow==13.0.0
+matplotlib==3.11.2

@@ -1,0 +1,84 @@
+{
+  "encoder": "qwen3vl-4b-qual-json",
+  "dim": 5,
+  "s_per_frame": 0.15365642404556273,
+  "fail_rate": 0.0,
+  "r2": {
+    "offset": -0.05001160098468338,
+    "heading": 0.03852344486004222,
+    "curv_ahead": -0.023201841376133014,
+    "fwd_speed": 0.04573177748643764,
+    "on_grass": 0.03183710981064036
+  },
+  "r2_nl": {
+    "offset": -0.06883464793468108,
+    "heading": 0.04000874131107335,
+    "curv_ahead": 0.03368740613911281,
+    "fwd_speed": 0.07099229862435075,
+    "on_grass": 0.017014206856866276
+  },
+  "r2_road": {
+    "offset": 0.017052527834057418,
+    "heading": 0.006710760122205284,
+    "curv_ahead": -0.06733782789136789,
+    "fwd_speed": -0.018737850357223973
+  },
+  "r2_nl_road": {
+    "offset": 0.062454077210557624,
+    "heading": 0.028803917697972747,
+    "curv_ahead": 0.005158411366815163,
+    "fwd_speed": 0.0038598266265498227
+  },
+  "jitter_ratio": 5.231838972343674,
+  "fails": 0,
+  "s_per_frame_json_only": 0.11759266757965088,
+  "example_outputs": [
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"medium\", \"on_grass\": false}"
+  ],
+  "direct": {
+    "offset": {
+      "pearson": NaN,
+      "mae": NaN,
+      "n": 500
+    },
+    "heading_deg": {
+      "pearson": NaN,
+      "mae": NaN,
+      "n": 500
+    },
+    "curve_deg": {
+      "pearson": -0.1761869983169647,
+      "mae": 0.2981852671109517,
+      "n": 500
+    },
+    "speed": {
+      "pearson": 0.2100924337876159,
+      "mae": 20.533003256186518,
+      "n": 500
+    },
+    "on_grass": {
+      "pearson": NaN,
+      "mae": NaN,
+      "n": 500
+    }
+  }
+}

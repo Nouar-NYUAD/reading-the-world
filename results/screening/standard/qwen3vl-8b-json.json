@@ -1,0 +1,84 @@
+{
+  "encoder": "qwen3vl-8b-json",
+  "dim": 5,
+  "s_per_frame": 0.24190108108520508,
+  "fail_rate": 0.0,
+  "r2": {
+    "offset": -0.03633499845326371,
+    "heading": -0.009843386155061973,
+    "curv_ahead": -0.06762091048945829,
+    "fwd_speed": 0.1070699006126038,
+    "on_grass": 0.07254543344663156
+  },
+  "r2_nl": {
+    "offset": -0.04930987769567308,
+    "heading": -0.018847365558948503,
+    "curv_ahead": 0.013572924368196126,
+    "fwd_speed": 0.13779325015726196,
+    "on_grass": 0.112065674203074
+  },
+  "r2_road": {
+    "offset": 0.017069668636680135,
+    "heading": 0.0007473594296146802,
+    "curv_ahead": 0.11609515648181601,
+    "fwd_speed": -0.018797824882986314
+  },
+  "r2_nl_road": {
+    "offset": -0.0017056059033226934,
+    "heading": -0.011707274032750625,
+    "curv_ahead": 0.03983341313145061,
+    "fwd_speed": -0.04452021825275243
+  },
+  "jitter_ratio": 5.115419634270385,
+  "fails": 0,
+  "s_per_frame_json_only": 0.1947821283340454,
+  "example_outputs": [
+    "{\"offset\": 0.0, \"heading_deg\": 0.0, \"curve_deg\": 0.0, \"speed\": 0.1, \"on_grass\": false}",
+    "{\"offset\": 0.0, \"heading_deg\": 0.0, \"curve_deg\": 0.0, \"speed\": 0.1, \"on_grass\": false}",
+    "{\"offset\": 0.0, \"heading_deg\": 0.0, \"curve_deg\": 0.0, \"speed\": 0.0, \"on_grass\": false}",
+    "{\"offset\": 0.0, \"heading_deg\": 0.0, \"curve_deg\": 0.0, \"speed\": 0.0, \"on_grass\": false}",
+    "{\"offset\": 0.0, \"heading_deg\": 0.0, \"curve_deg\": 0.0, \"speed\": 0.0, \"on_grass\": false}",
+    "{\"offset\": 0.0, \"heading_deg\": 0.0, \"curve_deg\": 0.0, \"speed\": 0.0, \"on_grass\": false}",
+    "{\"offset\": 0, \"heading_deg\": 0, \"curve_deg\": 0, \"speed\": 0.2, \"on_grass\": false}",
+    "{\"offset\": 0.0, \"heading_deg\": 0.0, \"curve_deg\": 0.0, \"speed\": 0.0, \"on_grass\": false}",
+    "{\"offset\": 0, \"heading_deg\": 0, \"curve_deg\": 0, \"speed\": 0.2, \"on_grass\": false}",
+    "{\"offset\": 0, \"heading_deg\": 0, \"curve_deg\": 0, \"speed\": 0.2, \"on_grass\": false}",
+    "{\"offset\": 0, \"heading_deg\": 0, \"curve_deg\": 0, \"speed\": 0.2, \"on_grass\": false}",
+    "{\"offset\": 0, \"heading_deg\": 0, \"curve_deg\": 0, \"speed\": 0.1, \"on_grass\": false}",
+    "{\"offset\": 0, \"heading_deg\": 0, \"curve_deg\": 0, \"speed\": 0.1, \"on_grass\": false}",
+    "{\"offset\": 0.0, \"heading_deg\": 0.0, \"curve_deg\": 0.0, \"speed\": 0.1, \"on_grass\": false}",
+    "{\"offset\": 0, \"heading_deg\": 0, \"curve_deg\": 0, \"speed\": 0.2, \"on_grass\": false}",
+    "{\"offset\": 0, \"heading_deg\": 0, \"curve_deg\": 0, \"speed\": 0.1, \"on_grass\": false}",
+    "{\"offset\": 0.0, \"heading_deg\": 0.0, \"curve_deg\": 0.0, \"speed\": 0.25, \"on_grass\": false}",
+    "{\"offset\": 0, \"heading_deg\": 0, \"curve_deg\": 0, \"speed\": 0.2, \"on_grass\": false}",
+    "{\"offset\": 0.0, \"heading_deg\": 0.0, \"curve_deg\": 0.0, \"speed\": 0.2, \"on_grass\": false}",
+    "{\"offset\": 0, \"heading_deg\": 0, \"curve_deg\": 0, \"speed\": 0.2, \"on_grass\": false}"
+  ],
+  "direct": {
+    "offset": {
+      "pearson": NaN,
+      "mae": NaN,
+      "n": 500
+    },
+    "heading_deg": {
+      "pearson": NaN,
+      "mae": NaN,
+      "n": 500
+    },
+    "curve_deg": {
+      "pearson": 0.10128434827829406,
+      "mae": 0.2981995046654882,
+      "n": 500
+    },
+    "speed": {
+      "pearson": -0.34029458345831026,
+      "mae": 21.05780512299446,
+      "n": 500
+    },
+    "on_grass": {
+      "pearson": NaN,
+      "mae": NaN,
+      "n": 500
+    }
+  }
+}

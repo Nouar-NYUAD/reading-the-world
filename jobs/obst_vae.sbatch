@@ -10,7 +10,7 @@
 set -eo pipefail
 export PYTHONDONTWRITEBYTECODE=1 PYTHONWARNINGS=ignore SDL_VIDEODRIVER=dummy CR_DEVICE=cpu CR_OBST=1
 module load miniconda/3-4.11.0
-source activate /scratch/$USER/conda-envs/${CENV:-tabpfn-carracing}
+source activate /scratch/$USER/conda-envs/${CENV:-carracing-vlm}
 cd /scratch/$USER/carracing
 SNAP=".code_${SLURM_JOB_ID}"; mkdir -p "$SNAP"; cp code/*.py "$SNAP"/
 export OMP_NUM_THREADS=32 MKL_NUM_THREADS=32 OPENBLAS_NUM_THREADS=32

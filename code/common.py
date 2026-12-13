@@ -1,9 +1,6 @@
-"""Shared pieces of the VAE + TabPFN CarRacing pilot.
+"""CarRacing environments, physical-state labels, VAE baseline and offline data utilities.
 
-Pipeline (as in Ha & Schmidhuber 2018, with M and C replaced):
-  V : convolutional VAE, 64x64 RGB frame -> z (32-d)       [trained, same as World Models]
-  M : TabPFN in context, (z_t, z_{t-1}, a_t) -> (z_{t+1} - z_t, r_t)   [no training]
-  C : CEM model-predictive control in latent space (later distilled into a fast policy)
+Shared by state readers, MLP dynamics, CEM planning and DAgger.
 """
 import os
 import numpy as np

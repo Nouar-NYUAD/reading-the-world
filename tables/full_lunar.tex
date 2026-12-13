@@ -1,0 +1,29 @@
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{return} & \multicolumn{2}{c}{success (\%)} \\
+& train & unseen & train & unseen \\
+\midrule
+planner, VLM reader (Qwen) (Ours) & 82$\pm$26 & 49$\pm$23 & 29$\pm$13 & 20$\pm$10 \\
+planner, CNN reader (Ours) & $-$208$\pm$25 & $-$226$\pm$33 & 1$\pm$2 & 1$\pm$2 \\
+planner, simulator state (reference) & 192$\pm$18 &  & 67$\pm$12 &  \\
+planner, first settings, VLM reader (Ours) & 94$\pm$37 & 49$\pm$23 & 32$\pm$17 & 22$\pm$11 \\
+planner, first settings, Gemma reader (Ours) & 138$\pm$24 & 98$\pm$23 & 53$\pm$12 & 39$\pm$13 \\
+planner, first settings, DINOv2 reader (Ours) & 55$\pm$17 & 50$\pm$18 & 26$\pm$2 & 22$\pm$9 \\
+planner, first settings, CNN reader (Ours) & $-$209$\pm$30 & $-$224$\pm$40 & 2$\pm$2 & 0$\pm$0 \\
+planner, first settings, simulator state (reference) & 192$\pm$18 &  & 67$\pm$12 &  \\
+DAgger student, VLM reader (Qwen) (Ours) & 135$\pm$28 & 93$\pm$3 & 52$\pm$18 & 38$\pm$9 \\
+DAgger student, Gemma reader (Ours) & 156$\pm$43 & 123$\pm$28 & 57$\pm$19 & 43$\pm$14 \\
+DAgger student, CNN reader (Ours) & $-$68$\pm$39 & $-$163$\pm$27 & 20$\pm$5 & 4$\pm$2 \\
+actor in imagination, VLM reader (Ours) & $-$2$\pm$44 & $-$5$\pm$49 & 13$\pm$5 & 13$\pm$7 \\
+actor in imagination, CNN reader (Ours) & $-$335$\pm$72 & $-$375$\pm$33 & 0$\pm$0 & 1$\pm$2 \\
+actor in imagination, simulator state (reference) & 87$\pm$32 &  & 24$\pm$11 &  \\
+planner, VLM reader without recolouring (Ours) & 87$\pm$15 & 18$\pm$31 & 28$\pm$8 & 9$\pm$8 \\
+planner, CNN reader without recolouring (Ours) & $-$101$\pm$22 & $-$546$\pm$21 & 10$\pm$7 & 0$\pm$0 \\
+planner, first settings, VLM reader with moved scenes (Ours) & 53$\pm$33 & 29$\pm$4 & 22$\pm$10 & 16$\pm$3 \\
+planner, first settings, CNN reader with moved scenes (Ours) & $-$218$\pm$40 & $-$153$\pm$29 & 2$\pm$2 & 1$\pm$2 \\
+World Models VAE + planner & $-$906$\pm$82 & $-$773$\pm$117 & 0$\pm$0 & 0$\pm$0 \\
+VAE with recolouring + planner & $-$828$\pm$17 & $-$817$\pm$55 & 0$\pm$0 & 0$\pm$0 \\
+DreamerV3 & 228$\pm$20 & $-$301$\pm$84 & 83$\pm$12 & 0$\pm$0 \\
+DreamerV3 with recolouring & 203$\pm$27 & 155$\pm$9 & 83$\pm$8 & 64$\pm$3 \\
+\bottomrule
+\end{tabular}

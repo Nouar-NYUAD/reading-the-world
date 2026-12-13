@@ -1,0 +1,98 @@
+[
+  {
+    "key": "obst_train",
+    "episode": "data/rollouts_obst/ep_0000.npz",
+    "frame_index": 102,
+    "array": "frames96",
+    "shape": [
+      96,
+      96,
+      3
+    ],
+    "pixel_sha256": "326c0682c087bca08ee974f744a11c50121be36c19e74ee8f710e80e07b2210c"
+  },
+  {
+    "key": "obst_unseen",
+    "episode": "data/rollouts_obst_dreval/ep_0003.npz",
+    "frame_index": 131,
+    "array": "frames96",
+    "shape": [
+      96,
+      96,
+      3
+    ],
+    "pixel_sha256": "9deb8457ae4bd1ebd1597295d695fad1e98664ca9cce476877208896c2bb5986"
+  },
+  {
+    "key": "lunar_train",
+    "episode": "data/lunar/train/ep_0000.npz",
+    "frame_index": 36,
+    "array": "frames",
+    "shape": [
+      128,
+      192,
+      3
+    ],
+    "pixel_sha256": "be6db23076b341e0e03788040a43cf440dd1701753814e8e6df1848ab3d46189"
+  },
+  {
+    "key": "lunar_unseen",
+    "episode": "data/lunar/val_rc/ep_0000.npz",
+    "frame_index": 54,
+    "array": "frames",
+    "shape": [
+      128,
+      192,
+      3
+    ],
+    "pixel_sha256": "c2f22841b03ce7d9eb94e97aad5790a9accbaf2a2b3c3e7cdc8a6c295bf26c29"
+  },
+  {
+    "key": "reacher_train",
+    "episode": "data/reacher/train/ep_0000.npz",
+    "frame_index": 4,
+    "array": "frames",
+    "shape": [
+      128,
+      128,
+      3
+    ],
+    "pixel_sha256": "a9a97f6292464c0d6ddc415f836d3bcc9291cab95686b3ac611188310290d437"
+  },
+  {
+    "key": "reacher_unseen",
+    "episode": "data/reacher/val_rc/ep_0000.npz",
+    "frame_index": 4,
+    "array": "frames",
+    "shape": [
+      128,
+      128,
+      3
+    ],
+    "pixel_sha256": "1dc5268e3c4d830cf31f0ce59f1803e3959fa62eefde2c845160be5e20da5d87"
+  },
+  {
+    "key": "bic_train",
+    "episode": "data/bic/train/ep_0000.npz",
+    "frame_index": 75,
+    "array": "frames",
+    "shape": [
+      128,
+      128,
+      3
+    ],
+    "pixel_sha256": "46d74c166747d8d99d3a2bce24749fa3fd9e5cb0fac8bf2b880890436d298c10"
+  },
+  {
+    "key": "bic_unseen",
+    "episode": "data/bic/val_rc/ep_0000.npz",
+    "frame_index": 75,
+    "array": "frames",
+    "shape": [
+      128,
+      128,
+      3
+    ],
+    "pixel_sha256": "a5c9c19ad3fc08f426755e3198916718119a8f3795df1fa8a9469c1272c57baa"
+  }
+]

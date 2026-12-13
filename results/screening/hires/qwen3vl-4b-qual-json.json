@@ -1,0 +1,84 @@
+{
+  "encoder": "qwen3vl-4b-qual-json",
+  "dim": 5,
+  "s_per_frame": 0.15415167379379272,
+  "fail_rate": 0.0,
+  "r2": {
+    "offset": -0.1742517535186483,
+    "heading": -0.008777704243202678,
+    "curv_ahead": -0.009876257525275323,
+    "fwd_speed": 0.05701789777058741,
+    "on_grass": 0.05534187140956337
+  },
+  "r2_nl": {
+    "offset": -0.21595818677633072,
+    "heading": -0.01804413944967287,
+    "curv_ahead": -0.009484024754157439,
+    "fwd_speed": 0.06895873764572946,
+    "on_grass": 0.14955206518540798
+  },
+  "r2_road": {
+    "offset": -0.04205369304899831,
+    "heading": -0.09673094250169689,
+    "curv_ahead": -0.007136164898941422,
+    "fwd_speed": 0.07473882437420165
+  },
+  "r2_nl_road": {
+    "offset": -0.054838658001491236,
+    "heading": -0.23470977335918097,
+    "curv_ahead": 0.030239267901600253,
+    "fwd_speed": 0.06798063066259896
+  },
+  "jitter_ratio": 4.3223236796716815,
+  "fails": 0,
+  "s_per_frame_json_only": 0.11905023670196534,
+  "example_outputs": [
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"medium\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"slow\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"left\", \"speed\": \"slow\", \"on_grass\": false}"
+  ],
+  "direct": {
+    "offset": {
+      "pearson": NaN,
+      "mae": NaN,
+      "n": 500
+    },
+    "heading_deg": {
+      "pearson": NaN,
+      "mae": NaN,
+      "n": 500
+    },
+    "curve_deg": {
+      "pearson": -0.025672454505548257,
+      "mae": 0.2958549814425924,
+      "n": 500
+    },
+    "speed": {
+      "pearson": 0.3848336907597888,
+      "mae": 18.81826549267769,
+      "n": 500
+    },
+    "on_grass": {
+      "pearson": NaN,
+      "mae": NaN,
+      "n": 500
+    }
+  }
+}

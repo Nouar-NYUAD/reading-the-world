@@ -1,50 +1,14 @@
-"""Interchangeable dynamics models for planning: predict (s_{t+1} - s_t, r_t) from x_t = (s_t, s_{t-1}, a_t).
+"""Reported CarRacing MLP dynamics and learned reward model.
 
-Interface: m.fit(Xc, Yc) with the context of the current planning step, then m.predict(X) many times.
-Local models (tabpfn*, knn, lgp) use the retrieved context; the global MLP is trained once on the whole
-pool (setup) and ignores the per-step context.
+The one-step and multi-step MLPs predict state changes from two states and an action.
+Per-step fit is a no-op after training on the offline pool.
 """
 import numpy as np
 
-from bench import Batched, PerDim
 
 
-class KNN:
-    """Mean target of the k nearest context rows (inputs standardised by the context statistics)."""
-    def __init__(self, k=10):
-        self.k = k
-    def fit(self, Xc, Yc):
-        self.mu, self.sd = Xc.mean(0), Xc.std(0) + 1e-6
-        self.Z, self.Y = (Xc - self.mu) / self.sd, Yc
-        return self
-    def predict(self, X):
-        q = (X - self.mu) / self.sd
-        d2 = (q ** 2).sum(1)[:, None] - 2 * q @ self.Z.T + (self.Z ** 2).sum(1)[None]
-        k = min(self.k, len(self.Z))
-        idx = np.argpartition(d2, k - 1, axis=1)[:, :k]
-        return self.Y[idx].mean(1)
 
 
-class LocalGP:
-    """Gaussian process on the retrieved context (RBF + white noise, shared kernel over outputs,
-    hyper-parameters fitted per planning step; at most max_rows context rows for cost)."""
-    def __init__(self, max_rows=200, seed=0):
-        self.max_rows, self.rng = max_rows, np.random.default_rng(seed)
-    def fit(self, Xc, Yc):
-        from sklearn.gaussian_process import GaussianProcessRegressor
-        from sklearn.gaussian_process.kernels import RBF, ConstantKernel, WhiteKernel
-        if len(Xc) > self.max_rows:                         # keep the nearest rows (context is ordered)
-            Xc, Yc = Xc[: self.max_rows], Yc[: self.max_rows]
-        self.mu, self.sd = Xc.mean(0), Xc.std(0) + 1e-6
-        self.ym, self.ys = Yc.mean(0), Yc.std(0) + 1e-6
-        kern = ConstantKernel(1.0) * RBF(length_scale=np.ones(Xc.shape[1]) * 3.0, length_scale_bounds=(1e-2, 1e3)) \
-            + WhiteKernel(0.1, (1e-6, 1e1))
-        self.gp = GaussianProcessRegressor(kern, normalize_y=False, n_restarts_optimizer=0, random_state=0)
-        self.gp.fit((Xc - self.mu) / self.sd, (Yc - self.ym) / self.ys)
-        return self
-    def predict(self, X):
-        out = self.gp.predict((X - self.mu) / self.sd)
-        return np.atleast_2d(out).reshape(len(X), -1) * self.ys + self.ym
 
 
 class GlobalMLP:
@@ -159,15 +123,7 @@ class StateReward:
         return self.m.predict(np.hstack([S1, S]))
 
 
-def make_dynamics(name, pool_X, pool_Y, version="v3.5-fast", n_est=1, seed=0):
-    if name == "tabpfn":
-        return Batched(version, n_est)
-    if name == "tabpfn-perdim":
-        return PerDim(version, n_est)
-    if name == "knn":
-        return KNN(10)
-    if name == "lgp":
-        return LocalGP()
+def make_dynamics(name, pool_X, pool_Y, seed=0):
     if name == "mlp":
         return GlobalMLP(pool_X, pool_Y, seed=seed)
     if name == "mlp_ms":                         # multi-step trained MLP (rollout length WM_MS_L, default 10)

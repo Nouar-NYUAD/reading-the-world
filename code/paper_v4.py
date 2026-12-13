@@ -194,11 +194,11 @@ def mval(game, row, mode=""):
 
 # ------------------------------------------------------------------------------------------------ main table
 def table_main():
-    rows = [("Ours: planner, VLM reader (Qwen3-VL-2B)", "planner_vlm"),
-            ("Ours: planner, CNN reader", "planner_cnn"),
-            ("Ours: DAgger student, VLM reader", "student_vlm"),
-            ("Ours: DAgger student, CNN reader", "student_cnn"),
-            ("Ours: actor in imagination, VLM reader", "imag_vlm"),
+    rows = [("(Ours) planner, Qwen3-VL-2B reader", "planner_vlm"),
+            ("(Ours) planner, CNN reader", "planner_cnn"),
+            ("(Ours) DAgger student, VLM reader", "student_vlm"),
+            ("(Ours) DAgger student, CNN reader", "student_cnn"),
+            ("(Ours) imagination actor, VLM reader", "imag_vlm"),
             ("World Models VAE + planner", "vae"),
             ("VAE with recolouring + planner", "vaedr"),
             ("DreamerV3", "dreamer"),
@@ -228,7 +228,7 @@ def table_main():
                 cells.append(cell(g, r, mode, bold=(i in best[(g, mode)])))
         L.append(lab + " & " + " & ".join(cells) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
-    open(f"{TAB}/main.tex", "w").write("\n".join(L) + "\n")
+    open(f"{TAB}/main.tex", "w", newline="\n").write("\n".join(L) + "\n")
 
 
 # ------------------------------------------------------------------------------------------------ backbones
@@ -244,6 +244,7 @@ def table_backbone():
          " ".join(f"\\cmidrule(lr){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(4)),
          " & " + " & ".join(["train", "unseen"] * 4) + " \\\\", "\\midrule"]
     for lab, r in rows:
+        lab += " (Ours)" if r in ("vlm", "gemma", "dino") else " (control)"
         cells = []
         for g in GAMES:
             for mode in ("", "_rc"):
@@ -252,7 +253,7 @@ def table_backbone():
                 cells.append(cell(g, key[g].format(r), mode, bold=(b == r)))
         L.append(lab + " & " + " & ".join(cells) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
-    open(f"{TAB}/backbone.tex", "w").write("\n".join(L) + "\n")
+    open(f"{TAB}/backbone.tex", "w", newline="\n").write("\n".join(L) + "\n")
 
 
 # ------------------------------------------------------------------------------------------------ what-if
@@ -405,18 +406,20 @@ def table_whatif(W):
          " & " + " & ".join(GNAME[g] for g in GAMES) + " \\\\", "\\midrule",
          "\\multicolumn{5}{l}{\\emph{World model on the simulator state} (error of the predicted effect after 10 steps)} \\\\"]
     e_o = [x[0] for x in W["wm_obst"][0]]                 # the planner's own (one-step) world model, as for the games
-    L.append("\\quad our world model & " + " & ".join([f(e_o)] + [f(W[f"wm_{g}"][0]) for g in ("lunar", "reacher", "bic")]) + " \\\\")
+    L.append("\\quad world model (Ours) & " + " & ".join([f(e_o)] + [f(W[f"wm_{g}"][0]) for g in ("lunar", "reacher", "bic")]) + " \\\\")
     L.append("\\quad change persists (reference) & " + " & ".join([f(W["wm_obst"][1])] + [f(W[f"wm_{g}"][1]) for g in ("lunar", "reacher", "bic")]) + " \\\\")
     L.append("\\quad no effect predicted (reference) & " + " & ".join([f([1.0])] + [f(W.get(f"wm_{g}_zero", [])) for g in ("lunar", "reacher", "bic")]) + " \\\\")
     L.append("\\multicolumn{5}{l}{\\emph{Reader on a changed image} (correlation of its change with the true change)} \\\\")
     for fam, lab in (("vlm", "Qwen3-VL-2B"), ("gemma", "Gemma 4 E2B"), ("dino", "DINOv2-base"), ("cnn", "CNN")):
+        lab += " (control)" if fam == "cnn" else " (Ours)"
         L.append(f"\\quad {lab} & " + " & ".join(f(W.get(f"reader_{g}_{fam}", ([], []))[0] if W.get(f"reader_{g}_{fam}") else [])
                                                  for g in GAMES) + " \\\\")
     L.append("\\multicolumn{5}{l}{\\emph{\\quad\\ldots\\ change of the other readings, relative to the reader's own error}} \\\\")
     for fam, lab in (("vlm", "Qwen3-VL-2B"), ("gemma", "Gemma 4 E2B"), ("dino", "DINOv2-base"), ("cnn", "CNN")):
+        lab += " (control)" if fam == "cnn" else " (Ours)"
         L.append(f"\\quad {lab} & " + " & ".join(f(W.get(f"reader_{g}_{fam}")[1] if W.get(f"reader_{g}_{fam}") else [])
                                                  for g in GAMES) + " \\\\")
-    L.append("\\quad Qwen3-VL-2B, moved-scene training & " + " & ".join(
+    L.append("\\quad Qwen3-VL-2B, moved-scene training (Ours) & " + " & ".join(
         f(W.get(f"reader_{g}_vlm_cfaug")[1] if W.get(f"reader_{g}_vlm_cfaug") else []) for g in GAMES) + " \\\\")
     L.append("\\multicolumn{5}{l}{\\emph{Whole method from pixels} (error of the predicted effect after 10 steps, relative to the change)} \\\\")
     po = W.get("pipe_obst", {})
@@ -424,13 +427,15 @@ def table_whatif(W):
     for fam, lab in (("oracle", "simulator state (reference)"), ("vlm", "Qwen3-VL-2B reader"), ("gemma", "Gemma 4 E2B reader"),
                      ("dino", "DINOv2-base reader"),
                      ("cnn", "CNN reader")):
+        if fam != "oracle":
+            lab += " (control)" if fam == "cnn" else " (Ours)"
         L.append(f"\\quad {lab} & " + " & ".join([f(blk(fam))] + [f(W[f"pipe_{g}"].get(fam, [])) for g in ("lunar", "reacher", "bic")]) + " \\\\")
         if fam == "oracle":                               # CarRacing block is |E|-normalised (no effect = 1), the games |Delta|
             L.append("\\quad no effect predicted (reference) & " + " & ".join([f([1.0])] + [f(W.get(f"pipe_{g}_zero", [])) for g in ("lunar", "reacher", "bic")]) + " \\\\")
-    L.append("\\quad Qwen3-VL-2B reader, moved-scene training & " + " & ".join(
+    L.append("\\quad Qwen3-VL-2B reader, moved-scene training (Ours) & " + " & ".join(
         [f(blk("vlm_cfaug"))] + [f(W[f"pipe_{g}"].get("vlm_cfaug", [])) for g in ("lunar", "reacher", "bic")]) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
-    open(f"{TAB}/whatif.tex", "w").write("\n".join(L) + "\n")
+    open(f"{TAB}/whatif.tex", "w", newline="\n").write("\n".join(L) + "\n")
 
 
 # ------------------------------------------------------------------------------------------------ data
@@ -527,7 +532,7 @@ def figures(W):
                          "pdf.fonttype": 42})
     C = {"planner_vlm": "#2a78d6", "student_vlm": "#7fb0ea", "planner_cnn": "#eb6834", "vae": "#a3a3a3",
          "vaedr": "#5f5f5f", "dreamer": "#2e9e5b", "dreamer_aug": "#145a32"}
-    LAB = {"planner_vlm": "1 ours: planner (VLM)", "student_vlm": "2 ours: student (VLM)", "planner_cnn": "3 ours: planner (CNN)",
+    LAB = {"planner_vlm": "1 planner, VLM (Ours)", "student_vlm": "2 student, VLM (Ours)", "planner_cnn": "3 planner, CNN (Ours)",
            "vae": "4 World Models VAE", "vaedr": "5 VAE + recolouring", "dreamer": "6 DreamerV3",
            "dreamer_aug": "7 DreamerV3 + recolouring"}
     # main results
@@ -566,8 +571,8 @@ def figures(W):
                     ys.append(np.interp(grid, stm, sm))
                 ax.plot(grid, np.mean(ys, 0), color=col, lw=1, label=lab)
         P = scale_points(g)
-        for r, col, lab in (("vlm", C["planner_vlm"], "ours, VLM reader"), ("cnn", C["planner_cnn"], "ours, CNN reader"),
-                            ("true", "#222222", "ours, simulator state")):
+        for r, col, lab in (("vlm", C["planner_vlm"], "VLM reader (Ours)"), ("cnn", C["planner_cnn"], "CNN reader (Ours)"),
+                            ("true", "#222222", "simulator state (reference)")):
             if P.get(r):
                 xs, ms, sds, _ = zip(*P[r])
                 ax.errorbar(xs, ms, yerr=sds, color=col, marker="o", ms=3, lw=1, capsize=1.5, label=lab)
@@ -585,42 +590,6 @@ def figures(W):
     ALL["scale"] = {g: scale_points(g) for g in GAMES}
 
 
-def fig_envs():
-    if not os.path.isdir("data/rollouts_obst"):         # example frames need the offline data; keep the released figure
-        print("fig_envs: no offline frame data (data/), figures/envs.pdf left as released")
-        return
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    sys.path.insert(0, "code")
-    from paper_figs import frame_of
-    tasks = [("CarRacing with obstacles", "data/rollouts_obst", "data/rollouts_obst_dreval", "obst", (0, 2)),
-             ("LunarLander", "data/lunar/train", "data/lunar/val_rc", "lunar", (0, 0)),
-             ("Reacher (MuJoCo)", "data/reacher/train", "data/reacher/val_rc", "reacher", (0, 0)),
-             ("Ball-in-Cup (DMC)", "data/bic/train", "data/bic/val_rc", "bic", (0, 0))]
-    states = ["offset, heading, road angle\nat 4 distances, speed, yaw\nrate, grass, nearest block (11)",
-              "position, velocity, angle,\nangular velocity, leg\ncontacts (8; 3 frames)",
-              "joint angles, velocities,\ntarget, fingertip-to-\ntarget offset (10; 3 frames)",
-              "cup position, ball relative\nto the cup, both velocities\n(8; 3 frames)"]
-    fig = plt.figure(figsize=(6.9, 4.05))
-    gs = fig.add_gridspec(3, 4, height_ratios=[1, 1, 0.42], hspace=0.08, wspace=0.06)
-    for jj, (name, dstd, drc, how, (e1, e2)) in enumerate(tasks):
-        for i, (d, ep, lab) in enumerate(((dstd, e1, "training colours"), (drc, e2, "unseen colours (test)"))):
-            ax = fig.add_subplot(gs[i, jj])
-            if how == "bic":
-                F = np.load(os.path.join(d, f"ep_{ep:04d}.npz"))["frames"]; img = F[int(0.3 * len(F))]
-            else:
-                img = frame_of(d, ep, how)
-            ax.imshow(img, interpolation="bilinear"); ax.set_xticks([]); ax.set_yticks([]); ax.set_aspect("auto")
-            for s in ax.spines.values():
-                s.set_visible(True); s.set_color("#bbbbbb"); s.set_linewidth(0.5)
-            if i == 0:
-                ax.set_title(name, fontweight="bold")
-            if jj == 0:
-                ax.set_ylabel(lab, color="#666666")
-        ax = fig.add_subplot(gs[2, jj]); ax.axis("off")
-        ax.text(0.5, 0.95, states[jj], ha="center", va="top", fontsize=6.3, color="#666666", transform=ax.transAxes)
-    fig.savefig(f"{FIG}/envs.pdf", bbox_inches="tight"); plt.close(fig)
 
 
 # ------------------------------------------------------------------------------------------------ appendix tables
@@ -648,6 +617,8 @@ def table_full(game):
     if game == "obst":
         rows = [(lab.replace("planner, first settings,", "planner,"), r) for lab, r in rows]
     for lab, r in rows:
+        if r not in ("vae", "vaedr", "dreamer", "dreamer_aug"):
+            lab += " (reference)" if r.endswith("true") else " (Ours)"
         cs = []
         for metric in (["ret", "landed"] if two else ["ret"]):
             for mode in ("", "_rc"):
@@ -656,17 +627,18 @@ def table_full(game):
             continue
         L.append(lab + " & " + " & ".join(cs) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
-    open(f"{TAB}/full_{game}.tex", "w").write("\n".join(L) + "\n")
+    open(f"{TAB}/full_{game}.tex", "w", newline="\n").write("\n".join(L) + "\n")
 
 
 def table_perturb():
     L = ["\\begin{tabular}{lrrrrr}", "\\toprule", " & train & unseen colours & pixel noise & blur & triangular blocks \\\\", "\\midrule"]
     for lab, r in (("DAgger student, Qwen reader", "vlm"), ("DAgger student, Gemma reader", "gemma"),
                    ("DAgger student, DINOv2 reader", "dino"), ("DAgger student, CNN reader", "cnn")):
+        lab += " (Ours)"
         cs = [cell("obst", f"student_{r}", m) for m in ("", "_rc", "_noise", "_blur", "_shape")]
         L.append(lab + " & " + " & ".join(cs) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
-    open(f"{TAB}/perturb.tex", "w").write("\n".join(L) + "\n")
+    open(f"{TAB}/perturb.tex", "w", newline="\n").write("\n".join(L) + "\n")
 
 
 def numbers():
@@ -761,7 +733,8 @@ def table_readers():
          " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{GNAME[g]}}}" for g in GAMES) + " \\\\",
          " & " + " & ".join(["all", "velocities"] * 4) + " \\\\", "\\midrule"]
     for lab, fam in READER_FAMS:
-        for mode, ML in (("val", "training colours"), ("rc", "unseen colours")):
+        lab += " (Ours)" if fam in ("vlm", "gemma", "dino") else " (control)"
+        for mode, ML in (("val", "train"), ("rc", "unseen")):
             cells = []
             for g in GAMES:
                 a_all, a_vel = [], []
@@ -777,7 +750,7 @@ def table_readers():
                 macro(f"Rtwo{G[g]}{fam.capitalize()}{M}", "--" if not a_all else r2fmt(np.mean(a_all)))
             L.append(f"{lab}, {ML} & " + " & ".join(cells) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
-    open(f"{TAB}/readers.tex", "w").write("\n".join(L) + "\n")
+    open(f"{TAB}/readers.tex", "w", newline="\n").write("\n".join(L) + "\n")
     table_readers_full()
 
 
@@ -787,8 +760,9 @@ def table_readers_full():
     fmt = r2fmt
     for mode, fn in (("val", "readers_full"), ("rc", "readers_full_rc")):
         L = ["\\begin{tabular}{ll" + "r" * len(READER_FAMS) + "}", "\\toprule",
-             "task & variable & " + " & ".join(lab.replace(", random init", "\\\\random init").join(["\\shortstack{", "}"])
-                                                 if "random" in lab else lab for lab, _ in READER_FAMS) + " \\\\", "\\midrule"]
+             "task & variable & " + " & ".join("\\shortstack{" + lab.replace(", random init", "\\\\random init")
+                                                + ("\\\\(Ours)" if fam in ("vlm", "gemma", "dino") else "\\\\(control)")
+                                                + "}" for lab, fam in READER_FAMS) + " \\\\", "\\midrule"]
         for gi, g in enumerate(GAMES):
             per = {fam: [reader_r2(g, fam, s, mode) for s in range(3)] for _, fam in READER_FAMS}
             names = [k for k in max((d for v in per.values() for d in v), key=len, default={})]
@@ -804,7 +778,7 @@ def table_readers_full():
                 task = GNAME[g] if n_ == 0 else ""
                 L.append(f"{task} & \\texttt{{{var.replace('_', chr(92) + '_')}}} & " + " & ".join(cells) + " \\\\")
         L += ["\\bottomrule", "\\end{tabular}"]
-        open(f"{TAB}/{fn}.tex", "w").write("\n".join(L) + "\n")
+        open(f"{TAB}/{fn}.tex", "w", newline="\n").write("\n".join(L) + "\n")
 
 
 def numbers_data():
@@ -870,8 +844,11 @@ if __name__ == "__main__":
     for g in GAMES:
         table_full(g)
     table_perturb(); numbers(); numbers_cfaug(); numbers_value()
-    figures(W); fig_envs()
-    with open(f"{OUT}/numbers.tex", "w") as fh:
+    figures(W)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from paper_assets import build as build_assets
+    NUM.update(build_assets(OUT))
+    with open(f"{OUT}/numbers.tex", "w", newline="\n") as fh:
         fh.write("% generated by code/paper_v4.py from the result files - do not edit\n")
         for k, v in sorted(NUM.items()):
             fh.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")

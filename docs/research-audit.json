@@ -1,0 +1,1489 @@
+{
+  "date": "2026-12-13",
+  "title": "Reading the World: Pretrained Vision Readers for Interpretable World Models",
+  "scope": "Manuscript text, appendix, checklist, 38 cited sources, result aggregation, figures, tables and repository dependencies.",
+  "base_github_commit": "49685f559a726f36361635edea57e3bbc1143648",
+  "base_overleaf_commit": "2026e8fb652b13be1cd29fe54b47af7d04c4fb0b",
+  "source_checks": {
+    "references": 38,
+    "citation_key_occurrences": 71,
+    "missing_citations": [],
+    "missing_crossrefs": [],
+    "unused_references": [],
+    "figures": 3,
+    "tables": 13,
+    "missing_explicit_main_body_mentions": [],
+    "original_performance_macro_changes": {},
+    "new_source_macros": {
+      "ScreenFrames": "500",
+      "ScreenUniqueAnswers": "30",
+      "TotalCpuHours": "9,388",
+      "TotalGpuHours": "608"
+    }
+  },
+  "citation_claim_audit": [
+    {
+      "key": "ha2018worldmodels",
+      "source_url": "https://doi.org/10.48550/arXiv.1803.10122",
+      "source_parts_reviewed": "World Models paper, abstract and architecture",
+      "claim_matching_judgment": "VAE compression, learned latent dynamics, compact controller, and learning in imagination. Our VAE+MLP+CEM is an adaptation, not an exact reproduction of its recurrent controller.",
+      "occurrences": [
+        {
+          "line": 64,
+          "command": "\\citep{ha2018worldmodels,hafner2019planet,hafner2023dreamerv3}"
+        },
+        {
+          "line": 66,
+          "command": "\\citep{ha2018worldmodels,hafner2020dreamer}"
+        },
+        {
+          "line": 95,
+          "command": "\\citep{ha2018worldmodels}"
+        },
+        {
+          "line": 200,
+          "command": "\\citep{ha2018worldmodels}"
+        },
+        {
+          "line": 210,
+          "command": "\\citep{ha2018worldmodels}"
+        },
+        {
+          "line": 300,
+          "command": "\\citep{ha2018worldmodels}"
+        },
+        {
+          "line": 415,
+          "command": "\\citep{ha2018worldmodels}"
+        },
+        {
+          "line": 420,
+          "command": "\\citep{ha2018worldmodels}"
+        },
+        {
+          "line": 427,
+          "command": "\\citep{ha2018worldmodels}"
+        },
+        {
+          "line": 432,
+          "command": "\\citep{ha2018worldmodels}"
+        },
+        {
+          "line": 470,
+          "command": "\\citep{ha2018worldmodels}"
+        },
+        {
+          "line": 513,
+          "command": "\\citep{ha2018worldmodels}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.1803.10122",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "hafner2019planet",
+      "source_url": "https://proceedings.mlr.press/v97/hafner19a.html",
+      "source_parts_reviewed": "PlaNet paper, abstract and planning method",
+      "claim_matching_judgment": "Learned stochastic/deterministic latent dynamics and online action selection by cross-entropy planning.",
+      "occurrences": [
+        {
+          "line": 64,
+          "command": "\\citep{ha2018worldmodels,hafner2019planet,hafner2023dreamerv3}"
+        },
+        {
+          "line": 96,
+          "command": "\\citep{hafner2019planet}"
+        }
+      ],
+      "metadata_url": "https://proceedings.mlr.press/v97/hafner19a.html",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "hafner2020dreamer",
+      "source_url": "https://doi.org/10.48550/arXiv.1912.01603",
+      "source_parts_reviewed": "Dreamer paper, abstract and behavior learning",
+      "claim_matching_judgment": "Learning behavior by differentiating imagined trajectories and learned state values. Supports imagination actor motivation, not a claim of reproducing Dreamer.",
+      "occurrences": [
+        {
+          "line": 66,
+          "command": "\\citep{ha2018worldmodels,hafner2020dreamer}"
+        },
+        {
+          "line": 97,
+          "command": "\\citep{hafner2020dreamer,hafner2023dreamerv3}"
+        },
+        {
+          "line": 172,
+          "command": "\\citep{hafner2020dreamer}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.1912.01603",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "hafner2023dreamerv3",
+      "source_url": "https://doi.org/10.1038/s41586-025-08744-2",
+      "source_parts_reviewed": "Nature article metadata/abstract; official implementation",
+      "claim_matching_judgment": "DreamerV3 learns environment dynamics and behavior by imagination from reward and observations. Published Nature title/year verified; arXiv predecessor has an earlier title.",
+      "occurrences": [
+        {
+          "line": 64,
+          "command": "\\citep{ha2018worldmodels,hafner2019planet,hafner2023dreamerv3}"
+        },
+        {
+          "line": 97,
+          "command": "\\citep{hafner2020dreamer,hafner2023dreamerv3}"
+        },
+        {
+          "line": 175,
+          "command": "\\citep{hafner2023dreamerv3}"
+        },
+        {
+          "line": 201,
+          "command": "\\citep{hafner2023dreamerv3}"
+        },
+        {
+          "line": 210,
+          "command": "\\citep{hafner2023dreamerv3}"
+        },
+        {
+          "line": 354,
+          "command": "\\citep{hafner2023dreamerv3}"
+        },
+        {
+          "line": 415,
+          "command": "\\citep{hafner2023dreamerv3}"
+        },
+        {
+          "line": 421,
+          "command": "\\citep{hafner2023dreamerv3}"
+        },
+        {
+          "line": 427,
+          "command": "\\citep{hafner2023dreamerv3}"
+        },
+        {
+          "line": 433,
+          "command": "\\citep{hafner2023dreamerv3}"
+        },
+        {
+          "line": 470,
+          "command": "\\citep{hafner2023dreamerv3}"
+        }
+      ],
+      "metadata_url": "https://api.crossref.org/works/10.1038/s41586-025-08744-2",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "chua2018pets",
+      "source_url": "https://doi.org/10.48550/arXiv.1805.12114",
+      "source_parts_reviewed": "PETS paper abstract and dynamics/planning method",
+      "claim_matching_judgment": "Probabilistic dynamics ensembles and trajectory sampling enable model-based planning on low-dimensional states.",
+      "occurrences": [
+        {
+          "line": 122,
+          "command": "\\citep{chua2018pets}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.1805.12114",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "zhou2024dinowm",
+      "source_url": "https://proceedings.mlr.press/v267/zhou25t.html",
+      "source_parts_reviewed": "ICML proceedings abstract and representation/planning method",
+      "claim_matching_judgment": "Models offline dynamics in pretrained DINOv2 spatial patch features, then optimizes action sequences for goal features. Does not directly use named physical state as dynamics input.",
+      "occurrences": [
+        {
+          "line": 107,
+          "command": "\\citep{zhou2024dinowm}"
+        }
+      ],
+      "metadata_url": "https://proceedings.mlr.press/v267/zhou25t.html",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "pan2025worldmodel",
+      "source_url": "https://doi.org/10.48550/arXiv.2511.09057",
+      "source_parts_reviewed": "arXiv abstract and GLP architecture",
+      "claim_matching_judgment": "Action-conditioned long-horizon simulation using stateful latent representations, an LLM/diffusion mixed backbone and reconstruction. Kept description of video/latent modeling scoped to the source.",
+      "occurrences": [
+        {
+          "line": 97,
+          "command": "\\citep{pan2025worldmodel}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2511.09057",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "schneider2024surprising",
+      "source_url": "https://doi.org/10.52202/079017-1036",
+      "source_parts_reviewed": "NeurIPS paper abstract, Figure 1 and conclusion",
+      "claim_matching_judgment": "Benchmarks frozen pretrained representations in DreamerV3/TD-MPC2; reports no general improvement in efficiency/generalization in the tested settings. Not a universal impossibility statement.",
+      "occurrences": [
+        {
+          "line": 108,
+          "command": "\\citep{schneider2024surprising}"
+        }
+      ],
+      "metadata_url": "https://api.crossref.org/works/10.52202/079017-1036",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "pvr2025generalize",
+      "source_url": "https://doi.org/10.48550/arXiv.2509.12531",
+      "source_parts_reviewed": "arXiv Sections IV-A, IV-B and V-D",
+      "claim_matching_judgment": "Replaces DreamerV3 vision CNN with CLIP or DINOv2; evaluates frozen, partial and full tuning and visual domain shifts. Prior CLIP-vs-DINO comparison acknowledged.",
+      "occurrences": [
+        {
+          "line": 109,
+          "command": "\\citet{pvr2025generalize}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2509.12531",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "tobin2017domain",
+      "source_url": "https://doi.org/10.1109/IROS.2017.8202133",
+      "source_parts_reviewed": "IROS paper abstract and randomization method",
+      "claim_matching_judgment": "Randomized simulated rendering for transfer. Supports augmentation motivation; our recolouring scheme is our implementation.",
+      "occurrences": [
+        {
+          "line": 127,
+          "command": "\\citep{tobin2017domain}"
+        },
+        {
+          "line": 182,
+          "command": "\\citep{tobin2017domain}"
+        }
+      ],
+      "metadata_url": "https://api.crossref.org/works/10.1109/IROS.2017.8202133",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "kim2024openvla",
+      "source_url": "https://proceedings.mlr.press/v270/kim25c.html",
+      "source_parts_reviewed": "CoRL published record/abstract",
+      "claim_matching_judgment": "VLM-based robot action policy, pretrained visual features, fine-tuning and LoRA. Corrected author list to the published proceedings: removed Grace Lam and restored remaining listed authors.",
+      "occurrences": [
+        {
+          "line": 115,
+          "command": "\\citep{kim2024openvla}"
+        }
+      ],
+      "metadata_url": "https://proceedings.mlr.press/v270/kim25c.html",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "long2024vlmmpc",
+      "source_url": "https://doi.org/10.1016/j.trc.2025.105487",
+      "source_parts_reviewed": "Journal metadata and author arXiv abstract",
+      "claim_matching_judgment": "VLM generates desired-speed/headway control parameters for a lower-level MPC. Journal metadata differs from earlier arXiv title/author list; cite journal version.",
+      "occurrences": [
+        {
+          "line": 116,
+          "command": "\\citep{long2024vlmmpc}"
+        }
+      ],
+      "metadata_url": "https://api.crossref.org/works/10.1016/j.trc.2025.105487",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "blipfuseppo2025",
+      "source_url": "https://doi.org/10.48550/arXiv.2510.22370",
+      "source_parts_reviewed": "arXiv abstract",
+      "claim_matching_judgment": "Semantic VLM embeddings fused with geometric, LiDAR and control feedback in a PPO observation space. Does not output named state for a learned dynamics model.",
+      "occurrences": [
+        {
+          "line": 117,
+          "command": "\\citep{blipfuseppo2025}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2510.22370",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "pixels2predicates2025",
+      "source_url": "https://doi.org/10.1109/LRA.2026.3662533",
+      "source_parts_reviewed": "Published record and author arXiv abstract",
+      "claim_matching_judgment": "VLM proposes/evaluates visual symbolic predicates and constructs a symbolic world state for planning. Distinction from continuous physical state is supported.",
+      "occurrences": [
+        {
+          "line": 117,
+          "command": "\\citep{pixels2predicates2025}"
+        }
+      ],
+      "metadata_url": "https://api.crossref.org/works/10.1109/LRA.2026.3662533",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "tang2024kalie",
+      "source_url": "https://doi.org/10.1109/ICRA55743.2025.11128156",
+      "source_parts_reviewed": "ICRA metadata; author paper Section III-C",
+      "claim_matching_judgment": "Predicts point-based affordances/keypoints with LoRA; compares regression on final-token hidden state and natural-language coordinate output. Acknowledged as closely related VLM regression.",
+      "occurrences": [
+        {
+          "line": 118,
+          "command": "\\citep{tang2024kalie}"
+        }
+      ],
+      "metadata_url": "https://api.crossref.org/works/10.1109/ICRA55743.2025.11128156",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "aldahoul2025vehiclepaligemma",
+      "source_url": "https://doi.org/10.1038/s41598-025-10774-9",
+      "source_parts_reviewed": "Scientific Reports article abstract/method",
+      "claim_matching_judgment": "Fine-tuned PaliGemma for vehicle plate recognition. Relevant only as prior specialized visual reading; no claim that it performs physical-state dynamics/control.",
+      "occurrences": [
+        {
+          "line": 74,
+          "command": "\\citep{aldahoul2025vehiclepaligemma}"
+        }
+      ],
+      "metadata_url": "https://api.crossref.org/works/10.1038/s41598-025-10774-9",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "aldahoul2026facescan",
+      "source_url": "https://doi.org/10.1038/s41598-026-39584-3",
+      "source_parts_reviewed": "Scientific Reports article abstract/method",
+      "claim_matching_judgment": "Four specialized fine-tuned PaliGemma models for facial attribute classification. Introduction now identifies this classification task explicitly.",
+      "occurrences": [
+        {
+          "line": 75,
+          "command": "\\citep{aldahoul2026facescan}"
+        }
+      ],
+      "metadata_url": "https://api.crossref.org/works/10.1038/s41598-026-39584-3",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "yu2020mopo",
+      "source_url": "https://doi.org/10.48550/arXiv.2005.13239",
+      "source_parts_reviewed": "MOPO abstract and conservative objective",
+      "claim_matching_judgment": "Dynamics-uncertainty reward penalties for offline model-based RL. Our nearest-neighbor penalty is described as motivated by this work, not attributed as its formula.",
+      "occurrences": [
+        {
+          "line": 124,
+          "command": "\\citep{yu2020mopo,kidambi2020morel}"
+        },
+        {
+          "line": 166,
+          "command": "\\citep{yu2020mopo,kidambi2020morel}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2005.13239",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "kidambi2020morel",
+      "source_url": "https://doi.org/10.48550/arXiv.2005.05951",
+      "source_parts_reviewed": "MOReL abstract and pessimistic MDP construction",
+      "claim_matching_judgment": "Pessimistic learned MDP limits model exploitation. Distinct from MOPO and our data-distance penalty; related-work wording corrected accordingly.",
+      "occurrences": [
+        {
+          "line": 124,
+          "command": "\\citep{yu2020mopo,kidambi2020morel}"
+        },
+        {
+          "line": 166,
+          "command": "\\citep{yu2020mopo,kidambi2020morel}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2005.05951",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "ross2011dagger",
+      "source_url": "https://proceedings.mlr.press/v15/ross11a.html",
+      "source_parts_reviewed": "AISTATS paper abstract and dataset aggregation",
+      "claim_matching_judgment": "Iterative learner-induced-distribution imitation with expert labels. Supports DAgger teacher/student training description.",
+      "occurrences": [
+        {
+          "line": 80,
+          "command": "\\citep{ross2011dagger}"
+        }
+      ],
+      "metadata_url": "https://proceedings.mlr.press/v15/ross11a.html",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "chen2020lbc",
+      "source_url": "https://proceedings.mlr.press/v100/chen20a.html",
+      "source_parts_reviewed": "CoRL paper abstract",
+      "claim_matching_judgment": "Privileged-information agent teaches an image-based agent that lacks privileged information at test time.",
+      "occurrences": [
+        {
+          "line": 125,
+          "command": "\\citep{chen2020lbc}"
+        }
+      ],
+      "metadata_url": "https://proceedings.mlr.press/v100/chen20a.html",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "klimov2016carracing",
+      "source_url": "https://gymnasium.farama.org/environments/box2d/car_racing/",
+      "source_parts_reviewed": "Gymnasium CarRacing official documentation",
+      "claim_matching_judgment": "Identifies original CarRacing environment and creator. Obstacles/penalties are our modifications and are separately described.",
+      "occurrences": [
+        {
+          "line": 135,
+          "command": "\\citep{klimov2016carracing}"
+        }
+      ],
+      "metadata_url": "https://gymnasium.farama.org/environments/box2d/car_racing/",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "towers2024gymnasium",
+      "source_url": "https://doi.org/10.52202/085713-4916",
+      "source_parts_reviewed": "NeurIPS published record and Gymnasium documentation",
+      "claim_matching_judgment": "Credits simulator interface and LunarLander environment. Published proceedings author order/year retained rather than earlier arXiv metadata.",
+      "occurrences": [
+        {
+          "line": 138,
+          "command": "\\citep{towers2024gymnasium}"
+        }
+      ],
+      "metadata_url": "https://api.crossref.org/works/10.52202/085713-4916",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "todorov2012mujoco",
+      "source_url": "https://doi.org/10.1109/IROS.2012.6386109",
+      "source_parts_reviewed": "IROS publisher metadata",
+      "claim_matching_judgment": "Credits MuJoCo physics engine used by Reacher. The citation identifies the simulator, not evidence for our numerical results.",
+      "occurrences": [
+        {
+          "line": 139,
+          "command": "\\citep{todorov2012mujoco}"
+        }
+      ],
+      "metadata_url": "https://api.crossref.org/works/10.1109/IROS.2012.6386109",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "qwen3vl2025",
+      "source_url": "https://doi.org/10.48550/arXiv.2511.21631",
+      "source_parts_reviewed": "Qwen3-VL technical report abstract/model family",
+      "claim_matching_judgment": "Identifies the multimodal backbone family, including 2B/4B/8B dense variants. Our fine-tuning accuracy is empirical evidence of this paper.",
+      "occurrences": [
+        {
+          "line": 77,
+          "command": "\\citep{qwen3vl2025}"
+        },
+        {
+          "line": 299,
+          "command": "\\citep{qwen3vl2025}"
+        },
+        {
+          "line": 513,
+          "command": "\\citep{qwen3vl2025}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2511.21631",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "hu2022lora",
+      "source_url": "https://doi.org/10.48550/arXiv.2106.09685",
+      "source_parts_reviewed": "LoRA paper abstract/method",
+      "claim_matching_judgment": "Frozen pretrained weights with trainable low-rank adaptations. Supports attention adapters; does not imply random frozen weights cannot be adapted.",
+      "occurrences": [
+        {
+          "line": 76,
+          "command": "\\citep{hu2022lora}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2106.09685",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "rubinstein1999cem",
+      "source_url": "https://doi.org/10.1023/A:1010091220143",
+      "source_parts_reviewed": "Publisher article abstract",
+      "claim_matching_judgment": "Cross-entropy iterative optimization over continuous/combinatorial problems. Supports CEM attribution.",
+      "occurrences": [
+        {
+          "line": 163,
+          "command": "\\citep{rubinstein1999cem}"
+        }
+      ],
+      "metadata_url": "https://api.crossref.org/works/10.1023/A%3A1010091220143",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "xiao2024florence2",
+      "source_url": "https://doi.org/10.1109/CVPR52733.2024.00461",
+      "source_parts_reviewed": "CVPR published record and author abstract",
+      "claim_matching_judgment": "Prompt-driven vision model with detection, grounding and segmentation outputs. Screening performance is our own result, not attributed to this source.",
+      "occurrences": [
+        {
+          "line": 513,
+          "command": "\\citep{xiao2024florence2}"
+        }
+      ],
+      "metadata_url": "https://api.crossref.org/works/10.1109/CVPR52733.2024.00461",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "tassa2018dmc",
+      "source_url": "https://doi.org/10.48550/arXiv.1801.00690",
+      "source_parts_reviewed": "Control Suite report abstract",
+      "claim_matching_judgment": "MuJoCo-based continuous-control benchmark suite. Supports Ball-in-Cup provenance; our distance shaping is separately disclosed.",
+      "occurrences": [
+        {
+          "line": 140,
+          "command": "\\citep{tassa2018dmc}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.1801.00690",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "gemma4",
+      "source_url": "https://doi.org/10.48550/arXiv.2607.02770",
+      "source_parts_reviewed": "Gemma 4 technical report and model identity",
+      "claim_matching_judgment": "Identifies native multimodal Gemma 4 family including small models. Does not support any claim of equal training budgets.",
+      "occurrences": [
+        {
+          "line": 77,
+          "command": "\\citep{gemma4}"
+        },
+        {
+          "line": 299,
+          "command": "\\citep{gemma4}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2607.02770",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "oquab2024dinov2",
+      "source_url": "https://doi.org/10.48550/arXiv.2304.07193",
+      "source_parts_reviewed": "DINOv2 report abstract and model architecture",
+      "claim_matching_judgment": "Self-supervised vision features; supports vision-only pretrained baseline identification. Language-not-required conclusion comes from our measured results.",
+      "occurrences": [
+        {
+          "line": 72,
+          "command": "\\citep{oquab2024dinov2}"
+        },
+        {
+          "line": 299,
+          "command": "\\citep{oquab2024dinov2}"
+        },
+        {
+          "line": 322,
+          "command": "\\citep{oquab2024dinov2}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2304.07193",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "hansen2022tdmpc",
+      "source_url": "https://proceedings.mlr.press/v162/hansen22a.html",
+      "source_parts_reviewed": "ICML abstract",
+      "claim_matching_judgment": "Local trajectory optimization with learned terminal value to estimate long-term return. Supports the terminal-value ablation motivation.",
+      "occurrences": [
+        {
+          "line": 123,
+          "command": "\\citep{hansen2022tdmpc}"
+        },
+        {
+          "line": 370,
+          "command": "\\citep{hansen2022tdmpc}"
+        }
+      ],
+      "metadata_url": "https://proceedings.mlr.press/v162/hansen22a.html",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "sien2026parasitic",
+      "source_url": "https://doi.org/10.48550/arXiv.2602.13712",
+      "source_parts_reviewed": "Author arXiv abstract",
+      "claim_matching_judgment": "Fine-tuned Florence VLM localizes microscopic parasitic eggs. Relevant specialized localization self-citation; no control/world-model result implied.",
+      "occurrences": [
+        {
+          "line": 75,
+          "command": "\\citep{sien2026parasitic}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2602.13712",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "kipf2020cswm",
+      "source_url": "https://doi.org/10.48550/arXiv.1911.12247",
+      "source_parts_reviewed": "ICLR paper abstract",
+      "claim_matching_judgment": "Object-structured embeddings and relational dynamics learned contrastively without direct object-state labels.",
+      "occurrences": [
+        {
+          "line": 99,
+          "command": "\\citep{kipf2020cswm}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.1911.12247",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "finn2016dsae",
+      "source_url": "https://doi.org/10.1109/ICRA.2016.7487173",
+      "source_parts_reviewed": "ICRA author abstract and architecture",
+      "claim_matching_judgment": "Spatial autoencoder learns image feature points for local-model control without physical-state labels. Added published DOI and page range.",
+      "occurrences": [
+        {
+          "line": 100,
+          "command": "\\citep{finn2016dsae}"
+        }
+      ],
+      "metadata_url": "https://api.crossref.org/works/10.1109/ICRA.2016.7487173",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "jaques2021newtonianvae",
+      "source_url": "https://doi.org/10.1109/CVPR46437.2021.00443",
+      "source_parts_reviewed": "CVPR author abstract",
+      "claim_matching_judgment": "Latent dynamics induces proportional controllability and interpretable goal discovery. Added published DOI and page range.",
+      "occurrences": [
+        {
+          "line": 101,
+          "command": "\\citep{jaques2021newtonianvae}"
+        }
+      ],
+      "metadata_url": "https://api.crossref.org/works/10.1109/CVPR46437.2021.00443",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "peper2025fourprinciples",
+      "source_url": "https://proceedings.mlr.press/v288/peper25a.html",
+      "source_parts_reviewed": "PMLR paper abstract and Section 3.3 (state-label supervision)",
+      "claim_matching_judgment": "Physically interpretable/aligned latent organization with multiple supervision types including physical-state labels. Does not support a claim of wholly unsupervised alignment.",
+      "occurrences": [
+        {
+          "line": 102,
+          "command": "\\citet{peper2025fourprinciples}"
+        }
+      ],
+      "metadata_url": "https://proceedings.mlr.press/v288/peper25a.html",
+      "metadata_http_status": 200
+    },
+    {
+      "key": "liu2026alps",
+      "source_url": "https://doi.org/10.48550/arXiv.2610.30120",
+      "source_parts_reviewed": "Author paper abstract and Sections 3-5",
+      "claim_matching_judgment": "Pretrains patch tokens with language/reconstruction/spatial objectives; frozen tokens are used in downstream world modeling, with supervised state probes for evaluation. Does not feed named regressed variables into the cited downstream dynamics pipeline.",
+      "occurrences": [
+        {
+          "line": 110,
+          "command": "\\citep{liu2026alps}"
+        }
+      ],
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2610.30120",
+      "metadata_http_status": 200
+    }
+  ],
+  "self_citations": {
+    "retained_contextual_citations": [
+      "aldahoul2025vehiclepaligemma",
+      "aldahoul2026facescan",
+      "sien2026parasitic"
+    ],
+    "additional_search": "Searched author publications in visual regression, reinforcement learning and VLMs. Did not add general RL/sorting papers solely for authorship. A 2019 deep-regression candidate was metadata-verified but its full text was unavailable; not added."
+  },
+  "regeneration": {
+    "main_result_files": 17112,
+    "release_files": 17162,
+    "generated_tables": 13,
+    "figure_pdf_components": 4,
+    "numerical_macros_unchanged_for_original_performance_results": true,
+    "floating_point_comparison_tolerance": 1e-09,
+    "comparison_scope": "All generated table cells and numeric macros at printed precision, plus the full aggregate numeric tree.",
+    "training_repeated": false
+  },
+  "corrected_findings": [
+    "Published OpenVLA author list corrected",
+    "Four missing bibliography links and two page ranges supplied",
+    "Latent-state, augmentation and offline-penalty claims narrowed to their supporting evidence",
+    "All proposed-method variants identified with (Ours)",
+    "Screening direct numeric predictions: maximum 30 distinct state vectors among 500 frames, not the previous 28",
+    "Compute table regenerated from actual allocations, including mixed CPU/GPU CarRacing VAE jobs",
+    "Frozen compute snapshot totals round to 608 GPU-hours and 9,388 CPU core-hours",
+    "Ball-in-Cup state description specifies relative ball velocity",
+    "Removed generic latency range that mixed inference measurement regimes"
+  ],
+  "repository_cleanup": {
+    "removed_files": [
+      {
+        "path": "code/expert_noise.py",
+        "reason": "Superseded generator, unreported pilot, or diagnostic not used by the final manuscript.",
+        "sha256": "aae6c07e779cf09d5cc681e59c265d1c42dc910c073fcbf299b781db43107801"
+      },
+      {
+        "path": "code/replay.py",
+        "reason": "Superseded generator, unreported pilot, or diagnostic not used by the final manuscript.",
+        "sha256": "e2db229bd5dc5586b34076dba3b4c34aca953fe66b3b66ee764eddff62b4f62c"
+      },
+      {
+        "path": "code/wm_check.py",
+        "reason": "Superseded generator, unreported pilot, or diagnostic not used by the final manuscript.",
+        "sha256": "3d1fd16eb5bf8973e496bbd74e856cfd05e4fab8f2605463cf9c9edc96c48999"
+      },
+      {
+        "path": "code/cf_obst.py",
+        "reason": "Superseded generator, unreported pilot, or diagnostic not used by the final manuscript.",
+        "sha256": "2997549325596c78d50689f1cf8ee97b6b72fe6a21b43625e45997a151e0beb8"
+      },
+      {
+        "path": "code/wm_summary.py",
+        "reason": "Superseded generator, unreported pilot, or diagnostic not used by the final manuscript.",
+        "sha256": "4de9a279395e44dc9b5375e5c802ac38d47dc17ca7c91675acf3ceae9f2f6200"
+      },
+      {
+        "path": "code/sum_pipe_obst.py",
+        "reason": "Superseded generator, unreported pilot, or diagnostic not used by the final manuscript.",
+        "sha256": "3cab6cadc992c9805392501c67dbded992c86c31bbc9ea9c83e8dcac720b24e0"
+      },
+      {
+        "path": "code/diag_obst.py",
+        "reason": "Superseded generator, unreported pilot, or diagnostic not used by the final manuscript.",
+        "sha256": "6df3c1ba213afa8a11aa80b4f73aea51426cca33b6b0ff75b3741376c90caa40"
+      },
+      {
+        "path": "code/bench.py",
+        "reason": "Superseded generator, unreported pilot, or diagnostic not used by the final manuscript.",
+        "sha256": "63d1fb41c07702faecdd8ab73a8e0a01dd9960cf12db9c505b31d88a66bf3b68"
+      },
+      {
+        "path": "code/paper_figs.py",
+        "reason": "Superseded generator, unreported pilot, or diagnostic not used by the final manuscript.",
+        "sha256": "e66933fd3a277bbea97835dedfd409ff0732ba0cb1f50387efcc52ff50bb78e1"
+      },
+      {
+        "path": "code/paper_wm_tables.py",
+        "reason": "Superseded generator, unreported pilot, or diagnostic not used by the final manuscript.",
+        "sha256": "e83e0ef645aca9a16802fbfa0416a0a6adefd4370cd91aa735765c3b88e47238"
+      },
+      {
+        "path": "code/jitter_check.py",
+        "reason": "Superseded generator, unreported pilot, or diagnostic not used by the final manuscript.",
+        "sha256": "2f3bdb0623bb7adb622c1506415eaf37c39e4c782cfbcd7f32294ddded62ff0c"
+      },
+      {
+        "path": "jobs/bic_eval.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "05d570ab19acb63c2e1342be2528541d6481c5bddca40b86aaf4114e6cccf000"
+      },
+      {
+        "path": "jobs/cs_dup.py",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "447b0aa8a4c42c95c3a5eea309ef770960b84aa8a67178265d9846a53ce47b30"
+      },
+      {
+        "path": "jobs/cs_dup.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "c27d54c178d354e2348ec640b1fc5b7dbb9beda78d52772b880fed437a56d704"
+      },
+      {
+        "path": "jobs/dino_smoke.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "08da37401c36a14b105af38c97df376e47ec7171950d2bdafb34ec3880641012"
+      },
+      {
+        "path": "jobs/dinoft_smoke.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "afc3f0f3be7e22c67f14a4e01d32d6f7c52cc8c533acdbbd15a2cffa4e65844b"
+      },
+      {
+        "path": "jobs/dinorand_smoke.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "d809ce87f84e0365d125ec325613d0312d9ee1840971caf14cec30d5e08b4b7f"
+      },
+      {
+        "path": "jobs/dinorand_sweep_smoke.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "1f2328ad7749731c8de8818805922b10b07aa7a0aa00d3ad6a48a1122e52a808"
+      },
+      {
+        "path": "jobs/dream.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "207d9e42d02f2b0d03c99d2e8aaa3f359de2a0111ffcee6996d43846a9e7bbee"
+      },
+      {
+        "path": "jobs/dream2.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "d1fc01fe7a5c50792f604b9e93264c8ce0c8e8fb40c6325858797bbdc4fd7628"
+      },
+      {
+        "path": "jobs/dreamer_smoke.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "0576c65781759ec5cc7e1ef37ab2a6539d3b4abec7f13901a54989ca1ea2c8f6"
+      },
+      {
+        "path": "jobs/jitter.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "212545141ae70c1b02c97f0f444560bd4cb65fe6973dff662538184fe80ac8ff"
+      },
+      {
+        "path": "jobs/lunar_diag.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "34e7510b009047ff7101ead3f5ab10fc17f8656a7bdedbbb2d677d84685c66ef"
+      },
+      {
+        "path": "jobs/lunar_eval.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "4df548516c6b1f20105d498391a80d718cc602cbbaa3bf39fb2be894ae788661"
+      },
+      {
+        "path": "jobs/lunar_reader.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "d204427b8bbb85fd3981be561aadc347263935f2494455a5af7854b415ccdbb6"
+      },
+      {
+        "path": "jobs/lunar_smoke_cpu.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "550c46165e05f41d2391a013dc3d55736d3221e0880d372d0157288133ca4941"
+      },
+      {
+        "path": "jobs/lunar_smoke_gpu.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "0b0f17d8c310cba8b3e32a82d08397d192d33ad18c90374b1a42deeca1ba002c"
+      },
+      {
+        "path": "jobs/lunar_tune.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "18a95d0043897f995f41ea24fb2e79778a662fdb97f2b8b410ea9cb7c56c6cf1"
+      },
+      {
+        "path": "jobs/mj_test.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "daa4763b2bdb874d053c213c0d49966c243c66282e9a258c2ad462b40e6e6745"
+      },
+      {
+        "path": "jobs/paper_release.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "9add11018dd6a50365172dfd605d3e88e111c44fe3e8f73f1d16c43485aae04a"
+      },
+      {
+        "path": "jobs/paper_replay_test.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "3cbcbcdd428487a9b89ca6598a02e154eb3cbab6b8d9198272a22e671b200384"
+      },
+      {
+        "path": "jobs/rc_smoke.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "bf0509fece8917a34b1a7caee3bbf461f4bcd3e83c8ff2f9e162a6b5e9c31e73"
+      },
+      {
+        "path": "jobs/resubmit_rc.sh",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "cf75b109000913ae46ccc1c5cd0c45c5817b272f048b35ee7a09a5ca14ba6762"
+      },
+      {
+        "path": "jobs/smoke_wmteacher.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "c7b6982028506bed0884499fc1965abe0bb341a0b905f8f8516f7959f93decbb"
+      },
+      {
+        "path": "jobs/start_cs_dup.sh",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "cc4677fdd422e514830448cef545ba71a20a9a2db42756f718768dd786f16e1a"
+      },
+      {
+        "path": "jobs/submit_dinoft.sh",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "c6b09fe6dfb096329ce8a90db158a601aaa3931026ac427cca296fbd3d824ede"
+      },
+      {
+        "path": "jobs/submit_dinorand_sweep.sh",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "950202663823edb325683f465d688ee34e099158165b2e2928515c30baa7782e"
+      },
+      {
+        "path": "jobs/submit_gemma_games.sh",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "8223e3b26373d012f2d6ffe6280a770f9e504246a1e65e987e0d171efc1b3594"
+      },
+      {
+        "path": "jobs/tasks_aug6.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "705d33464df49f849115609c2a18fd4133ff5ab834d5f9713a16e9d9950a363a"
+      },
+      {
+        "path": "jobs/tasks_base30.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "96b80a2af1b899e4a8115707f02016a723c98d902384c0d220c4ef907eca927f"
+      },
+      {
+        "path": "jobs/tasks_cf_flip_cnn.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "070543389f52416881fe9eb1221a0c08525c21a4a5a047497b244a69d217ec52"
+      },
+      {
+        "path": "jobs/tasks_cf_flip_vlm.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "fa16d456ecf81306bd5dd6f1ff2c9d90455d02a3cefc318948ba30f0be2a2e8b"
+      },
+      {
+        "path": "jobs/tasks_cf_reader.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "0eb92f48c3eaae135c1e8cf7876c960ef141b7a4f7bf125a9c390f62487381b0"
+      },
+      {
+        "path": "jobs/tasks_cmadr.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "0d4ea79ac022d71f1036b5715d8347335ce64899a702535b2204ad1dd48ce403"
+      },
+      {
+        "path": "jobs/tasks_cnndrive2.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "13a66504d5a667b62105fb594250fcaf6605fd7f6313a50de746407a0b83df30"
+      },
+      {
+        "path": "jobs/tasks_cnndrive3.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "9c2440cc676ddf30eab28646045c1c873b127de3229c8112b829cb4ccca5a36c"
+      },
+      {
+        "path": "jobs/tasks_cpu1.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "00d36e0457647b34c8ea3fed911d434b6f0d6d491f0dbdda425de63986fe6919"
+      },
+      {
+        "path": "jobs/tasks_cpu2.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "5b6edc2ac418f58d7c1e4fb00ab04a7cf763055df05496c38f1df834d589e2d3"
+      },
+      {
+        "path": "jobs/tasks_cpu_v3rc.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "5608968830b7f9ef74c08671fa7b761b3cb0c8721615951e360119639ef67858"
+      },
+      {
+        "path": "jobs/tasks_cpuvlm_test.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "81137ac9cb691f1094ed808ad1b19595c0cbbb618fbd51487099471ab39dde86"
+      },
+      {
+        "path": "jobs/tasks_diag_cpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "bc5ebcaca4216f6049e5aff862451d0924c4a2eac6f48dbdb7d1c96a9b93730f"
+      },
+      {
+        "path": "jobs/tasks_diag_gpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "b6b78355e3e4ba1719bf83d192c1cba42588a40c6a84812215d394689c6be169"
+      },
+      {
+        "path": "jobs/tasks_diag_obst.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "2dbceadcc836923534d2939095f4351d5f3bdb76fd8e2e5785d0a8ce64cc9d5e"
+      },
+      {
+        "path": "jobs/tasks_dr4.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "e59f116142fa2dfe0c89463a2fc19f7667da8a8af0b5918c8b8babfa24c0d76c"
+      },
+      {
+        "path": "jobs/tasks_dr7.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "28ffccf9130148863a91dc934b7e004281272fe04aa257126aad8f76984256ae"
+      },
+      {
+        "path": "jobs/tasks_dr8.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "a133922b101b7571cc4030d2655398eed38a18fc381de78d5e7d97e5221feaf4"
+      },
+      {
+        "path": "jobs/tasks_dream30.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "830cd2c0ed7ce383ee4894d0f2dd65675e063cc165bb649fcdb78e1bc46de023"
+      },
+      {
+        "path": "jobs/tasks_expdr.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "8159cbb17c4f3a7f19789a13448d04108c1355e1359aedaf6a1ee256b8a6ea23"
+      },
+      {
+        "path": "jobs/tasks_fix_ob_cnnnz_wmms.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "0d04eca854fb553c2fda8825c0dd75a481df8ee11da62add914eeb15651488ea"
+      },
+      {
+        "path": "jobs/tasks_fix_ob_cnnnz_wmms_seed1.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "a953714470033e4bb2d310c0c694fb83f7bb7615a7a94cbd8d1ca816fc499f75"
+      },
+      {
+        "path": "jobs/tasks_fix_ob_cnnnz_wmms_seed2.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "fb7f319566581cc0646e6265ca83959dbbcdbc29d5646b68df723e64f2567e70"
+      },
+      {
+        "path": "jobs/tasks_fix_ob_vlmnz_wmms.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "8ad0baaf828f09f43062a9e6fae0956fde4b1c05af83153833858f31bb99c025"
+      },
+      {
+        "path": "jobs/tasks_fix_ob_vlmnz_wmms_seed1.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "efdb865aa797d07a1140c423d2d1f143583ad70f3fbf11e345d0177cb883648f"
+      },
+      {
+        "path": "jobs/tasks_fix_ob_vlmnz_wmms_seed2.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "a4cb394f99a7dca50a900db198388fdacc436233110f67f273dda58c4534ea7e"
+      },
+      {
+        "path": "jobs/tasks_fix_obst_planner.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "0a393166e26e026b82da84bd8be5f43765231df2738dd2a85a4a06fa356305a2"
+      },
+      {
+        "path": "jobs/tasks_fix_obst_planner_seed1.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "8232bfdba4349e4a4d2bd96b898e93687a0c2a0abd6ea54d9267df785735c365"
+      },
+      {
+        "path": "jobs/tasks_fix_obst_planner_seed2.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "d7170f49d99fabe225c540dbd87880f3d89a060671be0aa9f2d08565519b72c8"
+      },
+      {
+        "path": "jobs/tasks_main3.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "b3120274fa4229c2a4d44099cddd86397779c8764fc966a46cb37627a1a04288"
+      },
+      {
+        "path": "jobs/tasks_obst30_gpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "c8c3cf98da4ddc5250fa00d40f29b2c26500c57a270077a006f14d8588340f10"
+      },
+      {
+        "path": "jobs/tasks_obst30_gpu_part00",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "a02a6981440c137a2c8de43829a4a58ce2f152b7241bc616daceb33b3f1b17b5"
+      },
+      {
+        "path": "jobs/tasks_obst30_gpu_part01",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "d7600321cfc2f31e3a2b65b53c86068cc2f4256d9f73aea2b5ab13b10d9dc805"
+      },
+      {
+        "path": "jobs/tasks_obst_dream30.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "bec078e4106806590bc20f99f8c03a1b437fcb923b66760d4c71b037316f9f50"
+      },
+      {
+        "path": "jobs/tasks_obst_dream_train_seed1.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "651e1059008f75592b28780860ffa3c92ab745cefb8a07b4f05a7ef5c6d034b9"
+      },
+      {
+        "path": "jobs/tasks_obst_dream_train_seed2.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "434b1b3bb15e88e9242b187d0ae7f4f86aad1688fdc1e8af09e4ea9cff884e68"
+      },
+      {
+        "path": "jobs/tasks_obst_med.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "c2777582452fea3b7db2ce33f871ac2964501ce6c4f99e4d811e3c85ad48371c"
+      },
+      {
+        "path": "jobs/tasks_obst_pert_base.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "f42ed0cad76a93b229f040dca409b89c9956809c4d4bb5d2d2aebecc700238a2"
+      },
+      {
+        "path": "jobs/tasks_obst_pert_st.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "41d78057758d4bc179eee8e7a2b0f1565c9db4b4f4f0144e30d4fd8582e5d059"
+      },
+      {
+        "path": "jobs/tasks_obst_s30.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "0f8b34f1817c4cf18fd9732874478d24c1141327c0b493797ea0812bf1bf3795"
+      },
+      {
+        "path": "jobs/tasks_paired_cpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "c6d0144362d5296dbc8c292f70b45a842f31502a4f16fb097b391b15ae9c532c"
+      },
+      {
+        "path": "jobs/tasks_planner30_cpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "5a5cac973b2fc70223a5e16375d577ed915971325943d8ee0e37a1a1365fe3be"
+      },
+      {
+        "path": "jobs/tasks_planner30_gpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "f092498225ee5fd0ac87dd954a64a3b5771046b1d6c1a38f2d0de2adf0328e69"
+      },
+      {
+        "path": "jobs/tasks_pre_v3mlp.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "107e528262a3b1f1c7e8c590f696fb544ba1f17e03686c19e4bbd103b533cece"
+      },
+      {
+        "path": "jobs/tasks_readtrue_cpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "2629ed66798a55b09a59cb9a91c58797854603dc6f74fd898a2d6c35b4ac075e"
+      },
+      {
+        "path": "jobs/tasks_rich.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "b11f5986fd5d535ec92fb58aa1d235b5e2eaa67d97ad123388e7758305d7d5b6"
+      },
+      {
+        "path": "jobs/tasks_rich2.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "096f5542f6ea3b5045ff6e5e969a186f3ad2e572f2dd3167ac89b9445ffe0a4a"
+      },
+      {
+        "path": "jobs/tasks_s30v5_cpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "a6619c8f395b9b11d852b024215be871efb5e76cfaf13a91b7dff68c1cfaa9f4"
+      },
+      {
+        "path": "jobs/tasks_s30v5_gpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "473622e9f3f2d710471e520be72ffd47d40ce62062d93886b11f5c4c1548c7e4"
+      },
+      {
+        "path": "jobs/tasks_s30v5r2_cpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "eff4889abf4eb639b2a8712175440204e648a68e27feaa6c01289d12ccd84cd7"
+      },
+      {
+        "path": "jobs/tasks_s30v5r2_gpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "f6f14fb137f6fc2f688fb17f7b537fed97242e589ed32e95b3d940b583728737"
+      },
+      {
+        "path": "jobs/tasks_s30wm_cpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "9ef65c952b30bf6b14f0e6a8b6313a30adaf665d692cd900698b66aa9c66010d"
+      },
+      {
+        "path": "jobs/tasks_s30wm_gpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "cb1b8c89f3aab15b282053668b34d98b2210a3f1bf5e4ff119d2127bdd894c20"
+      },
+      {
+        "path": "jobs/tasks_smooth30.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "0ee6db928124cacbdc90a54e64470ef67bb84a4e5daf02b6d9aa62ca023f777a"
+      },
+      {
+        "path": "jobs/tasks_st_dinoft_seed0.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "d02aa4d0a4d679d1e2f31aabe66ba662ca9a0d360c2c939b0c789afb2597e613"
+      },
+      {
+        "path": "jobs/tasks_st_dinoft_seed1.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "c0b889602ee7b442f965a94145882fcbb33a876ca23f1638e8f6c77848fbf767"
+      },
+      {
+        "path": "jobs/tasks_st_dinoft_seed2.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "7d7902cb1c61ac53dac42209fca291551751377a1620426824860f15f558df59"
+      },
+      {
+        "path": "jobs/tasks_stud_gpu_check.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "4f57b316482e34169c84e9061100356780742ce1ae4eae71e063f34221b1c42f"
+      },
+      {
+        "path": "jobs/tasks_studdr.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "848584df9e4effa58bcacee92c5079e1221a975a6894266220517c3d2d1af97e"
+      },
+      {
+        "path": "jobs/tasks_students30_cpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "132973e8d44b2ccbb9f46f66f78840fb0a1c5f4122b631689bea0079fb7d0d78"
+      },
+      {
+        "path": "jobs/tasks_students30_gpu.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "51d7e8c27670b51df6a2d70d1c61196dc6fc6c7a13bf6c1dc285714b3ea45e01"
+      },
+      {
+        "path": "jobs/tasks_tune1.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "a46bf6c63b205caad9e381bbdb7f35cbbf5abc6c07e0db35ad69ac54bb19d22d"
+      },
+      {
+        "path": "jobs/tasks_tune2.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "0f88928f4db5f53cb65d2b075063473ddca0cf53b0fff305cf8d3ffd6f55134d"
+      },
+      {
+        "path": "jobs/tasks_tune_noprev.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "3a79dd96fea551adc022c8bb45ac7408efc715a238526020874d8ce36e398538"
+      },
+      {
+        "path": "jobs/tasks_tune_noprev_vlm.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "ff40a2f882b07a19b1461f7f9bd9eb04003e9d1358a92ed8f2050d1ce530db1a"
+      },
+      {
+        "path": "jobs/tasks_tune_obst.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "66b858477f12f987619abdfa46b5166ac758284b1a91548742f9eb5660a54fa6"
+      },
+      {
+        "path": "jobs/tasks_tune_obst2.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "0c4cc0dfa2844ca0d63f5d0ddf692aecbba98d102cadecacdc179703cccccb75"
+      },
+      {
+        "path": "jobs/tasks_tune_rich.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "b9a2409711f6d66e322a034661cf690948ba7d69b34f3ff577ad1654392d65d6"
+      },
+      {
+        "path": "jobs/tasks_tune_v2.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "c6dcd9512c7b063bbfb27b22fec0736e7b445f6d7234c18b1b95583c5979eeaf"
+      },
+      {
+        "path": "jobs/tasks_v2.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "cd5ff4d51399f6b1c5033f9c43a579902bef8a2a5b869b859ed699ab4addb240"
+      },
+      {
+        "path": "jobs/tasks_v2b.txt",
+        "reason": "No command output contributes to a released final-paper result or described negative ablation.",
+        "sha256": "1c4837d6b5aa10f68d8d6f0014aa826915f4b427225a9a2283ccca777ac8b362"
+      },
+      {
+        "path": "jobs/value_smoke.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "6488b8370dfef3fec52358995635483443f1959de001ef8841ff8da624bbd63c"
+      },
+      {
+        "path": "jobs/vlm_cpu.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "4e25dedcf0f10cc799193ffc828b40e51579126b338bdfdf646e2630fe923592"
+      },
+      {
+        "path": "jobs/vlm_encode.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "1ce4388beb9a04711040ace7a71b38f914c19453e8e116de18f8830da0496f5a"
+      },
+      {
+        "path": "jobs/vlm_ft.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "36eceff6a2cc17a19bad172d35282974086aa11a7a8b57b2e3054f3f4d60dd35"
+      },
+      {
+        "path": "jobs/vlm_ft2.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "b752247bcdaa703b757fc01079c52d7fc3f5bda4505c34f2af54bd8c2d1ed699"
+      },
+      {
+        "path": "jobs/vlm_ft2_cpu.sbatch",
+        "reason": "Unreported/temporary job or superseded submission/release helper.",
+        "sha256": "8fb09dad6db808649688b07d557a9beecd0be0379b81ba46a054f714634f950c"
+      },
+      {
+        "path": "docs/media/ll.gif",
+        "reason": "Unreferenced demonstration; README uses the CarRacing demonstration only.",
+        "sha256": "06508ecd1402108325f2855aa9f585633f6a046fce4cfae1e8724b260269a1be"
+      },
+      {
+        "path": "docs/media/rc.gif",
+        "reason": "Unreferenced demonstration; README uses the CarRacing demonstration only.",
+        "sha256": "834936db7b1d8ef0dc350d685f4fd08cc5689d697c5d306f9d20580e7be7af2a"
+      }
+    ],
+    "filtered_task_lists": [
+      {
+        "path": "jobs/tasks_obst30_cpu.txt",
+        "before": 120,
+        "after": 80
+      },
+      {
+        "path": "jobs/tasks_obst_nz_cnn.txt",
+        "before": 130,
+        "after": 100
+      },
+      {
+        "path": "jobs/tasks_obst_nz_vlm.txt",
+        "before": 130,
+        "after": 100
+      },
+      {
+        "path": "jobs/tasks_sc_ob_cnnnz_f0.1.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_cnnnz_f0.1_seed1.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_cnnnz_f0.1_seed2.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_cnnnz_f0.25.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_cnnnz_f0.25_seed1.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_cnnnz_f0.25_seed2.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_cnnnz_f0.5.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_cnnnz_f0.5_seed1.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_cnnnz_f0.5_seed2.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_vlmnz_f0.1.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_vlmnz_f0.1_seed1.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_vlmnz_f0.1_seed2.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_vlmnz_f0.25.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_vlmnz_f0.25_seed1.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_vlmnz_f0.25_seed2.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_vlmnz_f0.5.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_vlmnz_f0.5_seed1.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_sc_ob_vlmnz_f0.5_seed2.txt",
+        "before": 40,
+        "after": 20
+      },
+      {
+        "path": "jobs/tasks_st_cnn_seed1.txt",
+        "before": 130,
+        "after": 100
+      },
+      {
+        "path": "jobs/tasks_st_cnn_seed2.txt",
+        "before": 130,
+        "after": 100
+      },
+      {
+        "path": "jobs/tasks_st_dino_seed0.txt",
+        "before": 130,
+        "after": 100
+      },
+      {
+        "path": "jobs/tasks_st_dino_seed1.txt",
+        "before": 130,
+        "after": 100
+      },
+      {
+        "path": "jobs/tasks_st_dino_seed2.txt",
+        "before": 130,
+        "after": 100
+      },
+      {
+        "path": "jobs/tasks_st_gemma.txt",
+        "before": 130,
+        "after": 100
+      },
+      {
+        "path": "jobs/tasks_st_vlm_seed1.txt",
+        "before": 130,
+        "after": 100
+      },
+      {
+        "path": "jobs/tasks_st_vlm_seed2.txt",
+        "before": 130,
+        "after": 100
+      }
+    ],
+    "reported_mlp_class_hashes_unchanged": {
+      "GlobalMLP": "c21684093d769c2cc24b380758ff3cefa5bba8354e32fa0efc611e767793fcb2",
+      "GlobalMLPMS": "fdde110bd494bc4efaba39fdfd91b4752e66f14e6850f06b94626b207bbe0307",
+      "StateReward": "73f64bfb546ca3de8f864f05891af69231edafceb2fd6e169e808acdc3817671"
+    },
+    "manuscript_layout": "Single canonical root main.tex, references.bib, numbers.tex, figures/, tables/, main.pdf.",
+    "restored_dependencies": [
+      "jobs/dagger_gpu.sh",
+      "jobs/gpu_batch.sbatch",
+      "code/summ_dir.py"
+    ]
+  },
+  "code_validation": {
+    "python_files": 48,
+    "python_syntax_errors": [],
+    "shell_files": 74,
+    "shell_syntax_errors": {},
+    "missing_code_dependencies": {}
+  },
+  "remaining_scientific_limits": [
+    "Three training seeds with descriptive comparisons",
+    "Whole-method what-if varies readers with a fixed world model",
+    "Ball-in-Cup what-if does not beat the zero-effect reference; CarRacing intervention modeling remains weak",
+    "Random-init DINO uses full training while pretrained DINO uses LoRA; optimization is not fully matched",
+    "Historical GPU training did not use a preserved original environment lockfile; requirements-training.txt is the observed finalization snapshot"
+  ],
+  "file_parity_protocol": "After publication, fetch both main branches and compare complete tracked file names and Git blob IDs; independent commit histories are retained.",
+  "pdf_validation": {
+    "pages": 25,
+    "main_content_pages": 9,
+    "references_begin_on_page": 9,
+    "missing_glyph_or_crossref_markers": [],
+    "all_pages_rendered_and_visually_checked": true
+  },
+  "portable_generation": "Generated TeX uses LF line endings; byte comparison is portable across Windows/Linux."
+}

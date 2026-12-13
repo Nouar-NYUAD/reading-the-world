@@ -100,7 +100,7 @@ def label(a):
         if a.teacher == "expert":    # privileged reference: the pursuit expert (simulator state) labels, the
             teacher = ExpertTeacher(rng, env)   # student still sees only encoder states (upper bound, not our method)
         else:   # world-model teacher: CEM planner over the dynamics model learned on the pool (--states)
-            teacher = CEMCtl(Dy.make_dynamics(a.dynamics, X, Y, a.version, a.n_est, a.wm_seed), pool, D, a, rng, rew)
+            teacher = CEMCtl(Dy.make_dynamics(a.dynamics, X, Y, seed=a.wm_seed), pool, D, a, rng, rew)
         for _ in range(C.SKIP_START):
             obs, *_ = env.step(np.zeros(3, np.float32))
         enc.reset()
@@ -187,10 +187,8 @@ if __name__ == "__main__":
     # teacher (same meaning and defaults as mpc_drive.py)
     p.add_argument("--encoder", default="vae")
     p.add_argument("--states", default=None)
-    p.add_argument("--dynamics", default="tabpfn")
+    p.add_argument("--dynamics", default="mlp", choices=["mlp", "mlp_ms"])
     p.add_argument("--strategy", default="trajretrieval")
-    p.add_argument("--version", default="v3.5-fast")
-    p.add_argument("--n_est", type=int, default=1)
     p.add_argument("--H", type=int, default=200)
     p.add_argument("--P", type=int, default=10)
     p.add_argument("--n_cand", type=int, default=64)

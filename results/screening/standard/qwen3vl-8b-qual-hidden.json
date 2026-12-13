@@ -1,0 +1,57 @@
+{
+  "encoder": "qwen3vl-8b-qual-hidden",
+  "dim": 4096,
+  "s_per_frame": 0.1693533320426941,
+  "fail_rate": 0.0,
+  "r2": {
+    "offset": -0.010229600947812889,
+    "heading": 0.00948754908913052,
+    "curv_ahead": 0.10053235347069123,
+    "fwd_speed": 0.6440488538847565,
+    "on_grass": 0.79054777218664
+  },
+  "r2_nl": {
+    "offset": -0.10210700885669488,
+    "heading": -0.04187859602031452,
+    "curv_ahead": -0.0564944236218623,
+    "fwd_speed": 0.4926486499863916,
+    "on_grass": 0.7441151005459257
+  },
+  "r2_road": {
+    "offset": -0.000505291272222097,
+    "heading": 0.17498092535369036,
+    "curv_ahead": 0.06437345431484198,
+    "fwd_speed": 0.48344483230053314
+  },
+  "r2_nl_road": {
+    "offset": -0.18898256739844066,
+    "heading": 0.0981297446974071,
+    "curv_ahead": 0.04724594487583034,
+    "fwd_speed": 0.33544957932105623
+  },
+  "jitter_ratio": 11.536063674819223,
+  "fails": 0,
+  "s_per_frame_json_only": 0.12847947883605956,
+  "example_outputs": [
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"slow\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"slow\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"slow\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"slow\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"stopped\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"slow\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"stopped\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"stopped\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"stopped\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"stopped\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"stopped\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"stopped\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"stopped\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"stopped\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"stopped\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"stopped\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"slow\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"stopped\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"right\", \"speed\": \"slow\", \"on_grass\": false}",
+    "{\"offset\": \"centre\", \"heading_deg\": \"along\", \"curve_deg\": \"straight\", \"speed\": \"stopped\", \"on_grass\": false}"
+  ]
+}

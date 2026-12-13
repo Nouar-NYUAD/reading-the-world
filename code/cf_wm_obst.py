@@ -4,7 +4,7 @@ moment t one push is applied to the car in the simulator AND to the world-model 
 simulator reports it); the logged actions a_t..a_{t+H-1} are applied to both. True effect E_h = s^cf_h - s^f_h,
 predicted effect E^_h = s^^cf_h - s^^f_h (world model open loop). Relative effect error |E^ - E| / |E| (variables
 standardised by the data std) against persistence (the push's immediate change kept constant).
-World model: the planner's MLP (dynamics.GlobalMLP), trained on episodes 0..269 only (as code/wm_check.py).
+World model: the planner's MLP (dynamics.GlobalMLP), trained on episodes 0..269 only (the reported training split).
 Interventions: lat_shift (the car +-1.5 m sideways, its history too), fwd_push (+5 m/s forward, wheel spin matched),
 yaw_push (+1 rad/s). (A sideways velocity push is not testable: the state has no sideways velocity.)
 

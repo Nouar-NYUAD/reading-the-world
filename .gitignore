@@ -5,3 +5,12 @@ results/*.npz
 __pycache__/
 .code_*/
 results/video/
+paper_v4/
+build/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+reading-the-world-results.tar.gz

@@ -1,0 +1,391 @@
+{
+  "captured_on_utc": "2026-12-13",
+  "allocation_count": 1463,
+  "gpu_hours": 607.6769444444444,
+  "cpu_core_hours": 9388.028888888888,
+  "scope": "All project allocations in the frozen accounting snapshot, including preliminary and failed jobs.",
+  "groups": [
+    {
+      "label": "CarRacing reader: Qwen / Gemma / DINOv2 / random DINOv2 / CNN",
+      "patterns": [
+        "ob_rd_vlm(?:_seed[12])?",
+        "ob_rd_gemma(?:_seed[12])?",
+        "dino_rd_obst_seed[0-2]",
+        "dinorand_rd_obst_seed[0-2]",
+        "ob_rd_cnn(?:_seed[12])?"
+      ],
+      "job_ids": [
+        "19711905",
+        "19740347",
+        "19740362",
+        "19747733",
+        "19761683",
+        "19761686",
+        "19844474",
+        "19844519",
+        "19844520",
+        "19861894",
+        "19861897",
+        "19861900",
+        "19711906",
+        "19740349",
+        "19740364"
+      ],
+      "cores": "8",
+      "memory_gb": "96",
+      "gpus": "1",
+      "wall_hours": "1.6 / 2.5 / 0.2 / 0.3 / 0.3"
+    },
+    {
+      "label": "CarRacing DAgger students (Ours)",
+      "patterns": [
+        "ob_dag_(?:ob_(?:vlm|cnn)nz|(?:vlmnz|cnnnz)_seed[12]|(?:gemma|dino|dinorand)(?:_seed[0-2])?)"
+      ],
+      "job_ids": [
+        "19716307",
+        "19716308",
+        "19740348",
+        "19740350",
+        "19740363",
+        "19740365",
+        "19747734",
+        "19761687",
+        "19776956",
+        "19848260",
+        "19848322",
+        "19848340",
+        "19861895",
+        "19861898",
+        "19861901"
+      ],
+      "cores": "8",
+      "memory_gb": "96",
+      "gpus": "1",
+      "wall_hours": "0.7--1.4"
+    },
+    {
+      "label": "CarRacing planner: 30 tracks, both colourings",
+      "patterns": [
+        "ob_planner_seed[0-2]"
+      ],
+      "job_ids": [
+        "19781663",
+        "19781665",
+        "19781667"
+      ],
+      "cores": "12",
+      "memory_gb": "110",
+      "gpus": "1",
+      "wall_hours": "1.0"
+    },
+    {
+      "label": "Games: world model, Qwen/CNN readers and planner tests",
+      "patterns": [
+        "seed_ll_[12]",
+        "seed_rc_[12]",
+        "seed_bic_[12]"
+      ],
+      "job_ids": [
+        "19740337",
+        "19743909",
+        "19740524",
+        "19740527",
+        "19770808",
+        "19770813"
+      ],
+      "cores": "8",
+      "memory_gb": "128",
+      "gpus": "1",
+      "wall_hours": "4.9 / 1.4 / 1.5"
+    },
+    {
+      "label": "Games: Gemma reader and planner tests",
+      "patterns": [
+        "gm_lunar_seed[0-2]",
+        "gm_reacher_seed[0-2]",
+        "gm_bic_seed[0-2]"
+      ],
+      "job_ids": [
+        "19770818",
+        "19770824",
+        "19770830",
+        "19770820",
+        "19776942",
+        "19776944",
+        "19770822",
+        "19796707",
+        "19834615"
+      ],
+      "cores": "8",
+      "memory_gb": "128",
+      "gpus": "1",
+      "wall_hours": "6.6 / 1.3 / 1.7"
+    },
+    {
+      "label": "Games: DINOv2 reader, what-if and planner tests",
+      "patterns": [
+        "dino_ll_s[0-2]",
+        "dino_rc_s[0-2]",
+        "dino_bic_s[0-2]"
+      ],
+      "job_ids": [
+        "19844516",
+        "19844517",
+        "19844518",
+        "19844513",
+        "19844514",
+        "19844515",
+        "19844510",
+        "19844511",
+        "19844512"
+      ],
+      "cores": "16",
+      "memory_gb": "160",
+      "gpus": "1",
+      "wall_hours": "0.4 / 0.1 / 0.2"
+    },
+    {
+      "label": "Games: random DINOv2 reader, what-if and planner tests",
+      "patterns": [
+        "dinorand_ll_s[0-2]",
+        "dinorand_rc_s[0-2]",
+        "dinorand_bic_s[0-2]"
+      ],
+      "job_ids": [
+        "19861884",
+        "19861885",
+        "19861886",
+        "19861887",
+        "19861888",
+        "19861889",
+        "19861891",
+        "19861892",
+        "19861893"
+      ],
+      "cores": "16",
+      "memory_gb": "160",
+      "gpus": "1",
+      "wall_hours": "0.8 / 0.2 / 0.3"
+    },
+    {
+      "label": "Games: standalone DAgger jobs",
+      "patterns": [
+        "(?:ll_dagger|rc_dagger|bic_dagger|gm_dg_(?:lunar|reacher|bic)_seed[0-2])"
+      ],
+      "job_ids": [
+        "19770821",
+        "19770825",
+        "19770827",
+        "19770829",
+        "19799865",
+        "19804010",
+        "19804663",
+        "19804727",
+        "19840198"
+      ],
+      "cores": "8",
+      "memory_gb": "96",
+      "gpus": "1",
+      "wall_hours": "0.3--0.8"
+    },
+    {
+      "label": "DreamerV3: CarRacing / LunarLander / Reacher / Ball-in-Cup",
+      "patterns": [
+        "dreamer_carobst_s[0-2]",
+        "dreamer_lunar_s[0-2]",
+        "dreamer_reacher_s[0-2]",
+        "dreamer_bic(?:_s[12])?"
+      ],
+      "job_ids": [
+        "19769634",
+        "19769635",
+        "19769636",
+        "19769628",
+        "19769629",
+        "19769630",
+        "19776914",
+        "19776922",
+        "19792002",
+        "19749699",
+        "19768431",
+        "19776860"
+      ],
+      "cores": "16",
+      "memory_gb": "110",
+      "gpus": "1",
+      "wall_hours": "9.9 / 4.2 / 2.6 / 4.3"
+    },
+    {
+      "label": "DreamerV3 with recolouring: same task order",
+      "patterns": [
+        "dreamer_aug_carobst_s[0-2]",
+        "dreamer_aug_lunar_s[0-2]",
+        "dreamer_aug_reacher_s[0-2]",
+        "dreamer_bic_aug_s[0-2]"
+      ],
+      "job_ids": [
+        "19804298",
+        "19804309",
+        "19804313",
+        "19804276",
+        "19804311",
+        "19804315",
+        "19804277",
+        "19804301",
+        "19804307",
+        "19804275",
+        "19804299",
+        "19804305"
+      ],
+      "cores": "16",
+      "memory_gb": "110",
+      "gpus": "1",
+      "wall_hours": "6.4 / 3.7 / 4.2 / 4.2"
+    },
+    {
+      "label": "World Models VAE baseline: CarRacing (mixed CPU/GPU jobs)",
+      "patterns": [
+        "ob_vae(?:_seed[12])?"
+      ],
+      "job_ids": [
+        "19711908",
+        "19740351",
+        "19740366"
+      ],
+      "cores": "12--32",
+      "memory_gb": "110--480",
+      "gpus": "0--1",
+      "wall_hours": "1.8"
+    },
+    {
+      "label": "World Models VAE baseline: games, with/without recolouring",
+      "patterns": [
+        "ll_vae(?:dr)?(?:_seed[12])?",
+        "rc_vae(?:dr)?(?:_seed[12])?",
+        "bic_vae(?:dr)?(?:_seed[12])?"
+      ],
+      "job_ids": [
+        "19713627",
+        "19713628",
+        "19740343",
+        "19740344",
+        "19740358",
+        "19740359",
+        "19715129",
+        "19715130",
+        "19740345",
+        "19740346",
+        "19740360",
+        "19740361",
+        "19749469",
+        "19749470",
+        "19776949",
+        "19776950",
+        "19776952",
+        "19776953"
+      ],
+      "cores": "12",
+      "memory_gb": "110",
+      "gpus": "1",
+      "wall_hours": "0.4 / 0.1 / 0.4"
+    },
+    {
+      "label": "Bundled what-if tests, all seeds",
+      "patterns": [
+        "cf_all_seeds"
+      ],
+      "job_ids": [
+        "19834750"
+      ],
+      "cores": "16",
+      "memory_gb": "160",
+      "gpus": "1",
+      "wall_hours": "1.2"
+    },
+    {
+      "label": "CarRacing whole-method what-if",
+      "patterns": [
+        "cf_pipe_obst"
+      ],
+      "job_ids": [
+        "19776927"
+      ],
+      "cores": "32",
+      "memory_gb": "160",
+      "gpus": "1",
+      "wall_hours": "0.3"
+    },
+    {
+      "label": "Data-size and no-recolouring ablations",
+      "patterns": [
+        "(?:scale_(?:ll|rc|bic)_n.+|norc_(?:ll|rc|bic)_s[0-2]|norc_(?:rd_.+|planner_obst_seed[0-2]))"
+      ],
+      "job_ids": [
+        "19769365",
+        "19769386",
+        "19776867",
+        "19776899",
+        "19776902",
+        "19776904",
+        "19781536",
+        "19781539",
+        "19781542",
+        "19781545",
+        "19781548",
+        "19781551",
+        "19781556",
+        "19781560",
+        "19781563",
+        "19781567",
+        "19781644",
+        "19781645",
+        "19781646",
+        "19781647",
+        "19781649",
+        "19781651",
+        "19781653",
+        "19781655",
+        "19834639",
+        "19834640",
+        "19834641",
+        "19834642",
+        "19834643",
+        "19834644",
+        "19834649",
+        "19834650",
+        "19834651",
+        "19834652",
+        "19834653",
+        "19834655",
+        "19834656",
+        "19834658",
+        "19834659",
+        "19837497",
+        "19838753",
+        "19840026"
+      ],
+      "cores": "8--16",
+      "memory_gb": "96--160",
+      "gpus": "1",
+      "wall_hours": "0.1--4.7"
+    },
+    {
+      "label": "Offline data collection",
+      "patterns": [
+        "(?:ob_collect|obst_collect|ll_collect|lunar_collect|rc_data|bic_data|bic_expert)"
+      ],
+      "job_ids": [
+        "19703206",
+        "19711887",
+        "19714792",
+        "19748376",
+        "19748420",
+        "19748421"
+      ],
+      "cores": "12--32",
+      "memory_gb": "64--480",
+      "gpus": "0--1",
+      "wall_hours": "0.0--0.3"
+    }
+  ]
+}

@@ -22,9 +22,6 @@ for w in "wm_mlp_v2 0" "wm_seed1 1" "wm_seed2 2"; do set -- $w
   echo "GAME=ll_common python $SNAP/lunar/counterfactual.py wm --wm results/lunar/$1.pt --out $O/lunar_wm_seed$2.json" >> $T; done
 for w in "wm_mlp 0" "wm_seed1 1" "wm_seed2 2"; do set -- $w
   echo "GAME=rc_common python $SNAP/lunar/counterfactual.py wm --wm results/reacher/$1.pt --out $O/reacher_wm_seed$2.json" >> $T; done
-for r in vlm2 cnn2; do echo "GAME=ll_common python $SNAP/lunar/counterfactual.py policy --policy results/lunar/distill/${r}_wmpriv/policy_it2.pt --out $O/lunar_policy_${r%2}.json" >> $T; done
-for r in vlm cnn; do echo "GAME=rc_common python $SNAP/lunar/counterfactual.py policy --policy results/reacher/distill/${r}_wmpriv/policy_it2.pt --out $O/reacher_policy_$r.json" >> $T; done
-for r in vlm cnn; do echo "CR_OBST=1 python $SNAP/code/cf_obst.py policy --policy results/distill/ob_${r}nz_wmpriv/policy_it2.pt --out $O/obst_policy_$r.json" >> $T; done
 cat $T | xargs -P 16 -I{} sh -c '{} > logs/cf_${SLURM_JOB_ID}_$(echo "{}" | md5sum | cut -c1-6).out 2>&1 || echo "FAILED {}"'
 rm -f $T
 ls $O

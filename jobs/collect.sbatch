@@ -8,7 +8,7 @@
 #SBATCH --output=logs/%x_%j.out
 set -eo pipefail
 module load miniconda/3-4.11.0
-source activate /scratch/$USER/conda-envs/tabpfn-carracing
+source activate /scratch/$USER/conda-envs/carracing-vlm
 export PYTHONWARNINGS=ignore OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 SDL_VIDEODRIVER=dummy
 cd /scratch/$USER/carracing
 SNAP=".code_${SLURM_JOB_ID}"; mkdir -p "$SNAP"; cp code/*.py "$SNAP"/
