@@ -18,7 +18,8 @@ mkdir -p release
 { grep -E '^results/' paper_v4/inputs.txt; echo results/data_summary.json; } | sort -u > release/inputs_results.txt
 tar czf release/reading-the-world-results.tar.gz -T release/inputs_results.txt
 ls -la release/reading-the-world-results.tar.gz; echo "files: $(wc -l < release/inputs_results.txt)"
-R=$(mktemp -d /scratch/$USER/replay_XXXX)
+R=$(mktemp -d ${TMPDIR:-/tmp}/replay_XXXX)   # node-local disk: the replay copy does not count against the scratch file quota
+trap 'rm -rf $R' EXIT
 cp -r code $R/; tar xzf release/reading-the-world-results.tar.gz -C $R
 mkdir -p $R/paper_v4/figures; cp paper_v4/figures/envs.pdf $R/paper_v4/figures/     # as in the repository
 cd $R; [ ! -e data ] && echo "replay dir has no data/"

@@ -40,7 +40,8 @@ on the world model controls the agent and teaches a fast policy. We compare thre
 vision--language models (Qwen3-VL-2B, Gemma~4~E2B) and the vision-only DINOv2, with a CNN reader trained from scratch,
 on four tasks (CarRacing with obstacles, LunarLander, MuJoCo Reacher and DeepMind Control Ball-in-Cup), each also tested
 in unseen colours, with three training seeds. Every tested pretrained reader beats our from-scratch CNN on every task,
-and the vision-only DINOv2 is about as good as Qwen3-VL, so a language model is not required. The World Models VAE
+and the vision-only DINOv2 is about as good as Qwen3-VL, so a language model is not required; the same DINOv2
+architecture trained from random weights with the same recipe does not learn to read the state. The World Models VAE
 baseline fails on the three tasks that depend on a few-pixel object. Against the official DreamerV3, our agent is on
 par on Ball-in-Cup (\BicPlanVlm\ vs.\ \BicDream) and keeps its skill in unseen colours, where DreamerV3 trained on the
 standard colours collapses on three tasks; trained with the same kind of colour augmentation, however, DreamerV3 is as
@@ -57,8 +58,8 @@ simply persists; from pixels, reading errors dominate, and training the reader o
 \includegraphics[width=\linewidth]{figures/envs.pdf}
 \caption{\emph{Top:} our agent. A fine-tuned pretrained vision model (here Qwen3-VL-2B; also Gemma~4~E2B or DINOv2)
 reads an interpretable state from the camera frames; a world model on that state plans with the cross-entropy method and teaches a fast policy.
-In training, simulator labels supervise the reader and the world model, and the DAgger teacher plans on the simulator
-state; at test time the agent receives only frames. \emph{Bottom:} the four tasks as the reader sees them, in the
+Dashed: used only in training (simulator labels, the DAgger teacher planning on the simulator state); at test time the
+agent receives only frames. \emph{Bottom:} the four tasks as the reader sees them, in the
 training colours and in an example of the test colourings never seen in training, with the state the reader outputs. The block on the road, the lander, the Reacher target and the Ball-in-Cup
 ball each cover a few pixels.}
 \label{fig:envs}
@@ -87,7 +88,8 @@ Our contributions are:
 \item \emph{A world-model agent with a readable state from pixels}, evaluated on four tasks, each also in unseen
 colours, with three training seeds.
 \item \emph{Pretrained readers beat a scratch CNN, and language is not required:} Qwen3-VL, Gemma~4 and the
-vision-only DINOv2 all beat a CNN reader trained from scratch on every task, and DINOv2 is about as good as the VLMs.
+vision-only DINOv2 all beat a CNN reader trained from scratch on every task, DINOv2 is about as good as the VLMs, and
+DINOv2's architecture trained from random weights with the same recipe fails on every task.
 \item \emph{A comparison with pixel-latent baselines} (the official DreamerV3, with and without our colour
 augmentation, and World Models' VAE): the VAE baseline fails on the three tasks with a few-pixel object, and robustness
 to new colours comes largely from augmentation, although the pretrained reader keeps part of it without augmentation and
@@ -198,13 +200,14 @@ episodes (\StepsObst, \StepsLunar, \StepsReacher\ and \StepsBic\ simulator steps
 \section{Results}
 \begin{figure}[!tbp]\centering
 \includegraphics[width=\linewidth]{figures/main_results.pdf}
-\caption{Mean over three training seeds ($\pm$ sd over seeds) on the test seeds; solid: training colours, hatched:
-unseen colours. Full numbers in Table~\ref{tab:main}.}
+\caption{Mean over three training seeds ($\pm$ sd over seeds) on the test seeds; bars numbered as in the legend;
+solid: training colours, hatched: unseen colours. Full numbers in Table~\ref{tab:main}.}
 \label{fig:main}
 \end{figure}
 \begin{table}[!tbp]\centering\small\setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{\input{tables/main.tex}}
-\caption{Main results: mean $\pm$ sd over three training seeds (superscript: fewer seeds finished). LunarLander: share
+\caption{Main results on the held-out test seeds (train: in the training colours; unseen: in unseen colours): mean
+$\pm$ sd over three training seeds (superscript: fewer seeds finished). LunarLander: share
 of episodes that land; Reacher: share that end with the fingertip within 2\,cm of the target. Best per column in bold
 (the planner on the simulator state is a reference, not a competitor).}
 \label{tab:main}
@@ -297,7 +300,8 @@ against \PipeObstBlockPersist\ for persistence.
 \resizebox{\linewidth}{!}{\input{tables/backbone.tex}}
 \caption{Reader backbone, same recipe (LoRA rank 16 on the attention, same head, data, augmentation and epochs; on
 CarRacing all three pretrained readers take 7,892 updates, but on the other tasks Gemma is trained with batch 8 instead
-of 32 to fit in memory and so takes four times as many updates, e.g.\ 10,666 against 2,666 on Ball-in-Cup)
+of 32 to fit in memory and so takes four times as many updates, e.g.\ 10,666 against 2,666 on Ball-in-Cup; random
+init: the DINOv2-base architecture with random weights, all of them trained, otherwise as the pretrained DINOv2)
 and downstream controller (LunarLander, Reacher, Ball-in-Cup: the planner with the first settings; CarRacing: the DAgger
 student). Mean $\pm$ sd over three training seeds.}
 \label{tab:backbone}
@@ -305,7 +309,8 @@ student). Mean $\pm$ sd over three training seeds.}
 \begin{table}[!tbp]\centering\small\setlength{\tabcolsep}{4pt}
 \resizebox{\linewidth}{!}{\input{tables/readers.tex}}
 \caption{Reader accuracy: $R^2$ on held-out episodes (CarRacing: frames on the road), mean over the state variables
-and over three training seeds, and over the velocity variables.}
+and over three training seeds, and over the velocity variables. Per variable, with sd over seeds:
+Tables~\ref{tab:readers_full} and~\ref{tab:readers_full_rc}.}
 \label{tab:readers}
 \end{table}
 Gemma~4~E2B, fine-tuned with the same recipe, is a better reader than Qwen3-VL on every task (Tables~\ref{tab:backbone}
@@ -318,14 +323,19 @@ DINOv2-base~\citep{oquab2024dinov2} with the same recipe (its head reads the cla
 as good as Qwen3-VL: better on CarRacing (student \ObstStudDino) and Reacher (\ReacherPlanZDino\%), worse on LunarLander
 (\LunarPlanZDino\%) and Ball-in-Cup (\BicPlanZDino), with similar accuracy and what-if behaviour
 (Tables~\ref{tab:whatif} and~\ref{tab:readers}). A language model is thus not required. Because our CNN differs from
-the pretrained readers in architecture and input size, these results do not isolate pretraining itself; that would
-need, for example, a randomly initialised DINOv2 under the same recipe. Gemma~4 shows that a stronger model can be
-dropped in.
+the pretrained readers in architecture and input size, we also trained the DINOv2-base architecture from random
+weights with the same data, labels, augmentation, epochs and controller (all weights trained, since LoRA on random
+weights would leave nothing to adapt). It does not learn to read the state: its mean $R^2$ is \RtwoLunarDinorand\ on
+LunarLander, \RtwoReacherDinorand\ on Reacher, \RtwoBicDinorand\ on Ball-in-Cup and \RtwoObstDinorand\ on CarRacing,
+against \RtwoLunarDino, \RtwoReacherDino, \RtwoBicDino\ and \RtwoObstDino\ when pretrained, and the agent fails on
+every task (\LunarPlanZDinorand\% landed, \ReacherPlanZDinorand\% on target, Ball-in-Cup \BicPlanZDinorand, CarRacing
+student \ObstStudDinorand; Table~\ref{tab:backbone}). With our data and training budget the pretrained weights are thus
+what makes this backbone work. Gemma~4 shows that a stronger model can be dropped in.
 
 \subsection{Readers without colour augmentation}\label{sec:norc}
 To separate what the VLM's pretraining contributes from what the augmentation contributes, we trained the VLM and CNN
 readers without recolouring and drove the same planner with them (three training seeds; Appendix~\ref{app:full}).
-The CNN reader then fails in unseen colours on every task (training / unseen colours: LunarLander \LunarNorcCnn\% /
+The CNN reader then loses most of its skill in unseen colours on every task (training / unseen colours: LunarLander \LunarNorcCnn\% /
 \LunarNorcCnnRc\%, Reacher \ReacherNorcCnn\% / \ReacherNorcCnnRc\%, Ball-in-Cup \BicNorcCnn\ / \BicNorcCnnRc, CarRacing
 \ObstNorcCnn\ / \ObstNorcCnnRc). The VLM reader keeps much of its skill on Ball-in-Cup (\BicNorcVlm\ / \BicNorcVlmRc)
 and CarRacing (\ObstNorcVlm\ / \ObstNorcVlmRc), but not on LunarLander (\LunarNorcVlm\% / \LunarNorcVlmRc\%) or Reacher
@@ -363,9 +373,9 @@ weight chosen on the tuning seeds) lowered the tuning return on every task (with
 \section{Limitations}
 The reader and the world model are trained with simulator labels (the CNN and DINOv2 readers use the same labels) on
 offline data from noisy expert controllers; DreamerV3 needs neither. The comparison with DreamerV3 also differs in input
-($64\times64$ frames) and, on Ball-in-Cup, in action repeat (1 for DreamerV3, 4 for our agent). We did not train a
-randomly initialised copy of a pretrained backbone, so the effect of pretraining is not separated from that of
-architecture and input size, and the backbones' training budgets differ (Table~\ref{tab:backbone}). With three seeds
+($64\times64$ frames) and, on Ball-in-Cup, in action repeat (1 for DreamerV3, 4 for our agent). The randomly initialised DINOv2 was
+trained with the pretrained readers' recipe; a longer schedule designed for training from scratch might narrow the gap.
+The backbones' training budgets differ (Table~\ref{tab:backbone}). With three seeds
 and close results (e.g.\ the CarRacing students), small differences are not conclusive. The whole-method what-if test
 uses one world model. On CarRacing and LunarLander the test colourings come from the same random family as the training
 augmentation, so ``unseen'' means unseen colours, not an unseen kind of change. DINOv2 was tested with colour
@@ -382,7 +392,7 @@ one can read, check, and ask questions of.
 
 \section*{Code and data availability}
 Code, Slurm job files and per-seed summaries (\texttt{results/all.json}) are public at
-\url{https://github.com/Nouar-NYUAD/reading-the-world}. Its release \texttt{results-v1} holds the 16,440 result files
+\url{https://github.com/Nouar-NYUAD/reading-the-world}. Its release \texttt{results-v2} holds every result file
 that \texttt{code/paper\_v4.py} reads (per-episode evaluations, what-if scores, reader metrics, DreamerV3 training
 curves, tuning choices); from these alone the script reproduces every generated table and number of the paper byte for byte
 (checked in an empty directory) and redraws Figures~2 and~3. Not included: the offline frame data and checkpoints
@@ -398,7 +408,9 @@ simulators (Gymnasium, MuJoCo, DeepMind Control) and the pretrained models (Qwen
 \appendix
 \makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpsep}{12pt}\makeatother
 \section{Full results}\label{app:full}
-Mean $\pm$ sd over three training seeds (superscript: fewer seeds finished) for every system and variant.
+Mean $\pm$ sd over three training seeds (superscript: fewer seeds finished) for every system and variant. The result
+files behind every row are named in \texttt{code/paper\_v4.py} (\texttt{seed\_files}); their per-seed summaries are in
+\texttt{results/all.json}.
 \begin{table}[!htbp]\centering\small
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/full_obst.tex}}
 \caption{CarRacing with obstacles: return on the 20 test tracks. Planner: world model of the same training seed.}
@@ -445,6 +457,23 @@ Reader training budgets (epochs; updates on LunarLander / Reacher / Ball-in-Cup 
 batch 32, 2 / 4 / 2 / 4 epochs, 7,062 / 2,356 / 2,666 / 7,892 updates; Gemma~4, the same epochs with batch 8 on the
 first three tasks (memory), 28,254 / 9,432 / 10,666 / 7,892 updates; CNN, 8 / 20 / 10 / 10 epochs (batch 256 on
 CarRacing), 28,248 / 11,780 / 13,330 / 2,470 updates. The numbers are taken from the training logs (excerpts in \texttt{results/reader\_training\_steps.txt}).
+The randomly initialised DINOv2 uses the pretrained DINOv2's batch, epochs and updates. Compute: all jobs of this
+project, including tuning, preliminary and failed runs, used about 600 GPU-hours (NVIDIA A100) and 9,300 CPU core-hours
+(cluster accounting).
+
+\section{Reader accuracy per variable}\label{app:readers}
+\begin{table}[!htbp]\centering\scriptsize
+\input{tables/readers_full.tex}
+\caption{$R^2$ of every state variable on held-out episodes in the training colours (CarRacing: frames on the road), mean
+$\pm$ sd over three training seeds.}
+\label{tab:readers_full}
+\end{table}
+\begin{table}[!htbp]\centering\scriptsize
+\input{tables/readers_full_rc.tex}
+\caption{As Table~\ref{tab:readers_full}, in unseen colours.}
+\label{tab:readers_full_rc}
+\end{table}
+\FloatBarrier
 
 \section{CarRacing what-if}\label{app:carwhatif}
 On CarRacing we tested three changes to the world model, alone and together, against the planner's one-step MLP, on the
@@ -491,7 +520,7 @@ not comparable across rows).}
 \item {\bf Limitations}
     \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Section~5 (Limitations): simulator labels, expert offline data, differences from DreamerV3 in input and action repeat, no randomly initialised backbone (pretraining not separated from architecture), different backbone training budgets, three seeds, one world model in the whole-method what-if test, the colour family of the test colourings, DINOv2 tested with augmentation only, what-if limits on CarRacing, simulated scenes.
+    \item[] Justification: Section~5 (Limitations): simulator labels, expert offline data, differences from DreamerV3 in input and action repeat, the randomly initialised DINOv2 trained with the pretrained recipe only, different backbone training budgets, three seeds, one world model in the whole-method what-if test, the colour family of the test colourings, DINOv2 tested with augmentation only, what-if limits on CarRacing, simulated scenes.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer NA means that the paper has no limitation while the answer No means that the paper has limitations, but those are not discussed in the paper. 
@@ -541,7 +570,7 @@ not comparable across rows).}
 \item {\bf Open access to data and code}
     \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
     \item[] Answer: \answerYes{}
-    \item[] Justification: The simulators (Gymnasium, MuJoCo, DeepMind Control) and pretrained models are public; our code, job files, per-seed summaries and (in release results-v1) the result files from which the script reproduces every generated table and number are public at \url{https://github.com/Nouar-NYUAD/reading-the-world} (see Code and data availability).
+    \item[] Justification: The simulators (Gymnasium, MuJoCo, DeepMind Control) and pretrained models are public; our code, job files, per-seed summaries and (in release results-v2) the result files from which the script reproduces every generated table and number are public at \url{https://github.com/Nouar-NYUAD/reading-the-world} (see Code and data availability).
     \item[] Guidelines:
     \begin{itemize}
         \item The answer NA means that paper does not include experiments requiring code.
@@ -587,8 +616,8 @@ with one world model (Table~2 caption).
 
 \item {\bf Experiments compute resources}
     \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
-    \item[] Answer: \answerNo{}
-    \item[] Justification: We state the hardware (NVIDIA A100 GPUs) and the time to read the state (0.02--0.12\,s per decision, Section~5), but not the total compute of all runs.
+    \item[] Answer: \answerYes{}
+    \item[] Justification: We state the hardware (NVIDIA A100 GPUs), the time to read the state (0.02--0.12\,s per decision, Section~5), the reader training budgets and the total compute of all jobs of the project, including tuning, preliminary and failed runs (Appendix~B).
     \item[] Guidelines:
     \begin{itemize}
         \item The answer NA means that the paper does not include experiments.

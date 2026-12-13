@@ -2,6 +2,7 @@
 # CarRacing with obstacles: state reader (11 outputs: rich state + obs_fwd, obs_lat) on data/rollouts_obst (episodes
 # 0-269 train, 270-299 validation), unseen-colour check on rollouts_obst_dreval. ARCH vlm|cnn, EPOCHS, NAME.
 # Same recipe as the v5 readers (sin/cos angles, Huber, region-wise recolouring p 0.5 incl. the blocks, grass weight 3).
+# Optional (random-init DINOv2 sweep only; unset = the recipe above): LR, CLIP (gradient-norm clip), SCHED (onecycle).
 #SBATCH --job-name=ob_reader
 #SBATCH --partition=nvidia
 #SBATCH --gres=gpu:a100:1
@@ -17,8 +18,8 @@ export HF_HOME=/scratch/$USER/.cache/huggingface HF_HUB_OFFLINE=1 PYTHONWARNINGS
 export PYTHONDONTWRITEBYTECODE=1 CR_OBST=1
 cd /scratch/$USER/carracing
 SNAP=".code_${SLURM_JOB_ID}"; mkdir -p "$SNAP"; cp code/*.py "$SNAP"/
-echo "$(date) node $(hostname) ARCH=$ARCH EPOCHS=$EPOCHS NAME=$NAME"; nvidia-smi -L
-COMMON="${REPO:+--repo $REPO} --seed ${SEED:-0} --p_noise ${P_NOISE:-0} --train_frac ${FRAC:-1} --arch $ARCH --size 224 --target sincos --loss huber --lr 2e-4 --p_rc ${P_RC:-0.5} --w_grass 3 --n_train_eps 270
+echo "$(date) node $(hostname) ARCH=$ARCH EPOCHS=$EPOCHS NAME=$NAME LR=${LR:-2e-4} CLIP=${CLIP:-0} SCHED=${SCHED:-const} random_init=${DINO_RANDOM_INIT:-0}"; nvidia-smi -L
+COMMON="${REPO:+--repo $REPO} --seed ${SEED:-0} --p_noise ${P_NOISE:-0} --train_frac ${FRAC:-1} --arch $ARCH --size 224 --target sincos --loss huber --lr ${LR:-2e-4} ${CLIP:+--clip $CLIP} ${SCHED:+--sched $SCHED} --p_rc ${P_RC:-0.5} --w_grass 3 --n_train_eps 270
         --rollouts data/rollouts_obst --labels data/states_truerich_obst.npz
         --eval_dr data/rollouts_obst_dreval data/states_truerich_obst_dreval.npz ${EXTRA:+--extra $EXTRA}"
 [ "$ARCH" = cnn ] && COMMON="$COMMON --batch 256"

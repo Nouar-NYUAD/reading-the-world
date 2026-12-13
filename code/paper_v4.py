@@ -35,6 +35,9 @@ OUT = "paper_v4"
 TAB, FIG = f"{OUT}/tables", f"{OUT}/figures"
 os.makedirs(TAB, exist_ok=True); os.makedirs(FIG, exist_ok=True)
 NUM = {}          # macro name -> text
+# random-init DINOv2 control (DINO_RANDOM_INIT=1): readers results/<R>/readers/<DR>[_seed<S>] and
+# results/vlmft/<DR>_obst_nz[_seed<S>], planners results/<R>/<DR>/planner_<DR>..., CarRacing students ob_<DR>nz_wmpriv_...
+DR = os.environ.get("DINORAND", "dinorand")
 ALL = {}          # everything, for checking
 
 
@@ -91,6 +94,7 @@ def seed_files(game, row, mode):
             "student_gemma": lambda s: (main(s), f"ob_gemmanz_wmpriv{S(s)}_student{rc}", T),
             "student_dino": lambda s: ("results/seeds/obst", f"ob_dinonz_wmpriv_seed{s}_student{rc}", T),
             "planner_dino": lambda s: ("results/dino/obst", f"ob_dino_wm_seed{s}{rc}", T),
+            "student_dinorand": lambda s: ("results/seeds/obst", f"ob_{DR}nz_wmpriv_seed{s}_student{rc}", T),
             "imag_vlm": lambda s: ("results/seeds/obst", f"ob_vlmnz_dream_seed{s}{rc}", T),
             "imag_cnn": lambda s: ("results/seeds/obst", f"ob_cnnnz_dream_seed{s}{rc}", T),
             "imag_true": lambda s: ("results/seeds/obst", f"ob_true_dream_seed{s}", T),
@@ -125,6 +129,7 @@ def seed_files(game, row, mode):
         "planner0_cnn": lambda s: (main(s), f"planner_{cn(s)}{S(s)}{rc}", None),
         "planner0_gemma": lambda s: (f"results/seeds/{R}", f"planner_gemma_seed{s}{rc}", None),
         "planner0_dino": lambda s: (f"results/{R}/dino", f"planner_dino{S(s)}{rc}", None),
+        "planner0_dinorand": lambda s: (f"results/{R}/{DR}", f"planner_{DR}{S(s)}{rc}", None),
         "planner0_true": lambda s: (main(s), f"planner_true{S(s)}", None),
         "student_vlm": lambda s: (main(s), f"{V}_wmpriv{S(s)}_student{rc}", None),
         "student_cnn": lambda s: (main(s), f"{C}_wmpriv{S(s)}_student{rc}", None),
@@ -230,7 +235,7 @@ def table_main():
 def table_backbone():
     """Qwen vs Gemma vs CNN with the same downstream (games: the first planner settings; CarRacing: the student)."""
     rows = [("Qwen3-VL-2B (LoRA)", "vlm"), ("Gemma 4 E2B (LoRA)", "gemma"), ("DINOv2-base (LoRA)", "dino"),
-            ("CNN from scratch", "cnn")]
+            ("DINOv2-base, random init", "dinorand"), ("CNN from scratch", "cnn")]
     key = {"obst": "student_{}", "lunar": "planner0_{}", "reacher": "planner0_{}", "bic": "planner0_{}"}
     L = ["\\begin{tabular}{l" + "rr" * 4 + "}", "\\toprule",
          " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{GNAME[g]}}}" for g in GAMES) + " \\\\",
@@ -515,16 +520,18 @@ def figures(W):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    plt.rcParams.update({"font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8, "xtick.labelsize": 7,
-                         "ytick.labelsize": 7, "legend.fontsize": 6.5, "axes.spines.top": False,
+    # drawn at the text width (5.5 in), so these are the printed sizes (the review found labels of ~5 pt before)
+    plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "xtick.labelsize": 7.5,
+                         "ytick.labelsize": 7.5, "legend.fontsize": 7.5, "axes.spines.top": False,
                          "axes.spines.right": False, "axes.edgecolor": "#888888", "axes.linewidth": 0.6,
                          "pdf.fonttype": 42})
     C = {"planner_vlm": "#2a78d6", "student_vlm": "#7fb0ea", "planner_cnn": "#eb6834", "vae": "#a3a3a3",
          "vaedr": "#5f5f5f", "dreamer": "#2e9e5b", "dreamer_aug": "#145a32"}
-    LAB = {"planner_vlm": "ours: planner (VLM)", "student_vlm": "ours: student (VLM)", "planner_cnn": "ours: planner (CNN)",
-           "vae": "World Models VAE", "vaedr": "VAE + recolouring", "dreamer": "DreamerV3", "dreamer_aug": "DreamerV3 + recolouring"}
+    LAB = {"planner_vlm": "1 ours: planner (VLM)", "student_vlm": "2 ours: student (VLM)", "planner_cnn": "3 ours: planner (CNN)",
+           "vae": "4 World Models VAE", "vaedr": "5 VAE + recolouring", "dreamer": "6 DreamerV3",
+           "dreamer_aug": "7 DreamerV3 + recolouring"}
     # main results
-    fig, axs = plt.subplots(1, 4, figsize=(7.0, 2.1))
+    fig, axs = plt.subplots(1, 4, figsize=(5.5, 1.75))
     for ax, g in zip(axs, GAMES):
         rows = list(C)
         x = np.arange(len(rows))
@@ -535,15 +542,18 @@ def figures(W):
                 ms.append(np.nan if st is None else st[0]); sds.append(0 if st is None else st[1])
             ax.bar(x + (k - 0.5) * 0.4, ms, 0.38, yerr=sds, color=[C[r] for r in rows], edgecolor="white",
                    hatch=None if k == 0 else "////", error_kw=dict(lw=0.6, capsize=1.5, ecolor="#333333"))
-        ax.set_xticks([]); ax.set_title(GNAME[g])
-        ax.set_ylabel({"ret": "return", "landed": "success (%)"}[METRIC[g]])
+        ax.set_xticks(x); ax.set_xticklabels([str(k + 1) for k in range(len(rows))], fontsize=6.5)   # legend numbers
+        ax.tick_params(axis="x", length=0, pad=1)
+        ax.set_title(GNAME[g] if g != "obst" else "CarRacing + obstacles")
+        ax.set_ylabel({"ret": "return", "landed": "success (%)"}[METRIC[g]], labelpad=1)
         ax.axhline(0, color="#888888", lw=0.5)
     handles = [plt.Rectangle((0, 0), 1, 1, color=C[r]) for r in C] + [plt.Rectangle((0, 0), 1, 1, fc="white", ec="#333333", hatch="////")]
-    fig.legend(handles, [LAB[r] for r in C] + ["unseen colours"], loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.17))
-    fig.tight_layout()
+    fig.legend(handles, [LAB[r] for r in C] + ["hatched: unseen colours"], loc="lower center", ncol=4, frameon=False,
+               bbox_to_anchor=(0.5, -0.24), handlelength=1.2, columnspacing=1.0, handletextpad=0.4)
+    fig.tight_layout(w_pad=0.6)
     fig.savefig(f"{FIG}/main_results.pdf", bbox_inches="tight"); plt.close(fig)
     # data
-    fig, axs = plt.subplots(1, 4, figsize=(7.0, 1.9))
+    fig, axs = plt.subplots(1, 4, figsize=(5.5, 1.7))
     for ax, g in zip(axs, GAMES):
         for aug, col, lab in ((False, C["dreamer"], "DreamerV3 (training episodes)"), (True, C["dreamer_aug"], "DreamerV3 + recolouring")):
             cv = dreamer_curve(g, aug)
@@ -561,14 +571,16 @@ def figures(W):
             if P.get(r):
                 xs, ms, sds, _ = zip(*P[r])
                 ax.errorbar(xs, ms, yerr=sds, color=col, marker="o", ms=3, lw=1, capsize=1.5, label=lab)
-        ax.set_xscale("log"); ax.set_title(GNAME[g]); ax.set_xlabel("simulator steps of data")
-        ax.set_ylabel("return")
+        ax.set_xscale("log"); ax.set_title(GNAME[g] if g != "obst" else "CarRacing + obstacles")
+        ax.set_xlabel("steps of data", labelpad=1)
+        ax.set_ylabel("return", labelpad=1)
     hs, ls = {}, {}
     for ax in axs:
         for h, l in zip(*ax.get_legend_handles_labels()):
             hs.setdefault(l, h)
-    fig.legend(list(hs.values()), list(hs.keys()), loc="lower center", ncol=5, frameon=False, bbox_to_anchor=(0.5, -0.12))
-    fig.tight_layout()
+    fig.legend(list(hs.values()), list(hs.keys()), loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.27),
+               handlelength=1.5, columnspacing=1.0)
+    fig.tight_layout(w_pad=0.6)
     fig.savefig(f"{FIG}/data.pdf", bbox_inches="tight"); plt.close(fig)
     ALL["scale"] = {g: scale_points(g) for g in GAMES}
 
@@ -672,7 +684,8 @@ def numbers():
                        ("imag_vlm", "ImagVlm"), ("imag_true", "ImagTrue"), ("vae", "Vae"), ("vaedr", "Vaedr"),
                        ("dreamer", "Dream"), ("dreamer_aug", "DreamAug"), ("planner0_vlm", "PlanZVlm"),
                        ("planner0_gemma", "PlanZGemma"), ("planner0_cnn", "PlanZCnn"), ("norc_vlm", "NorcVlm"), ("norc_cnn", "NorcCnn"),
-                       ("planner0_dino", "PlanZDino"), ("student_dino", "StudDino"), ("planner_dino", "PlanDino")):
+                       ("planner0_dino", "PlanZDino"), ("student_dino", "StudDino"), ("planner_dino", "PlanDino"),
+                       ("planner0_dinorand", "PlanZDinorand"), ("student_dinorand", "StudDinorand")):
             for mode, M in (("", ""), ("_rc", "Rc")):
                 put(f"{G}{R}{M}", g, row, mode)
                 if g in ("lunar", "reacher"):
@@ -706,39 +719,92 @@ def numbers_whatif(W):
                 macro(f"PipeObst{K}Persist", m(pr))
 
 
+def r2fmt(v):
+    """R^2 with two decimals and a typographic minus; values that round to zero print as 0.00 (never -0.00)."""
+    v = round(float(v), 2)
+    return f"{0.0 if v == 0 else v:.2f}".replace("-", "$-$")
+
+
+READER_FAMS = (("Qwen3-VL-2B", "vlm"), ("Gemma 4 E2B", "gemma"), ("DINOv2-base", "dino"),
+               ("DINOv2, random init", "dinorand"), ("CNN", "cnn"))
+VEL = {"obst": ["fwd_speed", "yaw_rate"], "lunar": ["vx", "vy", "angvel"], "reacher": ["dq1", "dq2"],
+       "bic": ["cup_vx", "cup_vz", "dvx", "dvz"]}
+
+
+def reader_dir(g, fam, s):
+    """result directory of the reader of family fam, task g, training seed s."""
+    if g == "obst":
+        base = {"vlm": "qwen2b_obst_nz", "gemma": "gemma4_obst_nz", "dino": "dino_obst_nz", "cnn": "cnn_obst_nz",
+                "dinorand": f"{DR}_obst_nz"}[fam]
+        return f"results/vlmft/{base}{'' if s == 0 else f'_seed{s}'}"
+    name = DR if fam == "dinorand" else ({"vlm": "vlm2", "cnn": "cnn2"}.get(fam, fam) if (g == "lunar" and s == 0) else fam)
+    suf = "_seed0" if (fam == "gemma" and s == 0) else ("" if s == 0 else f"_seed{s}")
+    return f"results/{g}/readers/{name}{suf}"
+
+
+def reader_r2(g, fam, s, mode):
+    """{variable: R^2} of one reader on held-out episodes; mode 'val' (training colours) or 'rc' (unseen colours);
+    CarRacing: frames on the road (on_grass is constant there and left out)."""
+    p = os.path.join(reader_dir(g, fam, s), "metrics.json")
+    if not os.path.exists(p):
+        return {}
+    m = json.load(open(p))
+    key = {"obst": {"val": "val_onroad_r2", "rc": "dr_onroad_r2"}}.get(g, {"val": "val_r2", "rc": "rc_r2"})[mode]
+    return {k: v for k, v in m.get(key, {}).items() if k != "on_grass" and v == v}
+
+
 def table_readers():
     """reader accuracy: R^2 on held-out episodes (CarRacing: frames on the road), mean over the state variables and over
     the three training seeds; training colours / unseen colours. Velocity-like variables separately."""
-    rd = {"obst": lambda f, s: f"results/vlmft/{ {'vlm': 'qwen2b_obst_nz', 'gemma': 'gemma4_obst_nz', 'dino': 'dino_obst_nz', 'cnn': 'cnn_obst_nz'}[f] }{'' if s == 0 else f'_seed{s}'}",
-          "lunar": lambda f, s: f"results/lunar/readers/{ {'vlm': 'vlm2', 'cnn': 'cnn2'}.get(f, f) if s == 0 else f }{'_seed0' if (f == 'gemma' and s == 0) else ('' if s == 0 else f'_seed{s}')}",
-          "reacher": lambda f, s: f"results/reacher/readers/{f}{'_seed0' if (f == 'gemma' and s == 0) else ('' if s == 0 else f'_seed{s}')}",
-          "bic": lambda f, s: f"results/bic/readers/{f}{'_seed0' if (f == 'gemma' and s == 0) else ('' if s == 0 else f'_seed{s}')}"}
-    VEL = {"obst": ["fwd_speed", "yaw_rate"], "lunar": ["vx", "vy", "angvel"], "reacher": ["dq1", "dq2"],
-           "bic": ["cup_vx", "cup_vz", "dvx", "dvz"]}
+    G = {"obst": "Obst", "lunar": "Lunar", "reacher": "Reacher", "bic": "Bic"}
     L = ["\\begin{tabular}{l" + "cc" * 4 + "}", "\\toprule",
          " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{GNAME[g]}}}" for g in GAMES) + " \\\\",
          " & " + " & ".join(["all", "velocities"] * 4) + " \\\\", "\\midrule"]
-    for lab, fam in (("Qwen3-VL-2B", "vlm"), ("Gemma 4 E2B", "gemma"), ("DINOv2-base", "dino"), ("CNN", "cnn")):
+    for lab, fam in READER_FAMS:
         for mode, ML in (("val", "training colours"), ("rc", "unseen colours")):
             cells = []
             for g in GAMES:
                 a_all, a_vel = [], []
                 for s in range(3):
-                    p = os.path.join(rd[g](fam, s), "metrics.json")
-                    if not os.path.exists(p):
-                        continue
-                    m = json.load(open(p))
-                    key = {"obst": {"val": "val_onroad_r2", "rc": "dr_onroad_r2"}}.get(g, {"val": "val_r2", "rc": "rc_r2"})[mode]
-                    r2 = {k: v for k, v in m.get(key, {}).items() if k != "on_grass" and v == v}
+                    r2 = reader_r2(g, fam, s, mode)
                     if not r2:
                         continue
                     a_all.append(np.mean(list(r2.values()))); a_vel.append(np.mean([r2[k] for k in VEL[g] if k in r2]))
                 ALL[f"readers/{g}/{fam}/{mode}"] = (a_all, a_vel)
                 for v in (a_all, a_vel):
-                    cells.append("--" if not v else f"{np.mean(v):.2f}" + ("" if len(v) == 3 else f"$^{{{len(v)}}}$"))
+                    cells.append("--" if not v else r2fmt(np.mean(v)) + ("" if len(v) == 3 else f"$^{{{len(v)}}}$"))
+                M = "" if mode == "val" else "Rc"
+                macro(f"Rtwo{G[g]}{fam.capitalize()}{M}", "--" if not a_all else r2fmt(np.mean(a_all)))
             L.append(f"{lab}, {ML} & " + " & ".join(cells) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
     open(f"{TAB}/readers.tex", "w").write("\n".join(L) + "\n")
+    table_readers_full()
+
+
+def table_readers_full():
+    """appendix: R^2 of every state variable, mean +- sd over the three training seeds, per reader; one table for the
+    training colours and one for the unseen colours (held-out episodes; CarRacing: frames on the road)."""
+    fmt = r2fmt
+    for mode, fn in (("val", "readers_full"), ("rc", "readers_full_rc")):
+        L = ["\\begin{tabular}{ll" + "r" * len(READER_FAMS) + "}", "\\toprule",
+             "task & variable & " + " & ".join(lab.replace(", random init", "\\\\random init").join(["\\shortstack{", "}"])
+                                                 if "random" in lab else lab for lab, _ in READER_FAMS) + " \\\\", "\\midrule"]
+        for gi, g in enumerate(GAMES):
+            per = {fam: [reader_r2(g, fam, s, mode) for s in range(3)] for _, fam in READER_FAMS}
+            names = [k for k in max((d for v in per.values() for d in v), key=len, default={})]
+            if gi:
+                L.append("\\midrule")
+            for n_, var in enumerate(names):
+                cells = []
+                for _, fam in READER_FAMS:
+                    v = [d[var] for d in per[fam] if var in d]
+                    ALL[f"readers_full/{g}/{fam}/{mode}/{var}"] = v
+                    cells.append("--" if not v else fmt(np.mean(v)) + f"$\\pm${np.std(v):.2f}"
+                                 + ("" if len(v) == 3 else f"$^{{{len(v)}}}$"))
+                task = GNAME[g] if n_ == 0 else ""
+                L.append(f"{task} & \\texttt{{{var.replace('_', chr(92) + '_')}}} & " + " & ".join(cells) + " \\\\")
+        L += ["\\bottomrule", "\\end{tabular}"]
+        open(f"{TAB}/{fn}.tex", "w").write("\n".join(L) + "\n")
 
 
 def numbers_data():

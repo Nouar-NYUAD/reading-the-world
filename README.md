@@ -73,13 +73,16 @@ Reader backbones, same recipe (CarRacing: DAgger student; the others: planner; f
 | Qwen3-VL-2B | 572 / 580 | 32 / 22 | 43 / 30 | 704 / 632 |
 | Gemma 4 E2B | 597 / 611 | 53 / 39 | 56 / 43 | 781 / 722 |
 | DINOv2-base | 631 / 625 | 26 / 22 | 58 / 39 | 629 / 555 |
+| DINOv2-base, random init (all weights trained) | 41 / −32 | 0 / 0 | 0 / 0 | 33 / 33 |
 | CNN from scratch | 525 / 549 | 2 / 0 | 11 / 2 | 408 / 264 |
 
 What we find:
 
 - Every tested pretrained reader beats our CNN reader trained from scratch on every task, and the vision-only DINOv2 is
-  about as good as the VLMs, so a language model is not required. The CNN also differs in architecture and input size,
-  so this does not isolate pretraining; Gemma's batch 8 gives it 4x the updates on the three smaller tasks.
+  about as good as the VLMs, so a language model is not required. The same DINOv2-base architecture trained from random
+  weights with the same recipe does not learn to read the state (mean R² −0.09 to 0.47 against 0.85 to 0.96 pretrained)
+  and fails on every task, so with our data and budget the pretrained weights are what make this backbone work. Gemma's
+  batch 8 gives it 4x the updates on the three smaller tasks.
 - The World Models VAE baseline fails on the three tasks that depend on a few-pixel object.
 - DreamerV3 is stronger in the training colours on three tasks and on par on Ball-in-Cup. In unseen colours it collapses
   unless it gets the same kind of colour augmentation; with it, it is as robust as our agent. Robustness comes largely
@@ -93,7 +96,7 @@ What we find:
 
 ## Reproducing the tables and numbers
 
-The release [`results-v1`](https://github.com/Nouar-NYUAD/reading-the-world/releases/tag/results-v1) holds the 16,440
+The release [`results-v2`](https://github.com/Nouar-NYUAD/reading-the-world/releases/tag/results-v2) holds the 17,112
 result files the paper generator reads (28 MB). From the repository root:
 
 ```bash

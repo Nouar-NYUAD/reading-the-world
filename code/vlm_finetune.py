@@ -171,6 +171,8 @@ if __name__ == "__main__":
     p.add_argument("--batch", type=int, default=32)
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--lr_head", type=float, default=1e-3)
+    p.add_argument("--clip", type=float, default=0.0, help="gradient-norm clipping (0 = off)")
+    p.add_argument("--sched", default="const", choices=["const", "onecycle"], help="learning-rate schedule")
     p.add_argument("--target", default="raw", choices=["raw", "sincos"])
     p.add_argument("--loss", default="mse", choices=["mse", "huber"])
     p.add_argument("--p_rc", type=float, default=0.0,
@@ -201,7 +203,8 @@ if __name__ == "__main__":
     mu, sd = Ztr.mean(0), Ztr.std(0) + 1e-6
     np.savez(os.path.join(a.out, "norm.npz"), mu=mu, sd=sd, names=np.array(C.RICH_NAMES))
     json.dump(dict(arch=a.arch, repo=a.repo, size=a.size, target=a.target, p_rc=a.p_rc, lora_scope=a.lora_scope,
-                   w_grass=a.w_grass), open(os.path.join(a.out, "reader.json"), "w"))
+                   w_grass=a.w_grass, lr=a.lr, epochs=a.epochs, batch=a.batch, clip=a.clip, sched=a.sched),
+              open(os.path.join(a.out, "reader.json"), "w"))
     print(f"train {len(Ftr)} frames, val {len(Fva)} frames, arch {a.arch}", flush=True)
     if a.arch == "vlm":
         rd = VLMReader(a.repo, a.size, dev, n_out=n_out(a.target), lora_scope=a.lora_scope)
@@ -218,6 +221,12 @@ if __name__ == "__main__":
         rd = CNNReader(dev, n_out=n_out(a.target))
         params = [{"params": rd.net.parameters(), "lr": a.lr_head}]
     opt = torch.optim.AdamW(params, weight_decay=1e-4)
+    sched = None
+    if a.sched == "onecycle":     # random-init sweep only (default "const": constant lr, as in every other run): warm-up
+        n_tot = a.epochs * ((len(Ftr) + a.batch - 1) // a.batch)    # then cosine decay, as the games' reader trainer
+        n_tot = min(n_tot, a.max_steps) if a.max_steps else n_tot
+        sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=[g["lr"] for g in opt.param_groups], total_steps=n_tot,
+                                                    pct_start=max(0.05, 3.0 / n_tot))
     Yt = to_target(Ztr, mu, sd, a.target).astype(np.float32)
     import make_recoloured as MR
     rng_rc = np.random.default_rng(1 + 1000 * a.seed)                 # seed 0: the original stream (1)
@@ -241,7 +250,12 @@ if __name__ == "__main__":
                    else (pred - yb) ** 2).mean(1)                       # per-frame loss
             w = torch.as_tensor(np.where(Ztr[b, 8] > 0.5, a.w_grass, 1.0), device=dev, dtype=torch.float32)
             loss = (w * per).sum() / w.sum()
-            opt.zero_grad(); loss.backward(); opt.step(); step += 1
+            opt.zero_grad(); loss.backward()
+            if a.clip > 0:                # gradient-norm clipping (random-init sweep only; 0 = off, as in every other run)
+                torch.nn.utils.clip_grad_norm_([q for g_ in opt.param_groups for q in g_["params"]], a.clip)
+            opt.step(); step += 1
+            if sched is not None:
+                sched.step()
             if step % 100 == 0:
                 print(f"epoch {ep} step {step}: loss {loss.item():.4f} ({time.time() - t0:.0f}s)", flush=True)
             if a.max_steps and step >= a.max_steps:

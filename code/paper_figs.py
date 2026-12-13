@@ -97,24 +97,37 @@ def fig_envs():
 
 
 def fig_pipeline():
-    fig, ax = plt.subplots(figsize=(6.9, 1.15))
-    ax.set_xlim(-1, 101); ax.set_ylim(-1.2, 10); ax.axis("off")
-    w, gap = 14.6, 6.75                                  # five boxes of equal width, equal gaps
+    """Figure 1 (top): the agent at test time (frames only) and, dashed, what is used only in training (review: show the
+    simulator labels and the privileged DAgger teacher). Drawn at the text width (5.5 in): font sizes are printed sizes."""
+    fig, ax = plt.subplots(figsize=(5.5, 1.38))
+    ax.set_xlim(-0.5, 100.5); ax.set_ylim(-0.3, 14.2); ax.axis("off")
+    w, gap = 16.0, 5.0                                   # five boxes of equal width, equal gaps
     boxes = [("camera\nframes", "#f2f2f2"), ("pretrained reader\n+ LoRA (VLM\nor DINOv2)", "#dce9f8"),
              ("interpretable\nstate (offset,\nheading, ...)", "#dce9f8"),
              ("world model\n(MLP) +\nCEM planner", "#f2f2f2"), ("fast policy\n(DAgger\nstudent)", "#f2f2f2")]
     xs = [k * (w + gap) for k in range(len(boxes))]
+    y0, h = 6.2, 6.0
     for x, (t, c) in zip(xs, boxes):
-        ax.add_patch(FancyBboxPatch((x, 2), w, 6.6, boxstyle="round,pad=0.25,rounding_size=1.2",
-                                    fc=c, ec="#999999", lw=0.6))
-        ax.text(x + w / 2, 5.3, t, ha="center", va="center", fontsize=6.2, color=INK, linespacing=1.1)
+        ax.add_patch(FancyBboxPatch((x, y0), w, h, boxstyle="round,pad=0.25,rounding_size=1.2", fc=c, ec="#999999", lw=0.6))
+        ax.text(x + w / 2, y0 + h / 2, t, ha="center", va="center", fontsize=6.8, color=INK, linespacing=1.1)
     for k in range(len(boxes) - 1):
-        ax.annotate("", (xs[k + 1] - 0.9, 5.3), (xs[k] + w + 0.9, 5.3),
+        ax.annotate("", (xs[k + 1] - 0.6, y0 + h / 2), (xs[k] + w + 0.6, y0 + h / 2),
                     arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.8))
-    mid = xs[3] + w + gap / 2
-    ax.text(mid, 6.1, "teaches", ha="center", va="bottom", fontsize=5.5, color=MUTED, style="italic")
-    ax.text(xs[2] + w / 2, 0.2, "readable: set a variable, ask what if", ha="center", va="center", fontsize=5.8,
+    ax.text(xs[3] + w + gap / 2, y0 + h + 1.1, "teaches", ha="center", va="center", fontsize=6.3, color=MUTED, style="italic")
+    ax.text(xs[2] + w / 2, y0 + h + 1.1, "readable: set a variable, ask what if", ha="center", va="center", fontsize=6.3,
             color=MUTED, style="italic")
+    ax.text(xs[0] + w / 2, y0 + h + 1.1, "test time: frames only", ha="center", va="center", fontsize=6.3, color=MUTED,
+            style="italic")
+    # training only (dashed): simulator labels -> reader and world model; planner on the simulator state -> student
+    ax.add_patch(FancyBboxPatch((xs[1] - 1.0, 0.2), xs[4] + w - xs[1] + 2.0, 3.9, boxstyle="round,pad=0.2,rounding_size=1.0",
+                                fc="white", ec="#aaaaaa", lw=0.6, ls=(0, (3, 2))))
+    ax.text(xs[0] + w / 2, 2.15, "training only", ha="center", va="center", fontsize=6.5, color=MUTED, fontweight="bold")
+    notes = [(1, "simulator state labels\nsupervise the reader"), (3, "learned on simulator\nstates of expert data"),
+             (4, "teacher: planner on\nthe simulator state")]
+    for b, t in notes:
+        cx = xs[b] + w / 2
+        ax.text(cx, 2.15, t, ha="center", va="center", fontsize=6, color=MUTED, linespacing=1.05)
+        ax.annotate("", (cx, y0 - 0.5), (cx, 4.3), arrowprops=dict(arrowstyle="-|>", color="#aaaaaa", lw=0.6, ls=(0, (3, 2))))
     save(fig, "pipeline")
 
 
@@ -332,6 +345,8 @@ def table_summary():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["pipeline"]:                     # only Figure 1's diagram (needs no result files)
+        fig_pipeline(); sys.exit()
     for name, (d, field, keys, ref) in TASKS.items():      # check every key is complete
         G = load(d)
         for k in keys + ([ref] if ref else []):

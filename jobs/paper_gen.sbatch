@@ -12,14 +12,32 @@
 set -eo pipefail
 cd /scratch/$USER/carracing
 export OMP_NUM_THREADS=2 PYTHONWARNINGS=ignore MPLBACKEND=Agg
+PY=/scratch/$USER/conda-envs/carracing-vlm/bin/python
 if [ "${COMPILE_ONLY:-0}" != 1 ]; then
-  /scratch/$USER/conda-envs/carracing-vlm/bin/python code/paper_v4.py 2>&1 | tail -4
+  $PY code/paper_v4.py 2>&1 | tail -4
+  $PY code/paper_figs.py pipeline 2>&1 | tail -1          # Figure 1's diagram -> paper/figures/pipeline.pdf
 fi
 B=/scratch/$USER/paper_build
 if [ -f $B/main.tex ]; then
   mkdir -p $B/tables $B/figures
   cp paper_v4/tables/*.tex $B/tables/; cp paper_v4/figures/*.pdf $B/figures/; cp paper_v4/numbers.tex $B/
+  [ -f paper/figures/pipeline.pdf ] && cp paper/figures/pipeline.pdf $B/figures/
   cd $B && /scratch/$USER/conda-envs/tex/bin/tectonic --keep-logs main.tex > tectonic.out 2>&1 || true
   ls -la main.pdf; grep -cE "undefined|Error" main.log || true
+  if [ "${RENDER:-0}" = 1 ]; then          # page images (for checking the layout off the cluster) + where sections start
+    rm -rf pages; mkdir -p pages
+    $PY - <<'PYR'
+import fitz
+d = fitz.open("main.pdf")
+for i, pg in enumerate(d):
+    if i < 12:
+        pg.get_pixmap(dpi=110).save(f"pages/p{i + 1:02d}.png")
+    t = pg.get_text()
+    for key in ("Limitations", "Conclusion", "Code and data availability", "References", "Full results", "ICWM Paper Checklist"):
+        if key in t:
+            print(f"page {i + 1}: {key}")
+print("pages", len(d))
+PYR
+  fi
 fi
 echo "$(date) finished"

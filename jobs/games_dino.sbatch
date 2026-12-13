@@ -6,6 +6,8 @@
 # (3) the reader what-if and the whole-method what-if (world model WM0, as cf_all_seeds) with this reader.
 # -> results/<R>/readers/dino[_seed<S>], results/<R>/dino/planner_dino[_seed<S>][_rc]_s<k>.json,
 #    results/counterfactual/{reader,pipe}_<R>_dino_seed<S>_scores.json
+# Optional (random-init DINOv2 sweep only; unset = the recipe above): LR, CLIP (gradient-norm clip), EPOCHS (instead
+# of the game's default), READER_ONLY=1 (train and score the reader only: no what-if, no planner).
 #SBATCH --job-name=games_dino
 #SBATCH --partition=nvidia
 #SBATCH --gres=gpu:a100:1
@@ -24,12 +26,14 @@ source jobs/games_env.sh
 S=${SEED:-0}; SX=$([ $S = 0 ] || echo _seed$S)
 SNAP=".code_${SLURM_JOB_ID}"; mkdir -p "$SNAP"; cp lunar/*.py "$SNAP"/
 case $GAME in ll_common) EV=2;; rc_common) EV=4;; bic_common) EV=2;; esac
+EV=${EPOCHS:-$EV}
 WM=$([ $S = 0 ] && echo $WM0 || echo results/$R/wm_seed$S.pt)
 DN=${DNAME:-dino}; export DINO_INIT_SEED=$S   # DNAME=dinorand with DINO_RANDOM_INIT=1: the random-init control
 RD=results/$R/readers; N=$DN$SX; O=results/$R/$DN; mkdir -p $O
-echo "$(date) node $(hostname) game $GAME seed $S name ${DNAME:-dino} random_init ${DINO_RANDOM_INIT:-0}"
+echo "$(date) node $(hostname) game $GAME seed $S name ${DNAME:-dino} random_init ${DINO_RANDOM_INIT:-0} epochs $EV lr ${LR:-2e-4} clip ${CLIP:-0}"
 [ -f $RD/$N/metrics.json ] || python $SNAP/ll_reader.py --arch dino --data $RDATA --val_rc $VAL --nf 3 --gap 2 --p_rc 0.5 \
-    --seed $S --epochs $EV --out $RD/$N
+    --seed $S --epochs $EV ${LR:+--lr $LR} ${CLIP:+--clip $CLIP} --out $RD/$N
+if [ "${READER_ONLY:-0}" = 1 ]; then cat $RD/$N/metrics.json; echo; echo "$(date) finished (reader only)"; exit 0; fi
 C=results/counterfactual
 python $SNAP/cf_reader.py score --pairs $C/reader_$R.npz --readers $N --out $C/reader_${R}_${DN}_seed${S}_scores.json | grep -v -i warn | tail -8
 python $SNAP/cf_pipeline.py score --pairs $C/pipe_$R.npz --wm $WM0 --readers $N --out $C/pipe_${R}_${DN}_seed${S}_scores.json | grep -v -i warn | grep -E "all|faster"

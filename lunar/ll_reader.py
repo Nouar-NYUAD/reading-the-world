@@ -220,7 +220,8 @@ def main(a):
     mu, sd = Ytr.mean(0), Ytr.std(0) + 1e-6
     np.savez(os.path.join(a.out, "norm.npz"), mu=mu, sd=sd, names=np.array(L.STATE_NAMES))
     json.dump({"arch": a.arch, "lora_scope": a.lora_scope, "p_rc": a.p_rc, "nf": a.nf, "gap": a.gap, "data": a.data,
-               "repo": a.repo, "aug": a.aug or None, "aug_frac": a.aug_frac if a.aug else None},
+               "repo": a.repo, "aug": a.aug or None, "aug_frac": a.aug_frac if a.aug else None,
+               "lr": a.lr, "epochs": a.epochs, "batch": a.batch, "clip": a.clip},
               open(os.path.join(a.out, "reader.json"), "w"))
     model = make_model(a.arch, dev, lora_scope=a.lora_scope, nf=a.nf, repo=a.repo)
     opt = torch.optim.AdamW(model.params(a.lr, a.lr_head), weight_decay=0.0)
@@ -255,7 +256,10 @@ def main(a):
                     x = x.copy(); x[m] = recolour_pairs(x[m], rng)
             out = model.forward(x).float()
             loss = torch.nn.functional.huber_loss(out, y, delta=1.0)
-            opt.zero_grad(); loss.backward(); opt.step(); sched.step(); step += 1
+            opt.zero_grad(); loss.backward()
+            if a.clip > 0:                # gradient-norm clipping (random-init sweep only; 0 = off, as in every other run)
+                torch.nn.utils.clip_grad_norm_([q for g_ in opt.param_groups for q in g_["params"]], a.clip)
+            opt.step(); sched.step(); step += 1
             if step % 200 == 0:
                 print(f"step {step}/{n_steps} loss {loss.item():.4f} {time.time() - t0:.0f}s", flush=True)
     model.train_mode(False)
@@ -282,6 +286,7 @@ if __name__ == "__main__":
     p.add_argument("--batch", type=int, default=32)
     p.add_argument("--lr", type=float, default=2e-4)
     p.add_argument("--lr_head", type=float, default=1e-3)
+    p.add_argument("--clip", type=float, default=0.0, help="gradient-norm clipping (0 = off)")
     p.add_argument("--p_rc", type=float, default=0.5)
     p.add_argument("--lora_scope", default="all", choices=["all", "text"])
     p.add_argument("--max_steps", type=int, default=0)
