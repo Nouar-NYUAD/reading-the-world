@@ -40,7 +40,8 @@ NUM = {}          # macro name -> text
 DR = os.environ.get("DINORAND", "dinorand")
 # the same control at the learning rate chosen per task on seed 0's validation R^2 (jobs/submit_dinorand_sweep.sh, then
 # jobs/submit_dinorand_tuned.sh: lr in {1e-4, 3e-5, 1e-5}, gradient-norm clip 1.0, three times the epochs), and the
-# pretrained DINOv2 with all weights trained like the random-init control, no LoRA (DINO_FULL_FT=1; jobs/submit_dinoft.sh)
+# pretrained DINOv2 with all weights trained like the random-init control, no LoRA (DINO_FULL_FT=1; jobs/submit_dinoft.sh),
+# and the frozen pretrained DINOv2, only the head trained (DINO_FROZEN=1; jobs/submit_dinofz.sh): family "dinofz"
 DRT = {"obst": "dinorand_lr3e5", "lunar": "dinorand_lr1e4", "reacher": "dinorand_lr1e4", "bic": "dinorand_lr1e5"}
 SWEEP = ("1e-4", "3e-5", "1e-5")
 ALL = {}          # everything, for checking
@@ -102,6 +103,7 @@ def seed_files(game, row, mode):
             "student_dinorand": lambda s: ("results/seeds/obst", f"ob_{DR}nz_wmpriv_seed{s}_student{rc}", T),
             "student_dinort": lambda s: ("results/seeds/obst", f"ob_{DRT['obst']}nz_wmpriv_seed{s}_student{rc}", T),
             "student_dinoft": lambda s: ("results/seeds/obst", f"ob_dinoftnz_wmpriv_seed{s}_student{rc}", T),
+            "student_dinofz": lambda s: ("results/seeds/obst", f"ob_dinofznz_wmpriv_seed{s}_student{rc}", T),
             "imag_vlm": lambda s: ("results/seeds/obst", f"ob_vlmnz_dream_seed{s}{rc}", T),
             "imag_cnn": lambda s: ("results/seeds/obst", f"ob_cnnnz_dream_seed{s}{rc}", T),
             "imag_true": lambda s: ("results/seeds/obst", f"ob_true_dream_seed{s}", T),
@@ -139,6 +141,7 @@ def seed_files(game, row, mode):
         "planner0_dinorand": lambda s: (f"results/{R}/{DR}", f"planner_{DR}{S(s)}{rc}", None),
         "planner0_dinort": lambda s: (f"results/{R}/{DRT[R]}", f"planner_{DRT[R]}{S(s)}{rc}", None),
         "planner0_dinoft": lambda s: (f"results/{R}/dinoft", f"planner_dinoft{S(s)}{rc}", None),
+        "planner0_dinofz": lambda s: (f"results/{R}/dinofz", f"planner_dinofz{S(s)}{rc}", None),
         "planner0_true": lambda s: (main(s), f"planner_true{S(s)}", None),
         "student_vlm": lambda s: (main(s), f"{V}_wmpriv{S(s)}_student{rc}", None),
         "student_cnn": lambda s: (main(s), f"{C}_wmpriv{S(s)}_student{rc}", None),
@@ -244,7 +247,8 @@ def table_main():
 def table_backbone():
     """Qwen vs Gemma vs CNN with the same downstream (games: the first planner settings; CarRacing: the student)."""
     rows = [("Qwen3-VL-2B (LoRA)", "vlm"), ("Gemma 4 E2B (LoRA)", "gemma"), ("DINOv2-base (LoRA)", "dino"),
-            ("DINOv2-base, all weights", "dinoft"), ("DINOv2-base, random init", "dinorand"),
+            ("DINOv2-base, frozen", "dinofz"), ("DINOv2-base, all weights", "dinoft"),
+            ("DINOv2-base, random init", "dinorand"),
             ("DINOv2-base, random init, tuned lr", "dinort"), ("CNN from scratch", "cnn")]
     key = {"obst": "student_{}", "lunar": "planner0_{}", "reacher": "planner0_{}", "bic": "planner0_{}"}
     L = ["\\begin{tabular}{l" + "rr" * 4 + "}", "\\toprule",
@@ -669,7 +673,8 @@ def numbers():
                        ("planner0_dino", "PlanZDino"), ("student_dino", "StudDino"), ("planner_dino", "PlanDino"),
                        ("planner0_dinorand", "PlanZDinorand"), ("student_dinorand", "StudDinorand"),
                        ("planner0_dinort", "PlanZDinort"), ("student_dinort", "StudDinort"),
-                       ("planner0_dinoft", "PlanZDinoft"), ("student_dinoft", "StudDinoft")):
+                       ("planner0_dinoft", "PlanZDinoft"), ("student_dinoft", "StudDinoft"),
+                       ("planner0_dinofz", "PlanZDinofz"), ("student_dinofz", "StudDinofz")):
             for mode, M in (("", ""), ("_rc", "Rc")):
                 put(f"{G}{R}{M}", g, row, mode)
                 if g in ("lunar", "reacher"):
@@ -710,9 +715,10 @@ def r2fmt(v):
 
 
 READER_FAMS = (("Qwen3-VL-2B", "vlm"), ("Gemma 4 E2B", "gemma"), ("DINOv2-base", "dino"),
-               ("DINOv2, all weights", "dinoft"), ("DINOv2, random init", "dinorand"),
+               ("DINOv2, frozen", "dinofz"), ("DINOv2, all weights", "dinoft"),
+               ("DINOv2, random init", "dinorand"),
                ("DINOv2, random init, tuned lr", "dinort"), ("CNN", "cnn"))
-APPENDIX_ONLY = ("dinoft", "dinort")     # DINOv2 controls shown per variable only (Tables readers_full*), not in readers.tex
+APPENDIX_ONLY = ("dinofz", "dinoft", "dinort")     # DINOv2 controls shown per variable only (Tables readers_full*), not in readers.tex
 VEL = {"obst": ["fwd_speed", "yaw_rate"], "lunar": ["vx", "vy", "angvel"], "reacher": ["dq1", "dq2"],
        "bic": ["cup_vx", "cup_vz", "dvx", "dvz"]}
 
@@ -721,7 +727,8 @@ def reader_dir(g, fam, s):
     """result directory of the reader of family fam, task g, training seed s."""
     if g == "obst":
         base = {"vlm": "qwen2b_obst_nz", "gemma": "gemma4_obst_nz", "dino": "dino_obst_nz", "cnn": "cnn_obst_nz",
-                "dinorand": f"{DR}_obst_nz", "dinort": f"{DRT['obst']}_obst_nz", "dinoft": "dinoft_obst_nz"}[fam]
+                "dinorand": f"{DR}_obst_nz", "dinort": f"{DRT['obst']}_obst_nz", "dinoft": "dinoft_obst_nz",
+                "dinofz": "dinofz_obst_nz"}[fam]
         return f"results/vlmft/{base}{'' if s == 0 else f'_seed{s}'}"
     name = DR if fam == "dinorand" else DRT[g] if fam == "dinort" else (
         {"vlm": "vlm2", "cnn": "cnn2"}.get(fam, fam) if (g == "lunar" and s == 0) else fam)

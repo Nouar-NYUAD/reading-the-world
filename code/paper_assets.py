@@ -82,9 +82,9 @@ def compute_table(out):
     add('CarRacing reader: Qwen / Gemma / DINOv2 / random DINOv2 / CNN',
         [r'ob_rd_vlm(?:_seed[12])?', r'ob_rd_gemma(?:_seed[12])?', r'dino_rd_obst_seed[0-2]',
          r'dinorand_rd_obst_seed[0-2]', r'ob_rd_cnn(?:_seed[12])?'])
-    add('CarRacing reader: DINOv2 all weights / random DINOv2, tuned lr / its lr sweep',
-        [r'dinoft_rd_obst_seed[0-2]', r'dinorand_lr3e5_rd_obst_seed[12]', r'sw_dinorand_lr(?:1e4|3e5|1e5)_obst'])
-    add('CarRacing DAgger students (Ours)', [r'ob_dag_(?:ob_(?:vlm|cnn)nz|(?:vlmnz|cnnnz)_seed[12]|(?:gemma|dino|dinorand|dinoft|dinorand_lr3e5)(?:_seed[0-2])?)'], True)
+    add('CarRacing reader: frozen DINOv2 / DINOv2 all weights / random DINOv2, tuned lr / its lr sweep',
+        [r'dinofz_rd_obst_seed[0-2]', r'dinoft_rd_obst_seed[0-2]', r'dinorand_lr3e5_rd_obst_seed[12]', r'sw_dinorand_lr(?:1e4|3e5|1e5)_obst'])
+    add('CarRacing DAgger students (Ours)', [r'ob_dag_(?:ob_(?:vlm|cnn)nz|(?:vlmnz|cnnnz)_seed[12]|(?:gemma|dino|dinorand|dinoft|dinofz|dinorand_lr3e5)(?:_seed[0-2])?)'], True)
     add('CarRacing planner: 30 tracks, both colourings', [r'ob_planner_seed[0-2]'])
     add('Games: world model, Qwen/CNN readers and planner tests', [r'seed_'+g+r'_[12]' for g in ['ll','rc','bic']])
     add('Games: Gemma reader and planner tests', [r'gm_'+g+r'_seed[0-2]' for g in ['lunar','reacher','bic']])
@@ -93,6 +93,7 @@ def compute_table(out):
     add('Games: random DINOv2 lr sweep, reader only (seed 0)', [r'sw_dinorand_lr(?:1e4|3e5|1e5)_'+g for g in ['ll','rc','bic']])
     add('Games: random DINOv2 at the tuned lr, same jobs', [r'dinorand_lr1e4_ll_s[0-2]', r'dinorand_lr1e4_rc_s[0-2]', r'dinorand_lr1e5_bic_s[0-2]'])
     add('Games: DINOv2 all weights, same jobs', [r'dinoft_'+g+r'_s[0-2]' for g in ['ll','rc','bic']])
+    add('Games: frozen DINOv2, same jobs', [r'dinofz_'+g+r'_s[0-2]' for g in ['ll','rc','bic']])
     add('Games: standalone DAgger jobs', [r'(?:ll_dagger|rc_dagger|bic_dagger|gm_dg_(?:lunar|reacher|bic)_seed[0-2])'], True)
     add('DreamerV3: CarRacing / LunarLander / Reacher / Ball-in-Cup',
         [r'dreamer_'+g+r'_s[0-2]' for g in ['carobst','lunar','reacher']] + [r'dreamer_bic(?:_s[12])?'])

@@ -73,6 +73,7 @@ Reader backbones, same recipe (CarRacing: DAgger student; the others: planner; f
 | Qwen3-VL-2B | 572 / 580 | 32 / 22 | 43 / 30 | 704 / 632 |
 | Gemma 4 E2B | 597 / 611 | 53 / 39 | 56 / 43 | 781 / 722 |
 | DINOv2-base | 631 / 625 | 26 / 22 | 58 / 39 | 629 / 555 |
+| DINOv2-base, pretrained, frozen (only the head trained) | 279 / 249 | 0 / 0 | 6 / 1 | 411 / 226 |
 | DINOv2-base, pretrained, all weights trained (no LoRA) | 87 / −28 | 1 / 0 | 61 / 36 | 407 / 421 |
 | DINOv2-base, random init (all weights trained) | 41 / −32 | 0 / 0 | 0 / 0 | 33 / 33 |
 | DINOv2-base, random init, tuned learning rate | 579 / 345 | 0 / 0 | 1 / 1 | 99 / 33 |
@@ -86,9 +87,11 @@ What we find:
   to 0.47 against 0.85 to 0.96 pretrained) and fails in control on every task. With its learning rate tuned on
   validation R² (and 3x the epochs) its CarRacing student nearly matches the pretrained one in the training colours
   (579 vs 631) but not in unseen colours (345 vs 625), and it still fails on the other three tasks. Training all weights
-  of the pretrained DINOv2 the same way (no LoRA) is worse than LoRA on three tasks. With our data and budget,
-  pretraining is needed on LunarLander, Reacher and Ball-in-Cup and for colour robustness on CarRacing; this does not
-  show that training from scratch cannot work. Gemma's batch 8 gives it 4x the updates on the three smaller tasks.
+  of the pretrained DINOv2 the same way (no LoRA) is worse than LoRA on three tasks. The frozen pretrained DINOv2 with
+  only the head trained reads every task less accurately than with LoRA or our CNN in the training colours (mean R²
+  0.25 to 0.74) and is worse than LoRA in control on every task. With our data and budget, pretraining is needed on LunarLander, Reacher and
+  Ball-in-Cup and for colour robustness on CarRacing, and so is adapting the encoder; this does not show that training
+  from scratch cannot work. Gemma's batch 8 gives it 4x the updates on the three smaller tasks.
 - The World Models VAE baseline fails on the three tasks that depend on a few-pixel object.
 - DreamerV3 is stronger in the training colours on three tasks and on par on Ball-in-Cup. In unseen colours it collapses
   unless it gets the same kind of colour augmentation; with it, it is as robust as our agent. Robustness comes largely
@@ -109,7 +112,7 @@ This figure describes data budgets; it is not a controlled sample-efficiency com
 
 ## Reproducing the tables and numbers
 
-The [results-v4 release](https://github.com/Nouar-NYUAD/reading-the-world/releases/tag/results-v4) contains the main result files and original frozen-screening arrays. Small inputs, example frames and the accounting snapshot are tracked here. [Read the manuscript](main.pdf).
+The [results-v5 release](https://github.com/Nouar-NYUAD/reading-the-world/releases/tag/results-v5) contains the main result files and original frozen-screening arrays. Small inputs, example frames and the accounting snapshot are tracked here. [Read the manuscript](main.pdf).
 
 Download `reading-the-world-results.tar.gz`, then run:
 

@@ -1,8 +1,8 @@
 {
   "captured_on_utc": "2026-12-14",
-  "allocation_count": 1493,
-  "gpu_hours": 631.2705555555556,
-  "cpu_core_hours": 9676.005555555555,
+  "allocation_count": 1512,
+  "gpu_hours": 638.0325,
+  "cpu_core_hours": 9753.544444444444,
   "scope": "All project allocations in the frozen accounting snapshot, including preliminary and failed jobs.",
   "groups": [
     {
@@ -37,13 +37,17 @@
       "wall_hours": "1.6 / 2.5 / 0.2 / 0.3 / 0.3"
     },
     {
-      "label": "CarRacing reader: DINOv2 all weights / random DINOv2, tuned lr / its lr sweep",
+      "label": "CarRacing reader: frozen DINOv2 / DINOv2 all weights / random DINOv2, tuned lr / its lr sweep",
       "patterns": [
+        "dinofz_rd_obst_seed[0-2]",
         "dinoft_rd_obst_seed[0-2]",
         "dinorand_lr3e5_rd_obst_seed[12]",
         "sw_dinorand_lr(?:1e4|3e5|1e5)_obst"
       ],
       "job_ids": [
+        "19879207",
+        "19879210",
+        "19879213",
         "19868727",
         "19868730",
         "19868733",
@@ -56,12 +60,12 @@
       "cores": "8",
       "memory_gb": "96",
       "gpus": "1",
-      "wall_hours": "0.3 / 0.7 / 0.7"
+      "wall_hours": "0.2 / 0.3 / 0.7 / 0.7"
     },
     {
       "label": "CarRacing DAgger students (Ours)",
       "patterns": [
-        "ob_dag_(?:ob_(?:vlm|cnn)nz|(?:vlmnz|cnnnz)_seed[12]|(?:gemma|dino|dinorand|dinoft|dinorand_lr3e5)(?:_seed[0-2])?)"
+        "ob_dag_(?:ob_(?:vlm|cnn)nz|(?:vlmnz|cnnnz)_seed[12]|(?:gemma|dino|dinorand|dinoft|dinofz|dinorand_lr3e5)(?:_seed[0-2])?)"
       ],
       "job_ids": [
         "19716307",
@@ -84,7 +88,10 @@
         "19868734",
         "19874824",
         "19874827",
-        "19874830"
+        "19874830",
+        "19879208",
+        "19879211",
+        "19879214"
       ],
       "cores": "8",
       "memory_gb": "96",
@@ -263,6 +270,29 @@
       "memory_gb": "160",
       "gpus": "1",
       "wall_hours": "0.8 / 0.2 / 0.3"
+    },
+    {
+      "label": "Games: frozen DINOv2, same jobs",
+      "patterns": [
+        "dinofz_ll_s[0-2]",
+        "dinofz_rc_s[0-2]",
+        "dinofz_bic_s[0-2]"
+      ],
+      "job_ids": [
+        "19879198",
+        "19879199",
+        "19879200",
+        "19879201",
+        "19879202",
+        "19879203",
+        "19879204",
+        "19879205",
+        "19879206"
+      ],
+      "cores": "16",
+      "memory_gb": "160",
+      "gpus": "1",
+      "wall_hours": "0.6 / 0.1 / 0.2"
     },
     {
       "label": "Games: standalone DAgger jobs",

@@ -3,7 +3,7 @@
 run & cores / memory (GB) & GPUs & wall time (h) \\
 \midrule
 CarRacing reader: Qwen / Gemma / DINOv2 / random DINOv2 / CNN & 8 / 96 & 1 & 1.6 / 2.5 / 0.2 / 0.3 / 0.3 \\
-CarRacing reader: DINOv2 all weights / random DINOv2, tuned lr / its lr sweep & 8 / 96 & 1 & 0.3 / 0.7 / 0.7 \\
+CarRacing reader: frozen DINOv2 / DINOv2 all weights / random DINOv2, tuned lr / its lr sweep & 8 / 96 & 1 & 0.2 / 0.3 / 0.7 / 0.7 \\
 CarRacing DAgger students (Ours) & 8 / 96 & 1 & 0.7--1.4 \\
 CarRacing planner: 30 tracks, both colourings & 12 / 110 & 1 & 1.0 \\
 Games: world model, Qwen/CNN readers and planner tests & 8 / 128 & 1 & 4.9 / 1.4 / 1.5 \\
@@ -13,6 +13,7 @@ Games: random DINOv2 reader, what-if and planner tests & 16 / 160 & 1 & 0.8 / 0.
 Games: random DINOv2 lr sweep, reader only (seed 0) & 16 / 160 & 1 & 2.0 / 0.3 / 0.4 \\
 Games: random DINOv2 at the tuned lr, same jobs & 16 / 160 & 1 & 2.1 / 0.4 / 0.6 \\
 Games: DINOv2 all weights, same jobs & 16 / 160 & 1 & 0.8 / 0.2 / 0.3 \\
+Games: frozen DINOv2, same jobs & 16 / 160 & 1 & 0.6 / 0.1 / 0.2 \\
 Games: standalone DAgger jobs & 8 / 96 & 1 & 0.3--0.8 \\
 DreamerV3: CarRacing / LunarLander / Reacher / Ball-in-Cup & 16 / 110 & 1 & 9.9 / 4.2 / 2.6 / 4.3 \\
 DreamerV3 with recolouring: same task order & 16 / 110 & 1 & 6.4 / 3.7 / 4.2 / 4.2 \\

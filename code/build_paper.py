@@ -63,7 +63,7 @@ def run_generator(root, archive):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--archive',type=Path,help='Downloaded results-v4 archive; otherwise use unpacked results/')
+    parser.add_argument('--archive',type=Path,help='Downloaded results-v5 archive; otherwise use unpacked results/')
     parser.add_argument('--compile',action='store_true')
     parser.add_argument('--tectonic',default='tectonic')
     parser.add_argument('--check',action='store_true',help='Compare generated TeX outputs without replacing canonical files')

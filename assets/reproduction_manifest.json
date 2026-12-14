@@ -1,18 +1,19 @@
 {
-  "release": "results-v4",
+  "release": "results-v5",
   "asset": "reading-the-world-results.tar.gz",
-  "url": "https://github.com/Nouar-NYUAD/reading-the-world/releases/download/results-v4/reading-the-world-results.tar.gz",
-  "sha256": "fce58ba2a665e56d0683e077c8dd79431d72841a24a15f526f46987d2b209316",
-  "compressed_bytes": 69742454,
-  "files": 18514,
-  "uncompressed_bytes": 180948301,
+  "url": "https://github.com/Nouar-NYUAD/reading-the-world/releases/download/results-v5/reading-the-world-results.tar.gz",
+  "sha256": "818e90ebbf5b12ce76f70e165876d8c3ef7588986f464e3e8868f83adad586b6",
+  "compressed_bytes": 70322831,
+  "files": 19186,
+  "uncompressed_bytes": 184834864,
   "main_results_source": "results-v2, sha256 03c66fdaa30b7aa55c5cd9c90eedc315afd5be67e7074a8ff45acf362121dba6",
   "additional_original_inputs": [
     "Frozen-screening score files, feature arrays and held-out frames",
     "Direct numeric predictions",
     "Eight original Figure 1 example frames and pixel hashes",
     "Frozen project Slurm accounting snapshot",
-    "DINOv2 controls added in results-v4 (1,352 files): random-init learning-rate sweep, random init at the tuned learning rate, pretrained with all weights trained"
+    "DINOv2 controls added in results-v4 (1,352 files): random-init learning-rate sweep, random init at the tuned learning rate, pretrained with all weights trained",
+    "Frozen DINOv2 control added in results-v5 (672 files): pretrained encoder unchanged, only the head trained"
   ],
   "reproduction": "python code/build_paper.py --archive reading-the-world-results.tar.gz --compile",
   "expected_generated_tables": 14,
