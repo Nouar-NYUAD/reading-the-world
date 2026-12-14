@@ -133,38 +133,53 @@ def build(output):
 # The diagram is defined below; it has no dependence on experiment outputs.
 
 
-def pipeline_figure(out):
+def draw_pipeline():
     """Figure 1 (top): the agent at test time (frames only) and, dashed, what is used only in training (review: show the
-    simulator labels and the privileged DAgger teacher). Drawn at the text width (5.5 in): font sizes are printed sizes."""
-    fig, ax = plt.subplots(figsize=(5.5, 1.55))
-    ax.set_xlim(-0.5, 100.5); ax.set_ylim(-0.3, 16.4); ax.axis("off")
-    ax.text(50, 15.5, "State-reader world model (Ours)", ha="center", va="center", fontsize=7.4,
-            fontweight="bold", color=INK)
-    w, gap = 16.0, 5.0                                   # five boxes of equal width, equal gaps
-    boxes = [("camera\nframes", "#f2f2f2"), ("pretrained reader\n+ LoRA (VLM\nor DINOv2)", "#dce9f8"),
-             ("interpretable\nstate (offset,\nheading, ...)", "#dce9f8"),
-             ("world model\n(MLP) +\nCEM planner", "#f2f2f2"), ("fast policy\n(DAgger\nstudent)", "#f2f2f2")]
-    xs = [k * (w + gap) for k in range(len(boxes))]
-    y0, h = 6.2, 6.0
-    for x, (t, c) in zip(xs, boxes):
-        ax.add_patch(FancyBboxPatch((x, y0), w, h, boxstyle="round,pad=0.25,rounding_size=1.2", fc=c, ec="#999999", lw=0.6))
-        ax.text(x + w / 2, y0 + h / 2, t, ha="center", va="center", fontsize=6.8, color=INK, linespacing=1.1)
+    simulator labels and the privileged DAgger teacher). The axes fill a figure of the text width (5.5 in) and one data
+    unit is the same length on both axes, so font sizes are printed sizes. Returns (figure, axes, the box patches with
+    their texts, the training frame with its notes)."""
+    W = 5.5 * 72 / 102                                   # points per data unit (x from -1 to 101)
+    y_lo, y_hi = -0.8, 31.0
+    fig = plt.figure(figsize=(5.5, (y_hi - y_lo) * W / 72))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(-1, 101); ax.set_ylim(y_lo, y_hi); ax.axis("off")
+    ax.text(50, 29.0, "State-reader world model (Ours)", ha="center", va="center", fontsize=8.5, fontweight="bold",
+            color=INK)
+    boxes = [(11, "camera\nframes", "#f2f2f2"), (20, "pretrained\nreader + LoRA\n(VLM or DINOv2)", "#dce9f8"),
+             (18, "interpretable\nstate (offset,\nheading, ...)", "#dce9f8"),
+             (16, "world model\n(MLP) +\nCEM planner", "#f2f2f2"), (15, "fast policy\n(DAgger\nstudent)", "#f2f2f2")]
+    gap = (100 - sum(b[0] for b in boxes)) / (len(boxes) - 1)
+    xs = [sum(b[0] for b in boxes[:k]) + k * gap for k in range(len(boxes))]
+    y0, h = 13.0, 10.0
+    drawn = []
+    for x, (w, t, c) in zip(xs, boxes):
+        b = ax.add_patch(FancyBboxPatch((x, y0), w, h, boxstyle="round,pad=0,rounding_size=1.5", fc=c, ec="#999999",
+                                        lw=0.6))
+        drawn.append((b, ax.text(x + w / 2, y0 + h / 2, t, ha="center", va="center", fontsize=7.5, color=INK,
+                                 linespacing=1.1)))
     for k in range(len(boxes) - 1):
-        ax.annotate("", (xs[k + 1] - 0.6, y0 + h / 2), (xs[k] + w + 0.6, y0 + h / 2),
-                    arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.8))
-    ax.text(xs[3] + w + gap / 2, y0 + h + 1.1, "teaches", ha="center", va="center", fontsize=6.3, color=MUTED, style="italic")
-    ax.text(xs[2] + w / 2, y0 + h + 1.1, "readable: set a variable, ask what if", ha="center", va="center", fontsize=6.3,
-            color=MUTED, style="italic")
-    ax.text(xs[0] + w / 2, y0 + h + 1.1, "test time: frames only", ha="center", va="center", fontsize=6.3, color=MUTED,
-            style="italic")
+        ax.annotate("", (xs[k + 1] - 0.4, y0 + h / 2), (xs[k] + boxes[k][0] + 0.4, y0 + h / 2),
+                    arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=0.8, mutation_scale=8))
+    lab = dict(va="center", fontsize=7, color=MUTED, style="italic")
+    ax.text(0, 25.0, "test time: frames only", ha="left", **lab)
+    ax.text(xs[2] + boxes[2][0] / 2, 25.0, "readable: set a variable, ask what if", ha="center", **lab)
+    ax.text(xs[3] + boxes[3][0] + gap / 2, 25.0, "teaches", ha="center", **lab)
     # training only (dashed): simulator labels -> reader and world model; planner on the simulator state -> student
-    ax.add_patch(FancyBboxPatch((xs[1] - 1.0, 0.2), xs[4] + w - xs[1] + 2.0, 3.9, boxstyle="round,pad=0.2,rounding_size=1.0",
-                                fc="white", ec="#aaaaaa", lw=0.6, ls=(0, (3, 2))))
-    ax.text(xs[0] + w / 2, 2.15, "training only", ha="center", va="center", fontsize=6.5, color=MUTED, fontweight="bold")
-    notes = [(1, "simulator state labels\nsupervise the reader"), (3, "learned from\nsimulator states\nin expert data"),
-             (4, "teacher plans on\nsimulator state")]
-    for b, t in notes:
-        cx = xs[b] + w / 2
-        ax.text(cx, 2.15, t, ha="center", va="center", fontsize=6, color=MUTED, linespacing=1.05)
-        ax.annotate("", (cx, y0 - 0.5), (cx, 4.3), arrowprops=dict(arrowstyle="-|>", color="#aaaaaa", lw=0.6, ls=(0, (3, 2))))
-    fig.savefig(out / "figures/pipeline.pdf", bbox_inches="tight"); plt.close(fig)
+    fx0, fx1, fy0, fy1 = xs[1] - 1.0, 100.5, 0.0, 9.0
+    frame = ax.add_patch(FancyBboxPatch((fx0, fy0), fx1 - fx0, fy1 - fy0, boxstyle="round,pad=0,rounding_size=1.5",
+                                        fc="white", ec="#aaaaaa", lw=0.6, ls=(0, (3, 2))))
+    ax.text(xs[0] + boxes[0][0] / 2, (fy0 + fy1) / 2, "training\nonly", ha="center", va="center", fontsize=7.2,
+            color=MUTED, fontweight="bold", linespacing=1.1)
+    notes = []
+    for b, t in [(1, "simulator state\nlabels supervise\nthe reader"), (3, "learned from\nsimulator states\nin expert data"),
+                 (4, "teacher plans\non simulator\nstate")]:
+        cx = xs[b] + boxes[b][0] / 2
+        notes.append(ax.text(cx, (fy0 + fy1) / 2, t, ha="center", va="center", fontsize=6.8, color=MUTED,
+                             linespacing=1.05))
+        ax.annotate("", (cx, y0 - 0.3), (cx, fy1 + 0.3), arrowprops=dict(arrowstyle="-|>", color="#aaaaaa", lw=0.6,
+                                                                       mutation_scale=7))
+    return fig, ax, drawn, (frame, notes)
+
+
+def pipeline_figure(out):
+    fig = draw_pipeline()[0]
+    fig.savefig(out / "figures/pipeline.pdf"); plt.close(fig)
