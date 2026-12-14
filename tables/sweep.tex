@@ -1,0 +1,10 @@
+\begin{tabular}{lcccc}
+\toprule
+learning rate & CarRacing with obstacles & LunarLander & Reacher & Ball-in-Cup \\
+\midrule
+$2\cdot10^{-4}$, first schedule & $-$0.03 & 0.33 & 0.50 & 0.00 \\
+$10^{-4}$, clip, $3\times$ epochs & 0.79 & \textbf{0.78} & \textbf{0.53} & 0.00 \\
+$3\cdot10^{-5}$, clip, $3\times$ epochs & \textbf{0.80} & 0.74 & 0.53 & 0.00 \\
+$10^{-5}$, clip, $3\times$ epochs & 0.73 & 0.64 & 0.51 & \textbf{0.15} \\
+\bottomrule
+\end{tabular}

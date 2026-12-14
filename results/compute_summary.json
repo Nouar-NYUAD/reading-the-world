@@ -1,8 +1,8 @@
 {
-  "captured_on_utc": "2026-12-13",
-  "allocation_count": 1463,
-  "gpu_hours": 607.6769444444444,
-  "cpu_core_hours": 9388.028888888888,
+  "captured_on_utc": "2026-12-14",
+  "allocation_count": 1493,
+  "gpu_hours": 631.2705555555556,
+  "cpu_core_hours": 9676.005555555555,
   "scope": "All project allocations in the frozen accounting snapshot, including preliminary and failed jobs.",
   "groups": [
     {
@@ -37,9 +37,31 @@
       "wall_hours": "1.6 / 2.5 / 0.2 / 0.3 / 0.3"
     },
     {
+      "label": "CarRacing reader: DINOv2 all weights / random DINOv2, tuned lr / its lr sweep",
+      "patterns": [
+        "dinoft_rd_obst_seed[0-2]",
+        "dinorand_lr3e5_rd_obst_seed[12]",
+        "sw_dinorand_lr(?:1e4|3e5|1e5)_obst"
+      ],
+      "job_ids": [
+        "19868727",
+        "19868730",
+        "19868733",
+        "19874826",
+        "19874829",
+        "19867806",
+        "19867810",
+        "19867814"
+      ],
+      "cores": "8",
+      "memory_gb": "96",
+      "gpus": "1",
+      "wall_hours": "0.3 / 0.7 / 0.7"
+    },
+    {
       "label": "CarRacing DAgger students (Ours)",
       "patterns": [
-        "ob_dag_(?:ob_(?:vlm|cnn)nz|(?:vlmnz|cnnnz)_seed[12]|(?:gemma|dino|dinorand)(?:_seed[0-2])?)"
+        "ob_dag_(?:ob_(?:vlm|cnn)nz|(?:vlmnz|cnnnz)_seed[12]|(?:gemma|dino|dinorand|dinoft|dinorand_lr3e5)(?:_seed[0-2])?)"
       ],
       "job_ids": [
         "19716307",
@@ -56,7 +78,13 @@
         "19848340",
         "19861895",
         "19861898",
-        "19861901"
+        "19861901",
+        "19868728",
+        "19868731",
+        "19868734",
+        "19874824",
+        "19874827",
+        "19874830"
       ],
       "cores": "8",
       "memory_gb": "96",
@@ -161,6 +189,75 @@
         "19861891",
         "19861892",
         "19861893"
+      ],
+      "cores": "16",
+      "memory_gb": "160",
+      "gpus": "1",
+      "wall_hours": "0.8 / 0.2 / 0.3"
+    },
+    {
+      "label": "Games: random DINOv2 lr sweep, reader only (seed 0)",
+      "patterns": [
+        "sw_dinorand_lr(?:1e4|3e5|1e5)_ll",
+        "sw_dinorand_lr(?:1e4|3e5|1e5)_rc",
+        "sw_dinorand_lr(?:1e4|3e5|1e5)_bic"
+      ],
+      "job_ids": [
+        "19867803",
+        "19867807",
+        "19867811",
+        "19867804",
+        "19867808",
+        "19867812",
+        "19867805",
+        "19867809",
+        "19867813"
+      ],
+      "cores": "16",
+      "memory_gb": "160",
+      "gpus": "1",
+      "wall_hours": "2.0 / 0.3 / 0.4"
+    },
+    {
+      "label": "Games: random DINOv2 at the tuned lr, same jobs",
+      "patterns": [
+        "dinorand_lr1e4_ll_s[0-2]",
+        "dinorand_lr1e4_rc_s[0-2]",
+        "dinorand_lr1e5_bic_s[0-2]"
+      ],
+      "job_ids": [
+        "19874815",
+        "19874816",
+        "19874817",
+        "19874818",
+        "19874819",
+        "19874820",
+        "19874821",
+        "19874822",
+        "19874823"
+      ],
+      "cores": "16",
+      "memory_gb": "160",
+      "gpus": "1",
+      "wall_hours": "2.1 / 0.4 / 0.6"
+    },
+    {
+      "label": "Games: DINOv2 all weights, same jobs",
+      "patterns": [
+        "dinoft_ll_s[0-2]",
+        "dinoft_rc_s[0-2]",
+        "dinoft_bic_s[0-2]"
+      ],
+      "job_ids": [
+        "19868718",
+        "19868719",
+        "19868720",
+        "19868721",
+        "19868722",
+        "19868723",
+        "19868724",
+        "19868725",
+        "19868726"
       ],
       "cores": "16",
       "memory_gb": "160",
