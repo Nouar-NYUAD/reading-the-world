@@ -30,7 +30,7 @@ EV=${EPOCHS:-$EV}
 WM=$([ $S = 0 ] && echo $WM0 || echo results/$R/wm_seed$S.pt)
 DN=${DNAME:-dino}; export DINO_INIT_SEED=$S   # DNAME=dinorand with DINO_RANDOM_INIT=1: the random-init control
 RD=results/$R/readers; N=$DN$SX; O=results/$R/$DN; mkdir -p $O
-echo "$(date) node $(hostname) game $GAME seed $S name ${DNAME:-dino} random_init ${DINO_RANDOM_INIT:-0} full_ft ${DINO_FULL_FT:-0} epochs $EV lr ${LR:-2e-4} clip ${CLIP:-0}"
+echo "$(date) node $(hostname) game $GAME seed $S name ${DNAME:-dino} random_init ${DINO_RANDOM_INIT:-0} full_ft ${DINO_FULL_FT:-0} frozen ${DINO_FROZEN:-0} epochs $EV lr ${LR:-2e-4} clip ${CLIP:-0}"
 [ -f $RD/$N/metrics.json ] || python $SNAP/ll_reader.py --arch dino --data $RDATA --val_rc $VAL --nf 3 --gap 2 --p_rc 0.5 \
     --seed $S --epochs $EV ${LR:+--lr $LR} ${CLIP:+--clip $CLIP} --out $RD/$N
 if [ "${READER_ONLY:-0}" = 1 ]; then cat $RD/$N/metrics.json; echo; echo "$(date) finished (reader only)"; exit 0; fi
