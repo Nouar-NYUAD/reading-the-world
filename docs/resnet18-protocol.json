@@ -1,0 +1,49 @@
+{
+  "status": "prospective; no scientific outcomes are included in the manuscript",
+  "question": "Does initialization from ImageNet improve a matched ResNet-18 supervised state reader?",
+  "tasks": ["obst", "lunar", "reacher", "bic"],
+  "initializations": ["scratch", "imagenet"],
+  "training_seeds": [0, 1, 2],
+  "architecture": "torchvision ResNet-18, all backbone weights trained; shared frame encoder; temporal features concatenated; Linear(512*nf,256)-SiLU-Linear head",
+  "image_size_per_frame": [224, 224],
+  "frames_per_input": {"obst": 1, "lunar": 3, "reacher": 3, "bic": 3},
+  "game_frame_offsets": [-4, -2, 0],
+  "pair_matching": "Within each paired learning-rate trial only backbone initialization differs: head initialization, data, normalization, augmentation, optimizer, validation split, trial budgets and controller settings match. Validation-selected learning rates may differ between initializations.",
+  "normalization_both_conditions": "ImageNet mean/std",
+  "imagenet_weights": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+  "imagenet_weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "validation_selection": {
+    "training_seed": 0,
+    "backbone_peak_learning_rates": [0.0001, 0.0003, 0.001],
+    "head_peak_learning_rate": 0.001,
+    "criterion": "Mean state-variable R2 on held-out training-colour episodes; CarRacing uses on-road frames and excludes constant on_grass",
+    "seed0_checkpoint_reused": true,
+    "test_results_used": false
+  },
+  "training": {
+    "epochs": {"obst": 4, "lunar": 2, "reacher": 4, "bic": 2},
+    "batch": 32,
+    "loss": "Huber on standardized labels; CarRacing angles use sine/cosine targets and grass weighting 3",
+    "gradient_clip": 1.0,
+    "optimizer": "AdamW",
+    "weight_decay": {"obst": 0.0001, "games": 0},
+    "schedule": "OneCycleLR in both initialization conditions; this differs from the original constant-rate CarRacing LoRA recipe",
+    "data_and_splits": "Original reader data and episode-level splits; Lunar train plus extra, last 30 first-directory episodes held out; CarRacing first 270 of 300 episodes trained",
+    "recolour_probability": 0.5,
+    "carracing_pixel_noise_probability": 0.3
+  },
+  "evaluation": {
+    "controller": "Planner with the first settings and world-model seed matched to the reader seed. LunarLander, Reacher and Ball-in-Cup reuse existing world-model checkpoints. CarRacing refits the original offline MLP from the same published state/action pool and seed when the planner starts, using its existing fitting procedure; no additional online RL training is performed.",
+    "horizon": 15,
+    "game_candidates": 128,
+    "game_support_penalty": {"lunar": 10, "reacher": 3, "bic": 3},
+    "carracing_candidates": 64,
+    "carracing_support_penalty": 3,
+    "carracing_pool_episodes": 300,
+    "test_episodes_per_seed": {"obst": 20, "games": 30},
+    "test_colours": ["standard", "unseen"],
+    "student_comparison": "Not part of this initialization control; CarRacing reports the same planner for both conditions. It must not be substituted into the paper's existing student-based backbone table without a matching controller comparison."
+  },
+  "validation_gates": ["CPU gradient and exact save/load test", "GPU real-data training and live planner checks on all four tasks and both colourings"],
+  "output_root": "results/resnet18_controls"
+}

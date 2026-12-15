@@ -1,0 +1,505 @@
+{
+  "date": "2026-12-16",
+  "checked_at_utc": "2026-12-15T20:45:14.936486Z",
+  "status": "All full jobs submitted; GPU integration and scientific results pending. CPU checks are functional validation only.",
+  "scientific_results_completed": false,
+  "pending_results_in_manuscript": false,
+  "resnet18": {
+    "submitted_at": "2026-12-16T00:16:27.022033+04:00",
+    "source": "/scratch/naa9497/carracing/revisions/20261216-controls-v2",
+    "source_archive_sha256": "74b985b267ef1012643d09e8eb75568da76e2abafdd5b4ac1162f455f367293a",
+    "integration_job": "19899085",
+    "full_jobs": {
+      "obst/scratch": "19899086",
+      "obst/imagenet": "19899087",
+      "lunar/scratch": "19899088",
+      "lunar/imagenet": "19899089",
+      "reacher/scratch": "19899090",
+      "reacher/imagenet": "19899091",
+      "bic/scratch": "19899092",
+      "bic/imagenet": "19899093"
+    },
+    "seeds_per_job": [
+      0,
+      1,
+      2
+    ],
+    "dependency": "Each full job requires successful all-task integration check",
+    "status": "submitted; scheduler start and smoke success pending",
+    "scientific_results_completed": false
+  },
+  "frozen_dreamer_probes": {
+    "submitted_at": "2026-12-16T00:35:16.364692+04:00",
+    "source": "/scratch/naa9497/carracing/revisions/20261216-probes-v2",
+    "source_archive_sha256": "f3a7d851dabf9e0a749a71f2c48a70e4d989f4489402eeb92332f115d8df9832",
+    "gates": {
+      "source": "/scratch/naa9497/carracing/revisions/20261216-probes-v2",
+      "gpu_integration_job": "19899296",
+      "cpu_2d_integration_job": "19899298",
+      "superseded_gpu_integration": "19899248",
+      "frozen_backend_check": "19899239"
+    },
+    "data_jobs": {
+      "obst": "19899315",
+      "lunar": "19899318",
+      "reacher": "19899321",
+      "bic": "19899324"
+    },
+    "probe_jobs": {
+      "obst/aug0": "19899316",
+      "obst/aug1": "19899317",
+      "lunar/aug0": "19899319",
+      "lunar/aug1": "19899320",
+      "reacher/aug0": "19899322",
+      "reacher/aug1": "19899323",
+      "bic/aug0": "19899325",
+      "bic/aug1": "19899326"
+    },
+    "training_seeds_per_probe_job": [
+      0,
+      1,
+      2
+    ],
+    "existing_checkpoints": {
+      "obst/aug0/seed0": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/carobst_size50m_seed0/train/ckpt/20261209T110731F718231/agent.pkl",
+        "bytes": 512865498
+      },
+      "obst/aug0/seed1": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/carobst_size50m_seed1/train/ckpt/20261209T110834F656834/agent.pkl",
+        "bytes": 512865498
+      },
+      "obst/aug0/seed2": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/carobst_size50m_seed2/train/ckpt/20261209T130733F674589/agent.pkl",
+        "bytes": 512865498
+      },
+      "obst/aug1/seed0": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/carobst_size50m_aug_seed0/train/ckpt/20261210T095309F763103/agent.pkl",
+        "bytes": 512865498
+      },
+      "obst/aug1/seed1": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/carobst_size50m_aug_seed1/train/ckpt/20261210T041609F272365/agent.pkl",
+        "bytes": 512865498
+      },
+      "obst/aug1/seed2": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/carobst_size50m_aug_seed2/train/ckpt/20261209T234534F949917/agent.pkl",
+        "bytes": 512865498
+      },
+      "lunar/aug0/seed0": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/lunar_size50m_seed0/train/ckpt/20261209T041949F257103/agent.pkl",
+        "bytes": 512865498
+      },
+      "lunar/aug0/seed1": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/lunar_size50m_seed1/train/ckpt/20261209T051058F484344/agent.pkl",
+        "bytes": 512865498
+      },
+      "lunar/aug0/seed2": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/lunar_size50m_seed2/train/ckpt/20261209T051602F867632/agent.pkl",
+        "bytes": 512865498
+      },
+      "lunar/aug1/seed0": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/lunar_size50m_aug_seed0/train/ckpt/20261210T080312F851496/agent.pkl",
+        "bytes": 512865498
+      },
+      "lunar/aug1/seed1": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/lunar_size50m_aug_seed1/train/ckpt/20261210T033628F884404/agent.pkl",
+        "bytes": 512865498
+      },
+      "lunar/aug1/seed2": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/lunar_size50m_aug_seed2/train/ckpt/20261209T220108F411741/agent.pkl",
+        "bytes": 512865498
+      },
+      "reacher/aug0/seed0": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/reacher_size50m_seed0/train/ckpt/20261209T060327F633827/agent.pkl",
+        "bytes": 512865498
+      },
+      "reacher/aug0/seed1": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/reacher_size50m_seed1/train/ckpt/20261209T153252F202957/agent.pkl",
+        "bytes": 512865498
+      },
+      "reacher/aug0/seed2": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/reacher_size50m_seed2/train/ckpt/20261209T043540F206718/agent.pkl",
+        "bytes": 512865498
+      },
+      "reacher/aug1/seed0": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/reacher_size50m_aug_seed0/train/ckpt/20261210T053340F315586/agent.pkl",
+        "bytes": 512865498
+      },
+      "reacher/aug1/seed1": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/reacher_size50m_aug_seed1/train/ckpt/20261210T061837F576193/agent.pkl",
+        "bytes": 512865498
+      },
+      "reacher/aug1/seed2": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/reacher_size50m_aug_seed2/train/ckpt/20261210T062559F824089/agent.pkl",
+        "bytes": 512865498
+      },
+      "bic/aug0/seed0": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/bic_size50m_seed0/train/ckpt/20261208T031521F012679/agent.pkl",
+        "bytes": 512865498
+      },
+      "bic/aug0/seed1": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/bic_size50m_seed1/train/ckpt/20261209T042709F215862/agent.pkl",
+        "bytes": 512865498
+      },
+      "bic/aug0/seed2": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/bic_size50m_seed2/train/ckpt/20261209T015013F838639/agent.pkl",
+        "bytes": 512865498
+      },
+      "bic/aug1/seed0": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/bic_size50m_aug_seed0/train/ckpt/20261210T054227F477694/agent.pkl",
+        "bytes": 512865498
+      },
+      "bic/aug1/seed1": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/bic_size50m_aug_seed1/train/ckpt/20261210T061559F382491/agent.pkl",
+        "bytes": 512865498
+      },
+      "bic/aug1/seed2": {
+        "path": "/scratch/naa9497/carracing/results/dreamerv3/bic_size50m_aug_seed2/train/ckpt/20261210T060650F485729/agent.pkl",
+        "bytes": 512865498
+      }
+    },
+    "new_rl_training": false,
+    "status": "all data and full probe jobs submitted; automatic successful-integration dependencies apply",
+    "scientific_results_completed": false
+  },
+  "automatic_summary_jobs": {
+    "resnet": "19899365",
+    "dreamer": "19899366",
+    "source_sha256": "e4303371e4b9c7a6ad065088b5e4ebfb2335164452712a24171351846e9da264"
+  },
+  "scheduler_snapshot": {
+    "19898245": {
+      "name": "rtw_resnet_smoke",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:00:22"
+    },
+    "19899085": {
+      "name": "rtw_r18_integration",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Priority"
+    },
+    "19899086": {
+      "name": "r18_obst_scratch",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899087": {
+      "name": "r18_obst_imagenet",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899088": {
+      "name": "r18_lunar_scratch",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899089": {
+      "name": "r18_lunar_imagenet",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899090": {
+      "name": "r18_reacher_scratch",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899091": {
+      "name": "r18_reacher_imagenet",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899092": {
+      "name": "r18_bic_scratch",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899093": {
+      "name": "r18_bic_imagenet",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899239": {
+      "name": "rtw_dreamer_probe_backend",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:00:14"
+    },
+    "19899296": {
+      "name": "rtw_probe_integration",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Priority"
+    },
+    "19899298": {
+      "name": "rtw_probe_2d_integration",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:01:07"
+    },
+    "19899315": {
+      "name": "probe_data_obst",
+      "state": "RUNNING",
+      "exit_code": "0:0",
+      "elapsed": "00:08:36",
+      "pending_reason_or_running_node": "None"
+    },
+    "19899316": {
+      "name": "probe_obst_aug0",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899317": {
+      "name": "probe_obst_aug1",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899318": {
+      "name": "probe_data_lunar",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:02:04"
+    },
+    "19899319": {
+      "name": "probe_lunar_aug0",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899320": {
+      "name": "probe_lunar_aug1",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899321": {
+      "name": "probe_data_reacher",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899322": {
+      "name": "probe_reacher_aug0",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899323": {
+      "name": "probe_reacher_aug1",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899324": {
+      "name": "probe_data_bic",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899325": {
+      "name": "probe_bic_aug0",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899326": {
+      "name": "probe_bic_aug1",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899365": {
+      "name": "rtw_sum_resnet_controls",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    },
+    "19899366": {
+      "name": "rtw_sum_dreamer_controls",
+      "state": "PENDING",
+      "exit_code": "0:0",
+      "elapsed": "00:00:00",
+      "pending_reason_or_running_node": "Dependency"
+    }
+  },
+  "functional_validation": {
+    "resnet18_cpu": {
+      "device": "cpu",
+      "checks": [
+        {
+          "nf": 1,
+          "initialization": "scratch",
+          "loss": 0.02576523646712303,
+          "backbone_updated": true,
+          "save_load_exact": true
+        },
+        {
+          "nf": 1,
+          "initialization": "imagenet",
+          "loss": 0.04385894536972046,
+          "backbone_updated": true,
+          "save_load_exact": true
+        },
+        {
+          "nf": 3,
+          "initialization": "scratch",
+          "loss": 0.010275408625602722,
+          "backbone_updated": true,
+          "save_load_exact": true
+        },
+        {
+          "nf": 3,
+          "initialization": "imagenet",
+          "loss": 0.016410253942012787,
+          "backbone_updated": true,
+          "save_load_exact": true
+        }
+      ],
+      "paired_heads_identical": true,
+      "backbones_differ_before_training": true
+    },
+    "frozen_backend_cpu": {
+      "checkpoint": "results/dreamerv3/lunar_size50m_seed0/train/ckpt/20261209T041949F257103/agent.pkl",
+      "feature_shape": [
+        1,
+        4,
+        5120
+      ],
+      "exact_repeatability_with_fixed_rng": true,
+      "parameters_sha256": "1c88cc5f93861231b7f930fbeecd857275b2e4bdfb8714948745bfed891b3eba",
+      "parameter_creation_allowed": false,
+      "parameter_modification_allowed": false,
+      "platform": "cpu"
+    },
+    "two_task_end_to_end_cpu": {
+      "lunar": {
+        "smoke": true,
+        "frozen_parameters_verified": true,
+        "checkpoint_sha256": "725d86c2dcfbcb8a2d673c112add7d59e2a2d92f001337d7add639f713912d2f",
+        "feature_dimensions": 5120,
+        "training_examples": 18,
+        "validation_examples": 9
+      },
+      "obst": {
+        "smoke": true,
+        "frozen_parameters_verified": true,
+        "checkpoint_sha256": "31fbaa3a52c48192dddba3f0496623b0986a78452ec11d38e917e80851314966",
+        "feature_dimensions": 5120,
+        "training_examples": 128,
+        "validation_examples": 101
+      }
+    },
+    "ridge_fixture": "Known linear held-out relation recovered with R2 > 0.999999; undefined constant-target R2 retained as null.",
+    "summary_fixture": "Known three-seed mean/population SD recovered; missing expected episode rejected.",
+    "gpu_all_task_checks": "Submitted, waiting for allocation; full jobs require their success."
+  },
+  "completed_data_checks": {
+    "lunar": {
+      "game": "lunar",
+      "smoke": false,
+      "intervention_pairs": 600,
+      "native_action_repeat": 2,
+      "pair_protocol": "Same render-only changes as the paper, shown at every native observation over t-4..t, with a shared factual RSSM prefix before that window.",
+      "state_names": [
+        "x",
+        "y",
+        "vx",
+        "vy",
+        "angle",
+        "angvel",
+        "leg_l",
+        "leg_r"
+      ],
+      "counterfactual_sd": [
+        0.15299758315086365,
+        0.49847638607025146,
+        0.27060234546661377,
+        0.3394469916820526,
+        0.15583957731723785,
+        0.18569402396678925,
+        0.4663507044315338,
+        0.4723794758319855
+      ],
+      "exact_original_intervention_pairs_verified": true,
+      "episode_counts": {
+        "train": 48,
+        "val": 8,
+        "std": 8,
+        "rc": 8
+      },
+      "manifest_sha256": "1e1f8c3861c25ee525b901ab3b11ae08ca75257068c8acf016caa976d75c797d"
+    }
+  },
+  "source_snapshot_comparison": {
+    "source-v2.tar.gz": {
+      "files": 144,
+      "executable_code_matches": true,
+      "later_documentation_clarifications": [
+        "docs/research-audit.json",
+        "docs/resnet18-protocol.json",
+        "docs/revision-jobs.json"
+      ]
+    },
+    "dreamer-probes-v2.tar.gz": {
+      "files": 151,
+      "executable_code_matches": true,
+      "later_documentation_clarifications": [
+        "docs/dreamer-probes-protocol.json",
+        "docs/research-audit.json",
+        "docs/resnet18-protocol.json",
+        "docs/revision-jobs.json"
+      ]
+    }
+  },
+  "code_checks": {
+    "python_files_parsed": 61,
+    "python_syntax_errors": [],
+    "git_diff_check_passed": true,
+    "new_shell_scripts_checked_with_bash_n": [
+      "resnet_controls.sbatch",
+      "dreamer_probes.sbatch",
+      "dreamer_probe_data.sbatch",
+      "summarize_controls.sbatch"
+    ],
+    "shell_syntax_errors": []
+  },
+  "interpretation_limits": [
+    "Three training seeds only; differences will be described without treating episode bootstrap samples as independent training seeds.",
+    "ResNet CarRacing uses the planner and must not replace a student-based backbone-table row without matching the controller.",
+    "Frozen Dreamer probes diagnose state decoding and reader-level render-only intervention sensitivity; they do not test ten-step latent-imagination counterfactual prediction.",
+    "The limited linear-probe fitting budget differs from full reader fine-tuning; poor decoding would not establish absence of state information.",
+    "CarRacing probe actions use the native two-dimensional space; all observations and physical labels are regenerated. Exact historical CarRacing sample equality is not claimed."
+  ]
+}

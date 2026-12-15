@@ -203,6 +203,24 @@ store executed actions to permit image reconstruction. Protocol: `docs/bottlenec
 The new jobs were submitted on 15 December 2026. Their pending results are **not reported as completed experiments**
 in this manuscript or in results-v5. See `docs/revision-jobs.json` for the submission snapshot.
 
+On 16 December, matched **ResNet-18 scratch versus ImageNet controls** and **frozen DreamerV3 latent probes** were
+also submitted, with seeds 0–2 on all four tasks. The ResNet control trains the full backbone and an identical head
+at 224 pixels per frame; validation selects the learning rate before testing. It uses the planner for both
+initializations, including CarRacing, so its results cannot directly replace the student-based CarRacing backbone row.
+Protocol: [`docs/resnet18-protocol.json`](docs/resnet18-protocol.json).
+
+The Dreamer probes fit a linear readout of named physical states from the existing standard and colour-augmented
+checkpoints, while verifying that the encoder and RSSM parameters stay frozen. They include paired unseen colours
+and render-only moved-object interventions. Their limited fitting budget and extra temporal context differ from the
+main readers; they diagnose state decoding rather than ten-step imagined counterfactual dynamics. Protocol:
+[`docs/dreamer-probes-protocol.json`](docs/dreamer-probes-protocol.json).
+
+The CPU functional checks passed. All-task GPU checks and the full scientific runs are pending; successful checks
+automatically release the dependent jobs. No new Dreamer RL training or additional training seeds are requested.
+Job IDs, source hashes, dependencies and the timestamped status snapshot are in
+[`docs/control-jobs-20261216.json`](docs/control-jobs-20261216.json). Summaries run after every required seed completes;
+pending outcomes are excluded from the manuscript.
+
 The reproduction `--check` mode compares all generated TeX byte for byte and checks both aggregate JSON files
 with a 1e-9 absolute / 1e-12 relative floating-point tolerance for cross-platform roundoff.
 

@@ -2142,7 +2142,7 @@
     "Correct stale 13-table counts in README and previous audit record to 14",
     "Remove two redundant task partitions and align test-command generation with the paper"
   ],
-  "prospective_experiment_status": "All-task paired-control GPU smoke passed. Full paired runs, independent validation and Lunar replay remain queued. ResNet-18 CPU gradient/save-load check passed; full ResNet controls and frozen Dreamer latent probes remain in preparation. No pending outcome is included.",
+  "prospective_experiment_status": "All-task paired-control GPU smoke passed. Full paired runs, independent validation and Lunar replay remain queued. ResNet-18 controls and frozen Dreamer probes were submitted on 16 December. Their CPU functional checks passed; GPU integration and full scientific results remain pending. No pending outcome is included.",
   "reproduction_checks": {
     "generated_tables": 14,
     "numeric_macro_files": 1,
@@ -2262,5 +2262,16 @@
       "Historical training did not preserve an original environment lockfile; requirements-training.txt is a finalization snapshot",
       "New validation/replay/paired DAgger experiments are pending and supply no manuscript outcome"
     ]
+  },
+  "control_followup_2026_12_16": {
+    "ledger": "docs/control-jobs-20261216.json",
+    "checked_at_utc": "2026-12-15T20:45:14.936486Z",
+    "python_files_parsed": 61,
+    "python_syntax_errors": [],
+    "immutable_job_code_matches_published_source": true,
+    "cpu_functional_checks_passed": true,
+    "gpu_integration_pending": true,
+    "manuscript_figures_tables_references_changed": false,
+    "historical_december_15_audit_counts_preserved": true
   }
 }

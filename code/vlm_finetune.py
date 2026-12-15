@@ -158,7 +158,7 @@ def predict(reader, F, batch):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--arch", default="vlm", choices=["vlm", "cnn", "dino"])
+    p.add_argument("--arch", default="vlm", choices=["vlm", "cnn", "dino", "resnet"])
     p.add_argument("--repo", default="Qwen/Qwen3-VL-2B-Instruct")
     p.add_argument("--size", type=int, default=224)
     p.add_argument("--rollouts", default="data/rollouts_v2")
@@ -217,6 +217,11 @@ if __name__ == "__main__":
         rd = DR.DINOReader(dev, n_out(a.target), size=(a.size, a.size))
         params = rd.params(a.lr, a.lr_head)
         rd.train_mode(True)
+    elif a.arch == "resnet":
+        from resnet_reader import ResNetReader
+        rd=ResNetReader(dev,n_out(a.target),size=a.size)
+        params=rd.params(a.lr,a.lr_head)
+        rd.train_mode(True)
     else:
         rd = CNNReader(dev, n_out=n_out(a.target))
         params = [{"params": rd.net.parameters(), "lr": a.lr_head}]
@@ -265,7 +270,7 @@ if __name__ == "__main__":
     if a.arch == "vlm":
         rd.model.eval(); rd.model.save_pretrained(os.path.join(a.out, "adapter"))
         torch.save(rd.head.state_dict(), os.path.join(a.out, "head.pt"))
-    elif a.arch == "dino":
+    elif a.arch in ("dino", "resnet"):
         rd.train_mode(False); rd.save(a.out)
     else:
         rd.net.eval(); torch.save(rd.net.state_dict(), os.path.join(a.out, "cnn.pt"))

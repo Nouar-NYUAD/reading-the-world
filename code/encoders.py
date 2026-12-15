@@ -85,7 +85,11 @@ class ReaderEnc(Encoder):
         self.torch = torch
         cfg = json.load(open(os.path.join(d, "reader.json")))
         self.mode = cfg.get("target", "raw")
-        if kind == "dinostate":                            # DINOv2 + LoRA reader (code/dino_reader.py)
+        if kind == "resnetstate":
+            from resnet_reader import ResNetReader
+            rd=ResNetReader(C.DEVICE,VF.n_out(self.mode),size=cfg["size"],train=False)
+            rd.load(d)
+        elif kind == "dinostate":                            # DINOv2 + LoRA reader (code/dino_reader.py)
             import dino_reader as DR
             rd = DR.DINOReader(C.DEVICE, VF.n_out(self.mode), size=(cfg["size"], cfg["size"]), train=False)
             rd.load(d)
@@ -172,7 +176,7 @@ def make_encoder(name, vae_path="models/vae.pt"):
         return TrueEnc()
     if name == "truerich":
         return TrueRichEnc()
-    if name.startswith(("vlmstate:", "cnnstate:", "dinostate:")):
+    if name.startswith(("vlmstate:", "cnnstate:", "dinostate:", "resnetstate:")):
         return ReaderEnc(name)
     if name.startswith("florence2"):
         return FlorenceEnc(name)

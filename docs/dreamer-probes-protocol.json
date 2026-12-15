@@ -1,0 +1,36 @@
+{
+  "status": "prospective; pending outcomes are excluded from the manuscript",
+  "question": "Can a linear readout decode the named physical state from the existing DreamerV3 policy latent, including under the paper's render-only interventions?",
+  "tasks": ["obst", "lunar", "reacher", "bic"],
+  "existing_training_seeds": [0, 1, 2],
+  "existing_checkpoint_variants": ["standard-colour training", "colour-augmented training"],
+  "new_dreamer_training": false,
+  "frozen_parameters": "Only enc/ and dyn/ parameters are loaded from the saved training checkpoint. Ninjax creation and modification are forbidden; before/after parameter hashes must match.",
+  "feature": "Actual Agent.feat2tensor representation: RSSM deterministic state (4096) plus sampled categorical state (32x32); 5120 coordinates total",
+  "randomness": "Fixed reproducible sampling stream; intervention A/B branches share the factual pre-window carry and the same PRNG key",
+  "timing": "Actual previous actions accompany each native Dreamer observation. Ball-in-Cup offline actions are replayed at repeat 1, with intermediate native images. Other tasks retain their original Dreamer decision timing.",
+  "probe_data": {
+    "training": "Fixed episode-level subset of 48 original reader training episodes; at most ceil(4096/48) frames per episode, selected before feature extraction",
+    "validation": "Eight held-out training-colour episodes, separate from the fitting episodes",
+    "evaluation": "Eight disjoint held-out episodes in standard and paired unseen colours",
+    "carracing": "Historical three-action logs can press gas and brake together. Logged actions are projected to native steer and gas-minus-brake, then re-executed with all images and state labels regenerated. Original three-action labels are never paired with an invented two-action history. Standard/paired-colour test episodes are disjoint from the eight alpha-selection episodes.",
+    "simulation_labels": "Used only for fitting and evaluating the readout; never passed into the frozen RSSM"
+  },
+  "linear_probe": {
+    "method": "Ridge regression with an intercept implemented by training-set centering",
+    "feature_and_target_standardization": "Training examples only",
+    "alpha_grid": [0.01, 0.1, 1, 10, 100, 1000],
+    "selection": "Minimum standardized state MSE on held-out training-colour validation episodes",
+    "test_and_intervention_scores_used_for_selection": false,
+    "reports": ["per-variable R2", "mean R2", "per-variable standardized RMSE", "individual checkpoint results"]
+  },
+  "interventions": {
+    "games": "Same original held-out episodes, sampled moments, intervention classes, offsets and simulator before/after state labels as reader_<game>.npz; exact pair-label matching is asserted",
+    "carracing": "Same test tracks 1000010..1000029, pursuit driver and render-only block mirroring as cf_reader_obst, with controls projected to Dreamer's native two-dimensional action space and all physical labels regenerated. Exact historical CarRacing sample equality is not claimed.",
+    "context": "The change is displayed at every native observation over decisions t-4..t, following a common factual RSSM prefix. Main readers see three sparse frames (or one CarRacing frame); the extra native observations are explicitly a protocol difference.",
+    "scores": "Original reader-level correlation, through-origin slope, sign agreement, and spurious change versus factual error; same game normalization and changed-variable threshold",
+    "scope": "A reader-level diagnostic under a limited readout fitting budget, which differs from full reader fine-tuning. Negative results do not establish absence of state information. This does not establish ten-step latent-imagination counterfactual accuracy or that Dreamer originally used named physical coordinates."
+  },
+  "validation_gate": "End-to-end small-data extraction, ridge fitting and interventions on all four tasks, plus a frozen-checkpoint CPU check",
+  "output_root": "results/dreamer_latent_probes"
+}

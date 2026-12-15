@@ -170,6 +170,9 @@ def make_model(arch, dev, train=True, lora_scope="all", nf=2, repo=QWEN):
         return VLM(dev, train=train, lora_scope=lora_scope, nf=nf, repo=repo)
     if arch == "dino":
         return DINO(dev, nf=nf, train=train)
+    if arch == "resnet":
+        from resnet_reader import ResNetReader
+        return ResNetReader(dev,len(L.STATE_NAMES),nf=nf,train=train)
     return CNN(dev, nf=nf)
 
 
@@ -278,7 +281,7 @@ def main(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--arch", default="vlm", choices=["vlm", "cnn", "dino"])
+    p.add_argument("--arch", default="vlm", choices=["vlm", "cnn", "dino", "resnet"])
     p.add_argument("--data", default="data/lunar/train")
     p.add_argument("--val_rc", default=None)
     p.add_argument("--n_val_eps", type=int, default=30)
