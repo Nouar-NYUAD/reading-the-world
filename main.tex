@@ -12,6 +12,7 @@
 \makeatletter\@anonymousfalse\makeatother
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{float}
 \usepackage{hyperref}
 \usepackage{url}
 \usepackage{microtype}
@@ -205,15 +206,18 @@ Full task results are in Tables~\ref{tab:full_obst}, \ref{tab:full_lunar}, \ref{
 \ref{tab:full_bic}, image perturbations in
 Table~\ref{tab:perturb}, and compute requirements in Table~\ref{tab:compute}.
 
+\FloatBarrier
 \section{Results}\label{sec:results}
-\begin{figure}[!tbp]\centering
+\subsection{The read state against pixel latents and a CNN reader}
+Figure~\ref{fig:main} and Table~\ref{tab:main} compare the systems.
+\begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{figures/main_results.pdf}
 \caption{Mean over three training seeds ($\pm$ sd over seeds, thin bars) on the test seeds; filled: training colours,
 open: unseen colours; dashed: the planner on the simulator state. Blue and orange: ours. Baselines: World Models VAE~\citep{ha2018worldmodels} and
 DreamerV3~\citep{hafner2023dreamerv3}; full numbers in Table~\ref{tab:main}.}
 \label{fig:main}
 \end{figure}
-\begin{table}[!tbp]\centering\small\setlength{\tabcolsep}{3pt}
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{3pt}
 \caption{Main results on the held-out test seeds (train / unseen: training / unseen colours): mean
 $\pm$ sd over three training seeds. LunarLander: share
 of episodes that land; Reacher: share that end with the fingertip within 2\,cm of the target. VLM reader:
@@ -224,8 +228,7 @@ Baselines: World Models VAE~\citep{ha2018worldmodels}, DreamerV3~\citep{hafner20
 \resizebox{\linewidth}{!}{\input{tables/main.tex}}
 \end{table}
 
-\subsection{The read state against pixel latents and a CNN reader}
-Figure~\ref{fig:main} and Table~\ref{tab:main} compare the systems. The World Models baselines fail on the three tasks
+The World Models baselines fail on the three tasks
 that depend on a small object (we did not test whether object size is the cause): they never land the lander (\LunarVae\% and \LunarVaedr\%), almost never bring the
 Reacher fingertip to the target, and do not catch the ball (return \BicVae\ and \BicVaedr\ on Ball-in-Cup); on
 CarRacing, where the road fills the image, the VAE drives (\ObstVae) but fails in unseen colours (\ObstVaeRc) unless it
