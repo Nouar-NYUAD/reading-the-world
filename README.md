@@ -24,8 +24,8 @@ track with obstacles, in the training colours (left) and in colours never seen i
 
 <p align="center"><img src="docs/media/pipeline.png" width="760" alt="pipeline"></p>
 
-World models that learn from pixels usually predict in the latent space of an encoder trained on the target task. That
-latent has no fixed meaning: one cannot read a variable, set it, or ask what would happen if it were different.
+World models that learn from pixels usually predict in the latent space of an encoder trained on the target task.
+Those coordinates have no prescribed physical meanings, making named physical interventions harder to specify.
 
 We fine-tune a large **pretrained vision model** (Qwen3-VL-2B, Gemma 4 E2B or DINOv2-base, each with LoRA and a
 regression head) to **read an interpretable state** from the camera frames: positions, velocities, the road ahead, the
@@ -70,7 +70,7 @@ Reader backbones, same recipe (CarRacing: DAgger student; the others: planner; f
 
 | | CarRacing return | LunarLander landed % | Reacher on target % | Ball-in-Cup return |
 |---|:---:|:---:|:---:|:---:|
-| Qwen3-VL-2B | 572 / 580 | 32 / 22 | 43 / 30 | 704 / 632 |
+| Qwen3-VL-2B | 572 / 580 | 29 / 20 | 43 / 30 | 704 / 632 |
 | Gemma 4 E2B | 597 / 611 | 53 / 39 | 56 / 43 | 781 / 722 |
 | DINOv2-base | 631 / 625 | 26 / 22 | 58 / 39 | 629 / 555 |
 | DINOv2-base, pretrained, frozen (only the head trained) | 279 / 249 | 0 / 0 | 6 / 1 | 411 / 226 |
@@ -81,7 +81,7 @@ Reader backbones, same recipe (CarRacing: DAgger student; the others: planner; f
 
 What we find:
 
-- Every pretrained reader fine-tuned with LoRA beats our CNN reader trained from scratch on every task, and the
+- Under the shared controller settings, every pretrained reader fine-tuned with LoRA has higher mean performance than our CNN on every task, and the
   vision-only DINOv2 is about as good as the VLMs, so a language model is not required. The same DINOv2-base
   architecture trained from random weights under the same schedule reads the state far less accurately (mean R² −0.09
   to 0.47 against 0.85 to 0.96 pretrained) and fails in control on every task. With its learning rate tuned on
@@ -89,9 +89,9 @@ What we find:
   (579 vs 631) but not in unseen colours (345 vs 625), and it still fails on the other three tasks. Training all weights
   of the pretrained DINOv2 the same way (no LoRA) is worse than LoRA on three tasks. The frozen pretrained DINOv2 with
   only the head trained reads every task less accurately than with LoRA or our CNN in the training colours (mean R²
-  0.25 to 0.74) and is worse than LoRA in control on every task. With our data and budget, pretraining is needed on LunarLander, Reacher and
-  Ball-in-Cup and for colour robustness on CarRacing, and so is adapting the encoder; this does not show that training
-  from scratch cannot work. Gemma's batch 8 gives it 4x the updates on the three smaller tasks.
+  0.25 to 0.74) and is worse than LoRA in control on every task. In these tested DINOv2 configurations, pretraining and
+  encoder adaptation improve control on three tasks and colour robustness on CarRacing; broader training from scratch
+  remains untested. Gemma's batch 8 gives it 4x the updates on the three smaller tasks.
 - The World Models VAE baseline fails on the three tasks that depend on a few-pixel object.
 - DreamerV3 is stronger in the training colours on three tasks and on par on Ball-in-Cup. In unseen colours it collapses
   unless it gets colour augmentation. With recolouring it exceeds all three Qwen-based controllers on three tasks;
@@ -122,7 +122,7 @@ python -m pip install -r requirements-reproduce.txt
 python code/build_paper.py --archive reading-the-world-results.tar.gz --compile
 ```
 
-Compilation requires [Tectonic](https://tectonic-typesetting.github.io/). Omit `--compile` to rebuild the 13 tables,
+Compilation requires [Tectonic](https://tectonic-typesetting.github.io/). Omit `--compile` to rebuild the 14 tables,
 four figure PDFs and numerical macros. Add `--check` to compare all generated TeX files against the canonical paper.
 The archive is read in memory, avoiding thousands of small-file writes on Windows. Ordinary unpacked use
 (`tar xzf reading-the-world-results.tar.gz`, then `python code/paper_v4.py`) also works.
@@ -205,3 +205,7 @@ in this manuscript or in results-v5. See `docs/revision-jobs.json` for the submi
 
 The reproduction `--check` mode compares all generated TeX byte for byte and checks both aggregate JSON files
 with a 1e-9 absolute / 1e-12 relative floating-point tolerance for cross-platform roundoff.
+
+The repeat audit on 15 December checked 44 references and 79 citation-key uses, regenerated all 14 tables and four
+figure components, and independently recomputed 285 control aggregates. The main paper remains nine pages; Figure 2
+and Table 1 follow the Results heading. See `docs/research-audit.json` for the checks and their limits.

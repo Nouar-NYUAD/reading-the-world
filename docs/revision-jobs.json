@@ -8,8 +8,8 @@
     "validation-reacher": "19897948",
     "validation-bic": "19897949"
   },
-  "status": "2-D CPU collection/head checks completed; all-task GPU smoke, full paired DAgger runs, validation and independent replay are pending. No pending outcome enters the manuscript.",
-  "scheduler_estimate": "Longer GPU jobs: 2026-12-17 12:12 +04; estimate may change.",
+  "status": "All-task GPU functional smoke completed successfully; full paired DAgger runs, validation and independent Lunar replay remain queued. No pending outcome enters the manuscript.",
+  "scheduler_estimate": "Pending scientific jobs are priority-limited; start times are not guaranteed.",
   "ablation": {
     "source": "/scratch/naa9497/carracing/revisions/20261215-ablation-v2",
     "superseded_pending_smokes": [
@@ -40,12 +40,27 @@
       "obst",
       "lunar"
     ],
-    "cpu_3d_rendering": "Unavailable EGL on CPU node; deferred to GPU smoke.",
-    "full_jobs_still_depend_on_gpu_smoke": true
+    "cpu_3d_rendering": "CPU-only EGL unavailable; all 3-D integration checks subsequently passed on GPU.",
+    "full_jobs_still_depend_on_gpu_smoke": false,
+    "gpu_smoke_state": "COMPLETED",
+    "gpu_smoke_exit_code": "0:0",
+    "gpu_functional_checks": [
+      "obst",
+      "lunar",
+      "reacher",
+      "bic"
+    ]
   },
   "live_status_snapshot": {
-    "checked_at": "2026-12-15T21:11:58.271665+04:00",
-    "accounting": "19897945|rtw_replay_ll|PENDING|00:00:00|0:0\n19897946|rtw_val_obst|PENDING|00:00:00|0:0\n19897947|rtw_val_lunar|PENDING|00:00:00|0:0\n19897948|rtw_val_reacher|PENDING|00:00:00|0:0\n19897949|rtw_val_bic|PENDING|00:00:00|0:0\n19897993|rtw_ab_cpu_smoke|FAILED|00:04:28|1:0\n19897994|rtw_ab_smoke|PENDING|00:00:00|0:0\n19897995|rtw_ab_obst|PENDING|00:00:00|0:0\n19897996|rtw_ab_lunar|PENDING|00:00:00|0:0\n19897998|rtw_ab_reacher|PENDING|00:00:00|0:0\n19897999|rtw_ab_bic|PENDING|00:00:00|0:0\n19898020|rtw_ab_cpu_guard|COMPLETED|00:00:04|0:0\n19898025|rtw_sum_selection|PENDING|00:00:00|0:0\n19898026|rtw_sum_bottleneck|PENDING|00:00:00|0:0\n19898027|rtw_sum_replay|PENDING|00:00:00|0:0\n",
-    "gpu_queue": "19898027,rtw_sum_replay,PENDING,(Dependency)\n19898026,rtw_sum_bottleneck,PENDING,(Dependency)\n19898025,rtw_sum_selection,PENDING,(Dependency)\n19897949,rtw_val_bic,PENDING,(Priority)\n19897948,rtw_val_reacher,PENDING,(Priority)\n19897947,rtw_val_lunar,PENDING,(Priority)\n19897946,rtw_val_obst,PENDING,(Priority)\n19897945,rtw_replay_ll,PENDING,(Priority)\n19897999,rtw_ab_bic,PENDING,(Dependency)\n19897998,rtw_ab_reacher,PENDING,(Dependency)\n19897996,rtw_ab_lunar,PENDING,(Dependency)\n19897995,rtw_ab_obst,PENDING,(Dependency)\n19897994,rtw_ab_smoke,PENDING,(Priority)\n"
+    "checked_at": "2026-12-15T22:15:52.843814+04:00",
+    "accounting": "19897945|rtw_replay_ll|PENDING|00:00:00|0:0\n19897946|rtw_val_obst|PENDING|00:00:00|0:0\n19897947|rtw_val_lunar|PENDING|00:00:00|0:0\n19897948|rtw_val_reacher|PENDING|00:00:00|0:0\n19897949|rtw_val_bic|PENDING|00:00:00|0:0\n19897994|rtw_ab_smoke|COMPLETED|00:03:17|0:0\n19897995|rtw_ab_obst|PENDING|00:00:00|0:0\n19897996|rtw_ab_lunar|PENDING|00:00:00|0:0\n19897998|rtw_ab_reacher|PENDING|00:00:00|0:0\n19897999|rtw_ab_bic|PENDING|00:00:00|0:0\n19898020|rtw_ab_cpu_guard|COMPLETED|00:00:04|0:0\n19898025|rtw_sum_selection|PENDING|00:00:00|0:0\n19898026|rtw_sum_bottleneck|PENDING|00:00:00|0:0\n19898027|rtw_sum_replay|PENDING|00:00:00|0:0\n19898245|rtw_resnet_smoke|COMPLETED|00:00:22|0:0\n",
+    "gpu_queue": "19898027,rtw_sum_replay,PENDING,(Dependency)\n19898026,rtw_sum_bottleneck,PENDING,(Dependency)\n19898025,rtw_sum_selection,PENDING,(Dependency)\n19897945,rtw_replay_ll,PENDING,(Priority)\n19897946,rtw_val_obst,PENDING,(Priority)\n19897947,rtw_val_lunar,PENDING,(Priority)\n19897948,rtw_val_reacher,PENDING,(Priority)\n19897949,rtw_val_bic,PENDING,(Priority)\n19897995,rtw_ab_obst,PENDING,(Priority)\n19897996,rtw_ab_lunar,PENDING,(Priority)\n19897998,rtw_ab_reacher,PENDING,(Priority)\n19897999,rtw_ab_bic,PENDING,(Priority)\n"
+  },
+  "approved_additional_controls": {
+    "resnet18_cpu_smoke_job": "19898245",
+    "resnet18_cpu_smoke_state": "COMPLETED",
+    "full_resnet18_controls": "in preparation; no full training jobs submitted yet",
+    "frozen_dreamer_latent_probes": "in preparation; no probe jobs submitted yet",
+    "new_rl_training_seeds_requested": false
   }
 }

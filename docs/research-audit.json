@@ -1,12 +1,12 @@
 {
   "date": "2026-12-15",
   "title": "Reading the World: Pretrained Vision Models as Supervised State Readers",
-  "scope": "Revised manuscript, appendix and checklist; 44 cited-source metadata checks, citation support, reproducible reported tables/figures and repository dependencies. Prospective experiments are separately marked pending.",
+  "scope": "Repeat audit of the updated manuscript, appendix and checklist; 44 bibliography/source checks, 79 citation-key uses, regenerated reported tables/figures, independent control-statistic checks and essential-file review. Pending experiments are excluded from reported findings.",
   "base_github_commit": "c855c3300e6581d809857eaab0f3a89d8dc3639c",
   "base_overleaf_commit": "d16dc82",
   "source_checks": {
     "references": 44,
-    "citation_key_occurrences": 77,
+    "citation_key_occurrences": 79,
     "missing_citations": [],
     "unused_references": [],
     "missing_crossrefs": [],
@@ -47,7 +47,10 @@
         "before": "17",
         "after": "13"
       }
-    }
+    },
+    "all_44_metadata_records_resolve": true,
+    "all_44_bibliography_entries_have_link": true,
+    "introduction_contributions_explicit": true
   },
   "citation_claim_audit": [
     {
@@ -57,56 +60,65 @@
       "claim_matching_judgment": "VAE compression, learned latent dynamics, compact controller, and learning in imagination. Our VAE+MLP+CEM is an adaptation, not an exact reproduction of its recurrent controller.",
       "occurrences": [
         {
-          "line": 69,
+          "line": 70,
           "command": "\\citep{ha2018worldmodels,hafner2019planet,hafner2023dreamerv3}"
         },
         {
-          "line": 71,
+          "line": 72,
           "command": "\\citep{ha2018worldmodels,hafner2020dreamer}"
         },
         {
-          "line": 103,
+          "line": 104,
           "command": "\\citep{ha2018worldmodels}"
         },
         {
-          "line": 212,
+          "line": 216,
           "command": "\\citep{ha2018worldmodels}"
         },
         {
-          "line": 222,
+          "line": 226,
           "command": "\\citep{ha2018worldmodels}"
         },
         {
-          "line": 313,
+          "line": 316,
           "command": "\\citep{ha2018worldmodels}"
         },
         {
-          "line": 427,
+          "line": 430,
           "command": "\\citep{ha2018worldmodels}"
         },
         {
-          "line": 432,
+          "line": 435,
           "command": "\\citep{ha2018worldmodels}"
         },
         {
-          "line": 439,
+          "line": 442,
           "command": "\\citep{ha2018worldmodels}"
         },
         {
-          "line": 444,
+          "line": 447,
           "command": "\\citep{ha2018worldmodels}"
         },
         {
-          "line": 491,
+          "line": 494,
           "command": "\\citep{ha2018worldmodels}"
         },
         {
-          "line": 561,
+          "line": 564,
           "command": "\\citep{ha2018worldmodels}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.1803.10122",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "ha2018worldmodels",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.1803.10122",
+        "pages": 21,
+        "url": "https://arxiv.org/pdf/1803.10122",
+        "format": "pdf",
+        "characters": 83756,
+        "sha256": "b0c1e30aab53efd28ddf61d661f680150918d4d03b77bae62bc52d62dbd76cce"
+      }
     },
     {
       "key": "hafner2019planet",
@@ -115,16 +127,25 @@
       "claim_matching_judgment": "Learned stochastic/deterministic latent dynamics and online action selection by cross-entropy planning.",
       "occurrences": [
         {
-          "line": 69,
+          "line": 70,
           "command": "\\citep{ha2018worldmodels,hafner2019planet,hafner2023dreamerv3}"
         },
         {
-          "line": 104,
+          "line": 105,
           "command": "\\citep{hafner2019planet}"
         }
       ],
       "metadata_url": "https://proceedings.mlr.press/v97/hafner19a.html",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "hafner2019planet",
+        "bibliographic_url": "https://proceedings.mlr.press/v97/hafner19a.html",
+        "url": "https://proceedings.mlr.press/v97/hafner19a/hafner19a.pdf",
+        "format": "pdf",
+        "characters": 44728,
+        "sha256": "1c3aee51ab99649e970815a7f8bccae8c7711addbfc8d50c4853a0d2e742f26a",
+        "pages": 11
+      }
     },
     {
       "key": "hafner2020dreamer",
@@ -133,20 +154,29 @@
       "claim_matching_judgment": "Learning behavior by differentiating imagined trajectories and learned state values. Supports imagination actor motivation, not a claim of reproducing Dreamer.",
       "occurrences": [
         {
-          "line": 71,
+          "line": 72,
           "command": "\\citep{ha2018worldmodels,hafner2020dreamer}"
         },
         {
-          "line": 105,
+          "line": 106,
           "command": "\\citep{hafner2020dreamer,hafner2023dreamerv3}"
         },
         {
-          "line": 184,
+          "line": 185,
           "command": "\\citep{hafner2020dreamer}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.1912.01603",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "hafner2020dreamer",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.1912.01603",
+        "pages": 20,
+        "url": "https://arxiv.org/pdf/1912.01603",
+        "format": "pdf",
+        "characters": 58992,
+        "sha256": "318891d59ba0065f57eb0e735735700e5eb528f53bf08b81c773437385586c64"
+      }
     },
     {
       "key": "hafner2023dreamerv3",
@@ -155,52 +185,61 @@
       "claim_matching_judgment": "DreamerV3 learns environment dynamics and behavior by imagination from reward and observations. Published Nature title/year verified; arXiv predecessor has an earlier title.",
       "occurrences": [
         {
-          "line": 69,
+          "line": 70,
           "command": "\\citep{ha2018worldmodels,hafner2019planet,hafner2023dreamerv3}"
         },
         {
-          "line": 105,
+          "line": 106,
           "command": "\\citep{hafner2020dreamer,hafner2023dreamerv3}"
         },
         {
-          "line": 187,
+          "line": 188,
           "command": "\\citep{hafner2023dreamerv3}"
         },
         {
-          "line": 213,
+          "line": 217,
           "command": "\\citep{hafner2023dreamerv3}"
         },
         {
-          "line": 222,
+          "line": 226,
           "command": "\\citep{hafner2023dreamerv3}"
         },
         {
-          "line": 373,
+          "line": 376,
           "command": "\\citep{hafner2023dreamerv3}"
         },
         {
-          "line": 427,
+          "line": 430,
           "command": "\\citep{hafner2023dreamerv3}"
         },
         {
-          "line": 433,
+          "line": 436,
           "command": "\\citep{hafner2023dreamerv3}"
         },
         {
-          "line": 439,
+          "line": 442,
           "command": "\\citep{hafner2023dreamerv3}"
         },
         {
-          "line": 445,
+          "line": 448,
           "command": "\\citep{hafner2023dreamerv3}"
         },
         {
-          "line": 491,
+          "line": 494,
           "command": "\\citep{hafner2023dreamerv3}"
         }
       ],
       "metadata_url": "https://api.crossref.org/works/10.1038/s41586-025-08744-2",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "hafner2023dreamerv3",
+        "bibliographic_url": "https://doi.org/10.1038/s41586-025-08744-2",
+        "pages": 40,
+        "url": "https://arxiv.org/pdf/2301.04104",
+        "format": "pdf",
+        "characters": 84660,
+        "sha256": "d0385798e8bada8e81b915c1743be81d9ce8776f12ed937e09351995e099ce37"
+      }
     },
     {
       "key": "chua2018pets",
@@ -209,12 +248,21 @@
       "claim_matching_judgment": "Probabilistic dynamics ensembles and trajectory sampling enable model-based planning on low-dimensional states.",
       "occurrences": [
         {
-          "line": 132,
+          "line": 133,
           "command": "\\citep{chua2018pets}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.1805.12114",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "chua2018pets",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.1805.12114",
+        "pages": 17,
+        "url": "https://arxiv.org/pdf/1805.12114",
+        "format": "pdf",
+        "characters": 61175,
+        "sha256": "7dbf3c65ece763384258a60f5f4b26d7b849ad80765ed77435c4861f9583219c"
+      }
     },
     {
       "key": "zhou2024dinowm",
@@ -223,12 +271,21 @@
       "claim_matching_judgment": "Models offline dynamics in pretrained DINOv2 spatial patch features, then optimizes action sequences for goal features. Does not directly use named physical state as dynamics input.",
       "occurrences": [
         {
-          "line": 117,
+          "line": 118,
           "command": "\\citep{zhou2024dinowm}"
         }
       ],
       "metadata_url": "https://proceedings.mlr.press/v267/zhou25t.html",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "zhou2024dinowm",
+        "bibliographic_url": "https://proceedings.mlr.press/v267/zhou25t.html",
+        "pages": 21,
+        "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/zhou25t/zhou25t.pdf",
+        "format": "pdf",
+        "characters": 68944,
+        "sha256": "f054a2c03888aa9a50b7747fb99a168f2979cb7fa216b075011b089d45b628db"
+      }
     },
     {
       "key": "pan2025worldmodel",
@@ -237,12 +294,21 @@
       "claim_matching_judgment": "Action-conditioned long-horizon simulation using stateful latent representations, an LLM/diffusion mixed backbone and reconstruction. Kept description of video/latent modeling scoped to the source.",
       "occurrences": [
         {
-          "line": 105,
+          "line": 106,
           "command": "\\citep{pan2025worldmodel}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2511.09057",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "pan2025worldmodel",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.2511.09057",
+        "pages": 41,
+        "url": "https://arxiv.org/pdf/2511.09057",
+        "format": "pdf",
+        "characters": 127759,
+        "sha256": "b62acf25c3217d5f4470beb456e874198f08106cd88114ba3b619fff54312e5a"
+      }
     },
     {
       "key": "schneider2024surprising",
@@ -251,12 +317,21 @@
       "claim_matching_judgment": "Benchmarks frozen pretrained representations in DreamerV3/TD-MPC2; reports no general improvement in efficiency/generalization in the tested settings. Not a universal impossibility statement.",
       "occurrences": [
         {
-          "line": 116,
+          "line": 117,
           "command": "\\citep{schneider2024surprising}"
         }
       ],
       "metadata_url": "https://api.crossref.org/works/10.52202/079017-1036",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "schneider2024surprising",
+        "bibliographic_url": "https://doi.org/10.52202/079017-1036",
+        "url": "https://arxiv.org/pdf/2411.10175",
+        "format": "pdf",
+        "characters": 81540,
+        "sha256": "59349f4e972a8f72429a9196bc2014fbb0097df9c119f4d7452ab87a1ce69b3b",
+        "pages": 25
+      }
     },
     {
       "key": "pvr2025generalize",
@@ -265,12 +340,21 @@
       "claim_matching_judgment": "Replaces DreamerV3 vision CNN with CLIP or DINOv2; evaluates frozen, partial and full tuning and visual domain shifts. Prior CLIP-vs-DINO comparison acknowledged.",
       "occurrences": [
         {
-          "line": 119,
+          "line": 120,
           "command": "\\citet{pvr2025generalize}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2509.12531",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "pvr2025generalize",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.2509.12531",
+        "pages": 8,
+        "url": "https://arxiv.org/pdf/2509.12531",
+        "format": "pdf",
+        "characters": 44363,
+        "sha256": "30e03f77292fdc61ccd653ad4c4bb7650722ed7750376f5c6cb5dfed5a7f67a0"
+      }
     },
     {
       "key": "tobin2017domain",
@@ -279,16 +363,25 @@
       "claim_matching_judgment": "Randomized simulated rendering for transfer. Supports augmentation motivation; our recolouring scheme is our implementation.",
       "occurrences": [
         {
-          "line": 137,
+          "line": 138,
           "command": "\\citep{tobin2017domain}"
         },
         {
-          "line": 194,
+          "line": 195,
           "command": "\\citep{tobin2017domain}"
         }
       ],
       "metadata_url": "https://api.crossref.org/works/10.1109/IROS.2017.8202133",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "tobin2017domain",
+        "bibliographic_url": "https://doi.org/10.1109/IROS.2017.8202133",
+        "pages": 8,
+        "url": "https://arxiv.org/pdf/1703.06907",
+        "format": "pdf",
+        "characters": 41140,
+        "sha256": "3fc98c5f4cea050686d45858e647e1b704492121fdae80f8fcd5d560c107f11f"
+      }
     },
     {
       "key": "kim2024openvla",
@@ -297,12 +390,21 @@
       "claim_matching_judgment": "VLM-based robot action policy, pretrained visual features, fine-tuning and LoRA. Corrected author list to the published proceedings: removed Grace Lam and restored remaining listed authors.",
       "occurrences": [
         {
-          "line": 125,
+          "line": 126,
           "command": "\\citep{kim2024openvla}"
         }
       ],
       "metadata_url": "https://proceedings.mlr.press/v270/kim25c.html",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "kim2024openvla",
+        "bibliographic_url": "https://proceedings.mlr.press/v270/kim25c.html",
+        "pages": 35,
+        "url": "https://raw.githubusercontent.com/mlresearch/v270/main/assets/kim25c/kim25c.pdf",
+        "format": "pdf",
+        "characters": 124071,
+        "sha256": "312adce96455c80da723f85bfe25c9bae7ccfbeb9daf739e05671eb7a303affa"
+      }
     },
     {
       "key": "long2024vlmmpc",
@@ -311,12 +413,21 @@
       "claim_matching_judgment": "VLM generates desired-speed/headway control parameters for a lower-level MPC. Journal metadata differs from earlier arXiv title/author list; cite journal version.",
       "occurrences": [
         {
-          "line": 126,
+          "line": 127,
           "command": "\\citep{long2024vlmmpc}"
         }
       ],
       "metadata_url": "https://api.crossref.org/works/10.1016/j.trc.2025.105487",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "long2024vlmmpc",
+        "bibliographic_url": "https://doi.org/10.1016/j.trc.2025.105487",
+        "pages": 23,
+        "url": "https://arxiv.org/pdf/2408.04821",
+        "format": "pdf",
+        "characters": 63684,
+        "sha256": "c4451480c354a697578f77ec3defacbaa026173f0c9fda9c15adfc20ae1f10f6"
+      }
     },
     {
       "key": "blipfuseppo2025",
@@ -325,12 +436,21 @@
       "claim_matching_judgment": "Semantic VLM embeddings fused with geometric, LiDAR and control feedback in a PPO observation space. Does not output named state for a learned dynamics model.",
       "occurrences": [
         {
-          "line": 127,
+          "line": 128,
           "command": "\\citep{blipfuseppo2025}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2510.22370",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "blipfuseppo2025",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.2510.22370",
+        "pages": 10,
+        "url": "https://arxiv.org/pdf/2510.22370",
+        "format": "pdf",
+        "characters": 48334,
+        "sha256": "5ed7bb79cefffc34e12a2000ff05bde35d9a27d00341e19ba6867cc7812669b6"
+      }
     },
     {
       "key": "pixels2predicates2025",
@@ -339,12 +459,21 @@
       "claim_matching_judgment": "VLM proposes/evaluates visual symbolic predicates and constructs a symbolic world state for planning. Distinction from continuous physical state is supported.",
       "occurrences": [
         {
-          "line": 127,
+          "line": 128,
           "command": "\\citep{pixels2predicates2025}"
         }
       ],
       "metadata_url": "https://api.crossref.org/works/10.1109/LRA.2026.3662533",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "pixels2predicates2025",
+        "bibliographic_url": "https://doi.org/10.1109/LRA.2026.3662533",
+        "pages": 37,
+        "url": "https://arxiv.org/pdf/2501.00296",
+        "format": "pdf",
+        "characters": 117675,
+        "sha256": "cf6b03f0562e7cae9a751e62724ecf9597b8ddf8a755bb46877f40aa915274dc"
+      }
     },
     {
       "key": "tang2024kalie",
@@ -353,12 +482,25 @@
       "claim_matching_judgment": "Predicts point-based affordances/keypoints with LoRA; compares regression on final-token hidden state and natural-language coordinate output. Acknowledged as closely related VLM regression.",
       "occurrences": [
         {
-          "line": 128,
+          "line": 129,
+          "command": "\\citep{tang2024kalie}"
+        },
+        {
+          "line": 157,
           "command": "\\citep{tang2024kalie}"
         }
       ],
       "metadata_url": "https://api.crossref.org/works/10.1109/ICRA55743.2025.11128156",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "tang2024kalie",
+        "bibliographic_url": "https://doi.org/10.1109/ICRA55743.2025.11128156",
+        "pages": 8,
+        "url": "https://arxiv.org/pdf/2409.14066",
+        "format": "pdf",
+        "characters": 43017,
+        "sha256": "ee9fe1f320e01fda2d9220800eb23762efe46676bba68abe75b7eece2009cfa3"
+      }
     },
     {
       "key": "aldahoul2025vehiclepaligemma",
@@ -367,12 +509,20 @@
       "claim_matching_judgment": "Fine-tuned PaliGemma for vehicle plate recognition. Relevant only as prior specialized visual reading; no claim that it performs physical-state dynamics/control.",
       "occurrences": [
         {
-          "line": 80,
+          "line": 81,
           "command": "\\citep{aldahoul2025vehiclepaligemma}"
         }
       ],
       "metadata_url": "https://api.crossref.org/works/10.1038/s41598-025-10774-9",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "aldahoul2025vehiclepaligemma",
+        "bibliographic_url": "https://doi.org/10.1038/s41598-025-10774-9",
+        "url": "https://www.nature.com/articles/s41598-025-10774-9?error=cookies_not_supported&code=f55afe9e-ac3a-4a90-b07b-9bebf1151ad1",
+        "format": "html",
+        "characters": 73019,
+        "sha256": "cdb4887c48611b7d6fb65f54cd63ddd9d9d3493a3971629262576fcb278d0321"
+      }
     },
     {
       "key": "aldahoul2026facescan",
@@ -381,12 +531,20 @@
       "claim_matching_judgment": "Four specialized fine-tuned PaliGemma models for facial attribute classification. Introduction now identifies this classification task explicitly.",
       "occurrences": [
         {
-          "line": 81,
+          "line": 82,
           "command": "\\citep{aldahoul2026facescan}"
         }
       ],
       "metadata_url": "https://api.crossref.org/works/10.1038/s41598-026-39584-3",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "aldahoul2026facescan",
+        "bibliographic_url": "https://doi.org/10.1038/s41598-026-39584-3",
+        "url": "https://www.nature.com/articles/s41598-026-39584-3?error=cookies_not_supported&code=f7998a7d-80a9-4de9-ba1b-a71faabb1de3",
+        "format": "html",
+        "characters": 83016,
+        "sha256": "46da28a1b91f88a99a026319f81868003c41a765eb912564083a8a79bbe38217"
+      }
     },
     {
       "key": "yu2020mopo",
@@ -395,16 +553,25 @@
       "claim_matching_judgment": "Dynamics-uncertainty reward penalties for offline model-based RL. Our nearest-neighbor penalty is described as motivated by this work, not attributed as its formula.",
       "occurrences": [
         {
-          "line": 134,
+          "line": 135,
           "command": "\\citep{yu2020mopo,kidambi2020morel}"
         },
         {
-          "line": 178,
+          "line": 179,
           "command": "\\citep{yu2020mopo,kidambi2020morel}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2005.13239",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "yu2020mopo",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.2005.13239",
+        "pages": 19,
+        "url": "https://arxiv.org/pdf/2005.13239",
+        "format": "pdf",
+        "characters": 68497,
+        "sha256": "c9566a8e3d2e5b576cb65cc2ae1684761f5dc0c88017cd646bf74e5b51c0f4f4"
+      }
     },
     {
       "key": "kidambi2020morel",
@@ -413,16 +580,25 @@
       "claim_matching_judgment": "Pessimistic learned MDP limits model exploitation. Distinct from MOPO and our data-distance penalty; related-work wording corrected accordingly.",
       "occurrences": [
         {
-          "line": 134,
+          "line": 135,
           "command": "\\citep{yu2020mopo,kidambi2020morel}"
         },
         {
-          "line": 178,
+          "line": 179,
           "command": "\\citep{yu2020mopo,kidambi2020morel}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2005.05951",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "kidambi2020morel",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.2005.05951",
+        "pages": 25,
+        "url": "https://arxiv.org/pdf/2005.05951",
+        "format": "pdf",
+        "characters": 84571,
+        "sha256": "677bb17c8a7419d1303c68f91098282f76ef539266fc14c7757c8fa6e7eb9ac5"
+      }
     },
     {
       "key": "ross2011dagger",
@@ -431,12 +607,21 @@
       "claim_matching_judgment": "Iterative learner-induced-distribution imitation with expert labels. Supports DAgger teacher/student training description.",
       "occurrences": [
         {
-          "line": 86,
+          "line": 87,
           "command": "\\citep{ross2011dagger}"
         }
       ],
       "metadata_url": "https://proceedings.mlr.press/v15/ross11a.html",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "ross2011dagger",
+        "bibliographic_url": "https://proceedings.mlr.press/v15/ross11a.html",
+        "url": "https://proceedings.mlr.press/v15/ross11a/ross11a.pdf",
+        "format": "pdf",
+        "characters": 42966,
+        "sha256": "17bdd6e049e64f09010b322f9e2d4fb5c744c33ff7ac99b4c4561e39bd9082a7",
+        "pages": 9
+      }
     },
     {
       "key": "chen2020lbc",
@@ -445,12 +630,21 @@
       "claim_matching_judgment": "Privileged-information agent teaches an image-based agent that lacks privileged information at test time.",
       "occurrences": [
         {
-          "line": 135,
+          "line": 136,
           "command": "\\citep{chen2020lbc}"
         }
       ],
       "metadata_url": "https://proceedings.mlr.press/v100/chen20a.html",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "chen2020lbc",
+        "bibliographic_url": "https://proceedings.mlr.press/v100/chen20a.html",
+        "url": "https://proceedings.mlr.press/v100/chen20a/chen20a.pdf",
+        "format": "pdf",
+        "characters": 35350,
+        "sha256": "7389764555e9b56a6b6050b834f802bcb9395cbc4fa82d5e193214e73d8a4733",
+        "pages": 10
+      }
     },
     {
       "key": "klimov2016carracing",
@@ -459,12 +653,20 @@
       "claim_matching_judgment": "Identifies original CarRacing environment and creator. Obstacles/penalties are our modifications and are separately described.",
       "occurrences": [
         {
-          "line": 146,
+          "line": 147,
           "command": "\\citep{klimov2016carracing}"
         }
       ],
       "metadata_url": "https://gymnasium.farama.org/environments/box2d/car_racing/",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "klimov2016carracing",
+        "bibliographic_url": "https://gymnasium.farama.org/environments/box2d/car_racing/",
+        "url": "https://gymnasium.farama.org/environments/box2d/car_racing/",
+        "format": "html",
+        "characters": 5596,
+        "sha256": "e6acbf4cdf21ed1b4791b17b3898d0e8570a146fb4c6ec478a2f81ae8588ae28"
+      }
     },
     {
       "key": "towers2024gymnasium",
@@ -473,12 +675,21 @@
       "claim_matching_judgment": "Credits simulator interface and LunarLander environment. Published proceedings author order/year retained rather than earlier arXiv metadata.",
       "occurrences": [
         {
-          "line": 149,
+          "line": 150,
           "command": "\\citep{towers2024gymnasium}"
         }
       ],
       "metadata_url": "https://api.crossref.org/works/10.52202/085713-4916",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "towers2024gymnasium",
+        "bibliographic_url": "https://doi.org/10.52202/085713-4916",
+        "pages": 14,
+        "url": "https://arxiv.org/pdf/2407.17032",
+        "format": "pdf",
+        "characters": 47908,
+        "sha256": "d07bfd2e45d3de5cf916748ef71f6424a8857297b5bd9549760d3fd9ab9b7f60"
+      }
     },
     {
       "key": "todorov2012mujoco",
@@ -487,12 +698,19 @@
       "claim_matching_judgment": "Credits MuJoCo physics engine used by Reacher. The citation identifies the simulator, not evidence for our numerical results.",
       "occurrences": [
         {
-          "line": 150,
+          "line": 151,
           "command": "\\citep{todorov2012mujoco}"
         }
       ],
       "metadata_url": "https://api.crossref.org/works/10.1109/IROS.2012.6386109",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "todorov2012mujoco",
+        "bibliographic_url": "https://doi.org/10.1109/IROS.2012.6386109",
+        "url": "https://homes.cs.washington.edu/~todorov/papers/TodorovIROS12.pdf",
+        "format": "publisher abstract and author-hosted paper via web",
+        "note": "Author-host URL redirects in direct download; the source abstract and paper were readable through the web index. DOI metadata separately resolves."
+      }
     },
     {
       "key": "qwen3vl2025",
@@ -501,20 +719,29 @@
       "claim_matching_judgment": "Identifies the multimodal backbone family, including 2B/4B/8B dense variants. Our fine-tuning accuracy is empirical evidence of this paper.",
       "occurrences": [
         {
-          "line": 83,
+          "line": 84,
           "command": "\\citep{qwen3vl2025}"
         },
         {
-          "line": 312,
+          "line": 315,
           "command": "\\citep{qwen3vl2025}"
         },
         {
-          "line": 561,
+          "line": 564,
           "command": "\\citep{qwen3vl2025}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2511.21631",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "qwen3vl2025",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.2511.21631",
+        "pages": 42,
+        "url": "https://arxiv.org/pdf/2511.21631",
+        "format": "pdf",
+        "characters": 150008,
+        "sha256": "ee075d08e67de1148d6437c6c1d481f7894183b8793905a2deb5f62664f49380"
+      }
     },
     {
       "key": "hu2022lora",
@@ -523,12 +750,21 @@
       "claim_matching_judgment": "Frozen pretrained weights with trainable low-rank adaptations. Supports attention adapters; does not imply random frozen weights cannot be adapted.",
       "occurrences": [
         {
-          "line": 82,
+          "line": 83,
           "command": "\\citep{hu2022lora}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2106.09685",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "hu2022lora",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.2106.09685",
+        "pages": 26,
+        "url": "https://arxiv.org/pdf/2106.09685",
+        "format": "pdf",
+        "characters": 82719,
+        "sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a"
+      }
     },
     {
       "key": "rubinstein1999cem",
@@ -537,12 +773,21 @@
       "claim_matching_judgment": "Cross-entropy iterative optimization over continuous/combinatorial problems. Supports CEM attribution.",
       "occurrences": [
         {
-          "line": 175,
+          "line": 176,
           "command": "\\citep{rubinstein1999cem}"
         }
       ],
       "metadata_url": "https://api.crossref.org/works/10.1023/A%3A1010091220143",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "rubinstein1999cem",
+        "bibliographic_url": "https://doi.org/10.1023/A:1010091220143",
+        "url": "https://link.springer.com/article/10.1023/A:1010091220143?error=cookies_not_supported&code=7b175eae-ea77-4800-8ed8-ce215bdf599c",
+        "format": "html",
+        "characters": 11672,
+        "sha256": "1c7a612697bee87a8f756c2b3176c94893d562cac6007bc8f243aff3eba5bf47",
+        "note": "Publisher abstract suffices for attribution of the general CEM optimizer; full article access is not required for any numerical claim."
+      }
     },
     {
       "key": "xiao2024florence2",
@@ -551,12 +796,21 @@
       "claim_matching_judgment": "Prompt-driven vision model with detection, grounding and segmentation outputs. Screening performance is our own result, not attributed to this source.",
       "occurrences": [
         {
-          "line": 561,
+          "line": 564,
           "command": "\\citep{xiao2024florence2}"
         }
       ],
       "metadata_url": "https://api.crossref.org/works/10.1109/CVPR52733.2024.00461",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "xiao2024florence2",
+        "bibliographic_url": "https://doi.org/10.1109/CVPR52733.2024.00461",
+        "pages": 35,
+        "url": "https://arxiv.org/pdf/2311.06242",
+        "format": "pdf",
+        "characters": 119447,
+        "sha256": "403d820e5ea7a1d7e2f95d4b2facef3ea37e2a5f12354a8a50164b10a057708a"
+      }
     },
     {
       "key": "tassa2018dmc",
@@ -565,12 +819,21 @@
       "claim_matching_judgment": "MuJoCo-based continuous-control benchmark suite. Supports Ball-in-Cup provenance; our distance shaping is separately disclosed.",
       "occurrences": [
         {
-          "line": 151,
+          "line": 152,
           "command": "\\citep{tassa2018dmc}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.1801.00690",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "tassa2018dmc",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.1801.00690",
+        "pages": 24,
+        "url": "https://arxiv.org/pdf/1801.00690",
+        "format": "pdf",
+        "characters": 49492,
+        "sha256": "cdd89fa0165267b7a248ff694a578bee58df12293cdcafebf6918cb241160377"
+      }
     },
     {
       "key": "gemma4",
@@ -579,16 +842,25 @@
       "claim_matching_judgment": "Identifies native multimodal Gemma 4 family including small models. Does not support any claim of equal training budgets.",
       "occurrences": [
         {
-          "line": 83,
+          "line": 84,
           "command": "\\citep{gemma4}"
         },
         {
-          "line": 312,
+          "line": 315,
           "command": "\\citep{gemma4}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2607.02770",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "gemma4",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.2607.02770",
+        "pages": 17,
+        "url": "https://arxiv.org/pdf/2607.02770",
+        "format": "pdf",
+        "characters": 43993,
+        "sha256": "b20b25f18d76217d0c49c89f9ed1ffe3cf1912cd8ce710e1a325977653c7bfa6"
+      }
     },
     {
       "key": "oquab2024dinov2",
@@ -597,20 +869,33 @@
       "claim_matching_judgment": "Self-supervised vision features; supports vision-only pretrained baseline identification. Language-not-required conclusion comes from our measured results.",
       "occurrences": [
         {
-          "line": 77,
+          "line": 78,
           "command": "\\citep{oquab2024dinov2}"
         },
         {
-          "line": 312,
+          "line": 315,
           "command": "\\citep{oquab2024dinov2}"
         },
         {
-          "line": 336,
+          "line": 339,
+          "command": "\\citep{oquab2024dinov2}"
+        },
+        {
+          "line": 500,
           "command": "\\citep{oquab2024dinov2}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2304.07193",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "oquab2024dinov2",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.2304.07193",
+        "pages": 32,
+        "url": "https://arxiv.org/pdf/2304.07193",
+        "format": "pdf",
+        "characters": 105608,
+        "sha256": "3add205547f3ece5fb1ac7a91720aa9fabf02d9cde29a096643ff022449f3e91"
+      }
     },
     {
       "key": "hansen2022tdmpc",
@@ -619,16 +904,25 @@
       "claim_matching_judgment": "Local trajectory optimization with learned terminal value to estimate long-term return. Supports the terminal-value ablation motivation.",
       "occurrences": [
         {
-          "line": 133,
+          "line": 134,
           "command": "\\citep{hansen2022tdmpc,hansen2024tdmpc2}"
         },
         {
-          "line": 388,
+          "line": 391,
           "command": "\\citep{hansen2022tdmpc}"
         }
       ],
       "metadata_url": "https://proceedings.mlr.press/v162/hansen22a.html",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "hansen2022tdmpc",
+        "bibliographic_url": "https://proceedings.mlr.press/v162/hansen22a.html",
+        "pages": 20,
+        "url": "https://proceedings.mlr.press/v162/hansen22a/hansen22a.pdf",
+        "format": "pdf",
+        "characters": 82323,
+        "sha256": "1027118649680e5ba1bbb93d9a7b95ddf47f3059e6c14809616c0bb7668b2cd6"
+      }
     },
     {
       "key": "sien2026parasitic",
@@ -637,12 +931,21 @@
       "claim_matching_judgment": "Fine-tuned Florence VLM localizes microscopic parasitic eggs. Relevant specialized localization self-citation; no control/world-model result implied.",
       "occurrences": [
         {
-          "line": 81,
+          "line": 82,
           "command": "\\citep{sien2026parasitic}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2602.13712",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "sien2026parasitic",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.2602.13712",
+        "pages": 4,
+        "url": "https://arxiv.org/pdf/2602.13712",
+        "format": "pdf",
+        "characters": 16102,
+        "sha256": "f4d58c871424414612c0270ae9ecc0684f4646f3487ca6df9f670514ce61c97e"
+      }
     },
     {
       "key": "kipf2020cswm",
@@ -651,12 +954,21 @@
       "claim_matching_judgment": "Object-structured embeddings and relational dynamics learned contrastively without direct object-state labels.",
       "occurrences": [
         {
-          "line": 107,
+          "line": 108,
           "command": "\\citep{kipf2020cswm}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.1911.12247",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "kipf2020cswm",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.1911.12247",
+        "pages": 21,
+        "url": "https://arxiv.org/pdf/1911.12247",
+        "format": "pdf",
+        "characters": 71450,
+        "sha256": "6256df479d54b6f4b42b8a8cb9ef45cd6ae1b93751cf07d0a96337ad0b3226c6"
+      }
     },
     {
       "key": "finn2016dsae",
@@ -665,12 +977,21 @@
       "claim_matching_judgment": "Spatial autoencoder learns image feature points for local-model control without physical-state labels. Added published DOI and page range.",
       "occurrences": [
         {
-          "line": 108,
+          "line": 109,
           "command": "\\citep{finn2016dsae}"
         }
       ],
       "metadata_url": "https://api.crossref.org/works/10.1109/ICRA.2016.7487173",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "finn2016dsae",
+        "bibliographic_url": "https://doi.org/10.1109/ICRA.2016.7487173",
+        "pages": 9,
+        "url": "https://arxiv.org/pdf/1509.06113",
+        "format": "pdf",
+        "characters": 55205,
+        "sha256": "ed0e62552dcf1fddf407e0cbe97de75416a5eac1e1cd43b039de910f007e5c02"
+      }
     },
     {
       "key": "jaques2021newtonianvae",
@@ -679,12 +1000,21 @@
       "claim_matching_judgment": "Latent dynamics induces proportional controllability and interpretable goal discovery. Added published DOI and page range.",
       "occurrences": [
         {
-          "line": 109,
+          "line": 110,
           "command": "\\citep{jaques2021newtonianvae}"
         }
       ],
       "metadata_url": "https://api.crossref.org/works/10.1109/CVPR46437.2021.00443",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "jaques2021newtonianvae",
+        "bibliographic_url": "https://doi.org/10.1109/CVPR46437.2021.00443",
+        "pages": 16,
+        "url": "https://arxiv.org/pdf/2006.01959",
+        "format": "pdf",
+        "characters": 49988,
+        "sha256": "dae22dea39fa18a56884c0672e2f973b468250e4dc1cd52dc72fb323f9ba5e09"
+      }
     },
     {
       "key": "peper2025fourprinciples",
@@ -693,12 +1023,21 @@
       "claim_matching_judgment": "Physically interpretable/aligned latent organization with multiple supervision types including physical-state labels. Does not support a claim of wholly unsupervised alignment.",
       "occurrences": [
         {
-          "line": 110,
+          "line": 111,
           "command": "\\citet{peper2025fourprinciples}"
         }
       ],
       "metadata_url": "https://proceedings.mlr.press/v288/peper25a.html",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "peper2025fourprinciples",
+        "bibliographic_url": "https://proceedings.mlr.press/v288/peper25a.html",
+        "pages": 24,
+        "url": "https://raw.githubusercontent.com/mlresearch/v288/main/assets/peper25a/peper25a.pdf",
+        "format": "pdf",
+        "characters": 70778,
+        "sha256": "856ce95408a9db369b4853221570e99edc62acd2ec7a2ec0ac02bf8fc139c4aa"
+      }
     },
     {
       "key": "liu2026alps",
@@ -707,12 +1046,21 @@
       "claim_matching_judgment": "Pretrains patch tokens with language/reconstruction/spatial objectives; frozen tokens are used in downstream world modeling, with supervised state probes for evaluation. Does not feed named regressed variables into the cited downstream dynamics pipeline.",
       "occurrences": [
         {
-          "line": 120,
+          "line": 121,
           "command": "\\citep{liu2026alps}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2610.30120",
-      "metadata_http_status": 200
+      "metadata_http_status": 200,
+      "fresh_source": {
+        "key": "liu2026alps",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.2610.30120",
+        "pages": 35,
+        "url": "https://arxiv.org/pdf/2610.30120",
+        "format": "pdf",
+        "characters": 137405,
+        "sha256": "4cad1deb6eba6bea12a43ce7dfadababd7595dea5422e6fe1613bd237e2ac5ee"
+      }
     },
     {
       "key": "parisi2022pvr",
@@ -723,10 +1071,19 @@
       "metadata_http_status": 200,
       "occurrences": [
         {
-          "line": 116,
+          "line": 117,
           "command": "\\citep{parisi2022pvr}"
         }
-      ]
+      ],
+      "fresh_source": {
+        "key": "parisi2022pvr",
+        "bibliographic_url": "https://proceedings.mlr.press/v162/parisi22a.html",
+        "pages": 13,
+        "url": "https://proceedings.mlr.press/v162/parisi22a/parisi22a.pdf",
+        "format": "pdf",
+        "characters": 53254,
+        "sha256": "1b57e8e7f48f9a369913e6df64648794d2f030d9f8262fa6e4f2e07f89ab239b"
+      }
     },
     {
       "key": "assran2025vjepa2",
@@ -737,10 +1094,19 @@
       "metadata_http_status": 200,
       "occurrences": [
         {
-          "line": 117,
+          "line": 118,
           "command": "\\citep{assran2025vjepa2}"
         }
-      ]
+      ],
+      "fresh_source": {
+        "key": "assran2025vjepa2",
+        "bibliographic_url": "https://doi.org/10.48550/arXiv.2506.09985",
+        "pages": 48,
+        "url": "https://arxiv.org/pdf/2506.09985",
+        "format": "pdf",
+        "characters": 175128,
+        "sha256": "44f0a15189a4eaca3445e4f2fcace4ca8366ecec68479c1d8794706176c492a6"
+      }
     },
     {
       "key": "pinto2018asymmetric",
@@ -751,10 +1117,19 @@
       "metadata_http_status": 200,
       "occurrences": [
         {
-          "line": 135,
+          "line": 136,
           "command": "\\citep{pinto2018asymmetric}"
         }
-      ]
+      ],
+      "fresh_source": {
+        "key": "pinto2018asymmetric",
+        "bibliographic_url": "https://doi.org/10.15607/RSS.2018.XIV.008",
+        "pages": 8,
+        "url": "https://arxiv.org/pdf/1710.06542",
+        "format": "pdf",
+        "characters": 39396,
+        "sha256": "e807f73e6ef36adf219025a5dd5ec292f54a05032cbb86ba7faba39bb6cbed6a"
+      }
     },
     {
       "key": "hansen2021soda",
@@ -765,10 +1140,19 @@
       "metadata_http_status": 200,
       "occurrences": [
         {
-          "line": 138,
+          "line": 139,
           "command": "\\citep{kostrikov2021drq,hansen2021soda}"
         }
-      ]
+      ],
+      "fresh_source": {
+        "key": "hansen2021soda",
+        "bibliographic_url": "https://doi.org/10.1109/ICRA48506.2021.9561103",
+        "pages": 9,
+        "url": "https://arxiv.org/pdf/2011.13389",
+        "format": "pdf",
+        "characters": 46603,
+        "sha256": "f0a40d0e3b5b1eab4a6a07c44aac69485ddeb5b21ca9fb7ed3e1afe5494310ec"
+      }
     },
     {
       "key": "hansen2024tdmpc2",
@@ -779,10 +1163,19 @@
       "metadata_http_status": 200,
       "occurrences": [
         {
-          "line": 133,
+          "line": 134,
           "command": "\\citep{hansen2022tdmpc,hansen2024tdmpc2}"
         }
-      ]
+      ],
+      "fresh_source": {
+        "key": "hansen2024tdmpc2",
+        "bibliographic_url": "https://openreview.net/forum?id=Oxh5CstDJU",
+        "url": "https://arxiv.org/pdf/2310.16828",
+        "format": "pdf",
+        "characters": 90392,
+        "pages": 31,
+        "sha256": "99832c555b66665ad1e26cd48e75ea9dda4f3750175b993e7ed5b8dfe399b9e0"
+      }
     },
     {
       "key": "kostrikov2021drq",
@@ -793,10 +1186,19 @@
       "metadata_http_status": 200,
       "occurrences": [
         {
-          "line": 138,
+          "line": 139,
           "command": "\\citep{kostrikov2021drq,hansen2021soda}"
         }
-      ]
+      ],
+      "fresh_source": {
+        "key": "kostrikov2021drq",
+        "bibliographic_url": "https://openreview.net/forum?id=GY6-6sTvGaf",
+        "url": "https://arxiv.org/pdf/2004.13649",
+        "format": "pdf",
+        "characters": 71498,
+        "pages": 22,
+        "sha256": "5860ea8ff5584b78010d55952caa9ab7e5c8d71b2e3a336b7288406098fccef4"
+      }
     }
   ],
   "self_citations": {
@@ -808,14 +1210,38 @@
     "additional_search": "Searched author publications in visual regression, reinforcement learning and VLMs. Did not add general RL/sorting papers solely for authorship. A 2019 deep-regression candidate was metadata-verified but its full text was unavailable; not added."
   },
   "regeneration": {
-    "main_result_files": 17112,
-    "release_files": 17162,
-    "generated_tables": 13,
+    "release": "results-v5",
+    "released_input_files": 19186,
+    "generated_tables": 14,
     "figure_pdf_components": 4,
-    "numerical_macros_unchanged_for_original_performance_results": true,
-    "floating_point_comparison_tolerance": 1e-09,
-    "comparison_scope": "All generated table cells and numeric macros at printed precision, plus the full aggregate numeric tree.",
-    "training_repeated": false
+    "numeric_macro_files": 1,
+    "numeric_macros_defined": 1276,
+    "numeric_macros_used_in_manuscript": 158,
+    "all_reported_tex_outputs_byte_identical_on_fresh_regeneration": true,
+    "independently_recomputed_control_aggregates": 285,
+    "all_control_aggregates_have_three_training_seeds": true,
+    "per_seed_test_episodes": "20 for CarRacing; 30 for the three games",
+    "printed_means_and_population_sds_exact": true,
+    "floating_point_comparison_tolerance": {
+      "absolute": 1e-09,
+      "relative": 1e-12
+    },
+    "training_repeated": false,
+    "verification_limits": [
+      "Tables are regenerated from released per-episode outputs, saved metrics, screening scores/features, image inputs and accounting records.",
+      "This audit does not rerun original GPU training, trained-reader inference, or frozen-model generation timing. Full training trajectories and model checkpoints are not shipped in the public release; this is disclosed in the manuscript.",
+      "Source data can establish internal numerical consistency, not guarantee that every original experiment is error-free."
+    ],
+    "additional_independent_checks": {
+      "per_variable_seed_R2_values_checked": 1728,
+      "reader_mean_macros_checked": 64,
+      "all_reader_R2_values_and_means_match_raw_metrics": true,
+      "compute_allocations_independently_summed": 1512,
+      "compute_total_macros_exact": true,
+      "scope": "Recomputes aggregation of saved reader metrics; it does not rerun neural-network inference.",
+      "reader_seed_colour_cases_checked": 192,
+      "unique_reader_metric_files_checked": 96
+    }
   },
   "corrected_findings": [
     "Published OpenVLA author list corrected",
@@ -824,7 +1250,7 @@
     "All proposed-method variants identified with (Ours)",
     "Screening direct numeric predictions: maximum 30 distinct state vectors among 500 frames, not the previous 28",
     "Compute table regenerated from actual allocations, including mixed CPU/GPU CarRacing VAE jobs",
-    "Frozen compute snapshot totals round to 608 GPU-hours and 9,388 CPU core-hours",
+    "Frozen compute snapshot totals round to 638 GPU-hours and 9,754 CPU core-hours",
     "Ball-in-Cup state description specifies relative ball velocity",
     "Removed generic latency range that mixed inference measurement regimes"
   ],
@@ -1414,6 +1840,16 @@
         "path": "docs/media/rc.gif",
         "reason": "Unreferenced demonstration; README uses the CarRacing demonstration only.",
         "sha256": "834936db7b1d8ef0dc350d685f4fd08cc5689d697c5d306f9d20580e7be7af2a"
+      },
+      {
+        "path": "jobs/tasks_tune_cost_part00",
+        "sha256": "3741c41094842f0d42d0ca6742b98e6f96e1f4b1484a664b661c1425c779c7d8",
+        "reason": "Redundant consecutive partition of retained jobs/tasks_tune_cost.txt; no canonical source references this partition."
+      },
+      {
+        "path": "jobs/tasks_tune_cost_part01",
+        "sha256": "6e029b0da8c61b5ade17d2ffa786ca40bfe78568aeefd0d0b6bd4f26e1980059",
+        "reason": "Redundant consecutive partition of retained jobs/tasks_tune_cost.txt; no canonical source references this partition."
       }
     ],
     "filtered_task_lists": [
@@ -1573,7 +2009,8 @@
       "jobs/dagger_gpu.sh",
       "jobs/gpu_batch.sbatch",
       "code/summ_dir.py"
-    ]
+    ],
+    "student_test_generator": "Exactly the reported 20 test tracks (10..29) in all five conditions; redundant extra perturbation tracks removed from command generation."
   },
   "code_validation": {
     "python_files": 52,
@@ -1583,7 +2020,14 @@
       "incomplete_run_refused": true
     },
     "shell_scripts": 81,
-    "syntax_errors": {}
+    "syntax_errors": {},
+    "student_test_generator_checks": {
+      "commands": 100,
+      "conditions": 5,
+      "tracks_per_condition": 20,
+      "test_track_ids": "10..29"
+    },
+    "referenced_job_python_scripts_missing": []
   },
   "remaining_scientific_limits": [
     "Empirical supervised-state study; physical interpretability is imposed by chosen labels",
@@ -1609,7 +2053,10 @@
     "previous_per_variable_table_fonts_pt": [
       5.24,
       5.18
-    ]
+    ],
+    "main_results_follow_results_heading": true,
+    "pdf_sha256": "e0ac2e7eab7c608ba7d0542dd9bb7034511a6dfa5a7a0a0bef323ca9ad64a315",
+    "figure_components_visually_identical_on_regeneration": true
   },
   "portable_generation": "Generated TeX uses LF line endings; byte comparison is portable across Windows/Linux.",
   "canonical_lunar_evaluation": {
@@ -1683,9 +2130,19 @@
     "Added prospective paired DAgger and validation code, with results not yet claimed",
     "Builder synchronizes the aggregate results/all.json as well as tables and macros",
     "Refreshed README previews and source audit",
-    "Regrouped per-variable table task labels and reduced column padding, improving fonts from about 5.2pt to over 7.3pt"
+    "Regrouped per-variable table task labels and reduced column padding, improving fonts from about 5.2pt to over 7.3pt",
+    "Qualify pretrained-reader comparison to the shared controller settings",
+    "Distinguish game minibatch replacement from CarRacing appended mirrored frames",
+    "Scope pretraining/adaptation conclusion to tested DINOv2 configurations",
+    "Credit KALIE last-token regression explicitly in Method",
+    "Clarify statistical-checklist aggregation exceptions",
+    "Make appendix backbone attribution explicit",
+    "Explicit reader attribution in what-if caption and Ours identification in compute caption",
+    "Correct README Lunar backbone row from 32/22 to reconciled 29/20",
+    "Correct stale 13-table counts in README and previous audit record to 14",
+    "Remove two redundant task partitions and align test-command generation with the paper"
   ],
-  "prospective_experiment_status": "Queued/running functional smoke checks on 15 December; no new scientific outcome is included in the manuscript.",
+  "prospective_experiment_status": "All-task paired-control GPU smoke passed. Full paired runs, independent validation and Lunar replay remain queued. ResNet-18 CPU gradient/save-load check passed; full ResNet controls and frozen Dreamer latent probes remain in preparation. No pending outcome is included.",
   "reproduction_checks": {
     "generated_tables": 14,
     "numeric_macro_files": 1,
@@ -1702,5 +2159,108 @@
       "aggregate_json_files_checked": 2,
       "source_snapshot": "Git staged tree, isolated directory; no untracked result files available"
     }
+  },
+  "repeat_audit": {
+    "date": "2026-12-15",
+    "base_commit": "8c7981067b45f63e0774d50fd9ec3f5aa7a58d3b",
+    "phase1": {
+      "references": 44,
+      "citation_key_occurrences": 79,
+      "missing_citations": [],
+      "unused_references": [],
+      "missing_crossrefs": [],
+      "all_44_metadata_records_resolve": true,
+      "all_44_bibliography_entries_have_link": true,
+      "introduction_contributions_explicit": true,
+      "manuscript_appendix_and_checklist_read_completely": true
+    },
+    "phase2": {
+      "tex_outputs_byte_identical": 15,
+      "aggregate_json_outputs_equal_with_roundoff_tolerance": 2,
+      "raw_archive_files": 19186,
+      "independently_recomputed_control_aggregates": 285,
+      "printed_control_means_and_sds_exact": true,
+      "numeric_macros_defined": 1276,
+      "numeric_macros_used_in_manuscript": 158,
+      "figures_and_tables": 17,
+      "all_explicitly_mentioned_in_main_body": true,
+      "archive_sha256": "818e90ebbf5b12ce76f70e165876d8c3ef7588986f464e3e8868f83adad586b6",
+      "tolerance": {
+        "absolute": 1e-09,
+        "relative": 1e-12,
+        "reason": "Floating point aggregation only; printed values are compared exactly."
+      },
+      "additional_independent_checks": {
+        "per_variable_seed_R2_values_checked": 1728,
+        "reader_mean_macros_checked": 64,
+        "all_reader_R2_values_and_means_match_raw_metrics": true,
+        "compute_allocations_independently_summed": 1512,
+        "compute_total_macros_exact": true,
+        "scope": "Recomputes aggregation of saved reader metrics; it does not rerun neural-network inference.",
+        "reader_seed_colour_cases_checked": 192,
+        "unique_reader_metric_files_checked": 96
+      }
+    },
+    "phase3": {
+      "phase": 3,
+      "tracked_files_after_cleanup": 260,
+      "removed": [
+        {
+          "path": "jobs/tasks_tune_cost_part00",
+          "sha256": "3741c41094842f0d42d0ca6742b98e6f96e1f4b1484a664b661c1425c779c7d8",
+          "reason": "Redundant consecutive partition of retained jobs/tasks_tune_cost.txt; no canonical source references this partition."
+        },
+        {
+          "path": "jobs/tasks_tune_cost_part01",
+          "sha256": "6e029b0da8c61b5ade17d2ffa786ca40bfe78568aeefd0d0b6bd4f26e1980059",
+          "reason": "Redundant consecutive partition of retained jobs/tasks_tune_cost.txt; no canonical source references this partition."
+        }
+      ],
+      "exact_duplicate_files_remaining": [],
+      "remote_branches": [
+        "main"
+      ],
+      "local_branches": [
+        "main"
+      ],
+      "referenced_job_python_scripts_missing": [],
+      "python_files_parsed": 52,
+      "shell_scripts_syntax_checked": 81,
+      "student_test_generator_checked": {
+        "commands": 100,
+        "conditions": 5,
+        "test_tracks_per_condition": 20,
+        "test_track_ids": "10..29"
+      },
+      "approved_work_preserved_outside_publication_tree": "ResNet control implementation and integration patch saved in work/controls-20261215/wip; frozen Dreamer probes remain in preparation."
+    },
+    "phase4_verification_protocol": "After pushing, fetch both remotes and require identical complete Git trees, tracked file modes and blob IDs; save independent deployment receipt outside the committed tree.",
+    "changes": [
+      "Qualify pretrained-reader comparison to the shared controller settings",
+      "Distinguish game minibatch replacement from CarRacing appended mirrored frames",
+      "Scope pretraining/adaptation conclusion to tested DINOv2 configurations",
+      "Credit KALIE last-token regression explicitly in Method",
+      "Clarify statistical-checklist aggregation exceptions",
+      "Make appendix backbone attribution explicit",
+      "Explicit reader attribution in what-if caption and Ours identification in compute caption",
+      "Correct README Lunar backbone row from 32/22 to reconciled 29/20",
+      "Correct stale 13-table counts in README and previous audit record to 14",
+      "Remove two redundant task partitions and align test-command generation with the paper",
+      "Correct stale compute totals in audit documentation to the current frozen accounting snapshot: 638 GPU-hours and 9,754 CPU core-hours"
+    ],
+    "source_access_notes": [
+      "Gymnasium proceedings PDF differs from metadata in title and author order. Retained official record title and actual paper author ordering rather than copying malformed metadata.",
+      "V-JEPA 2 arXiv metadata uses Mido Assran while PDF uses Mahmoud Assran; same author, existing bibliographic form retained."
+    ],
+    "scientific_limits": [
+      "Empirical supervised-state study; physical interpretability is imposed by chosen labels",
+      "Three training seeds and descriptive comparisons",
+      "Whole-method what-if varies reader seeds with one fixed world model",
+      "CarRacing intervention dynamics remain inadequate; Ball-in-Cup no-effect reference is stronger",
+      "Random-init tuning searches three learning rates on one validation seed; full-weight pretrained control uses the first schedule",
+      "Architecture, resolution and training budgets differ between backbones",
+      "Historical training did not preserve an original environment lockfile; requirements-training.txt is a finalization snapshot",
+      "New validation/replay/paired DAgger experiments are pending and supply no manuscript outcome"
+    ]
   }
 }

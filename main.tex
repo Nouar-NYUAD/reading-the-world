@@ -38,7 +38,7 @@ control from pixels. Simulator labels fine-tune the vision models with low-rank 
 positions, velocities, road geometry and obstacles; offline expert trajectories train dynamics on these quantities
 (and recorded CarRacing rewards). A planner controls the agent and teaches a fast policy. We evaluate
 Qwen3-VL-2B, Gemma~4~E2B, the vision-only DINOv2 and a scratch CNN on CarRacing with obstacles, LunarLander, MuJoCo
-Reacher and DeepMind Control Ball-in-Cup, with three training seeds and unseen colours. Every pretrained reader
+Reacher and DeepMind Control Ball-in-Cup, with three training seeds and unseen colours. Under the shared controller settings, every pretrained reader
 fine-tuned with LoRA has higher mean control performance than our CNN on every task. DINOv2 is comparable to
 Qwen3-VL, so language is not required; from random weights, even with a tuned learning rate, DINOv2 fails on three
 tasks and keeps much less of its CarRacing control in unseen colours; frozen, it is worse than with LoRA on every task. The World
@@ -154,7 +154,7 @@ velocity, and the ball's position and velocity relative to the cup. Simulator la
 time they are not supplied to the pixel-based controllers (only to the reference rows on the simulator state).
 
 \subsection{State reader}\label{sec:reader}
-A VLM reader receives the image and a fixed prompt, and a two-layer head maps the last hidden state of the final token
+A VLM reader receives the image and a fixed prompt; following last-token regression in KALIE~\citep{tang2024kalie}, a two-layer head maps the last hidden state of the final token
 to the standardised state; LoRA (rank 16) adapts the attention of the language model and the vision encoder. The DINOv2
 reader gets the same images, LoRA on its attention, and the same head on its class and mean patch tokens. On LunarLander, Reacher and
 Ball-in-Cup, whose velocities cannot be read from one frame, the reader sees the frames of decisions $t-4$, $t-2$ and $t$
@@ -273,7 +273,7 @@ interventions per type, averaged over types, $\pm$ over three world-model seeds;
 model. \emph{Reader}: an object moved in the image only; $\pm$ over three reader seeds. \emph{Whole method}: the change
 shown in every frame, the world model predicts from the read state; $\|\hat E-E\|/\|\Delta\|$ (CarRacing: $/\|E\|$;
 blocks moved to the other side, ten-step world model), median over interventions, $\pm$ over three reader seeds with
-one world model (seed 0).}
+one world model (seed 0). Reader backbones are cited in Table~\ref{tab:backbone}.}
 \label{tab:whatif}
 \resizebox{\linewidth}{!}{\input{tables/whatif.tex}}
 \end{table}
@@ -298,8 +298,8 @@ errors dominate the prediction (LunarLander \PipeLunarVlm, against \PipeLunarOra
 (\PipeZeroLunar; CNN \PipeLunarCnn); on Reacher every reader beats that reference (\PipeZeroReacher). The more accurate Gemma reader (Table~\ref{tab:readers}) lowers
 this error by about 40\% (LunarLander \PipeLunarGemma, Reacher \PipeReacherGemma; DINOv2 \PipeLunarDino\ and \PipeReacherDino). On CarRacing, when the blocks are mirrored in the
 image only, both VLM readers' block reading follows the true change (correlation \RdCorrObstVlm; CNN \RdCorrObstCnn)
-while their road readings change by \RdSpurObstVlm\ times their own error (CNN \RdSpurObstCnn). Training the reader with 25\% moved scenes from training episodes, labelled
-with their unchanged velocities, reduces the spurious changes (LunarLander \RdSpurLunarVlm\ $\to$ \RdSpurLunarVlmaug; on CarRacing, where the
+while their road readings change by \RdSpurObstVlm\ times their own error (CNN \RdSpurObstCnn). Training the reader on moved scenes from training episodes, labelled
+with unchanged velocities (25\% of each game minibatch; additional mirrored-block frames on CarRacing), reduces the spurious changes (LunarLander \RdSpurLunarVlm\ $\to$ \RdSpurLunarVlmaug; on CarRacing, where the
 blocks are mirrored on training tracks, \RdSpurObstVlm\ $\to$ \RdSpurObstVlmaug) and the error of the whole method
 (\PipeLunarVlm\ $\to$ \PipeLunarVlmaug; Reacher \PipeReacherVlm\ $\to$ \PipeReacherVlmaug), also on interventions it
 was not trained on (moving objects faster). Its effect on control is mixed (three training seeds; Appendix~\ref{app:full}):
@@ -352,9 +352,9 @@ other three tasks. The pretrained DINOv2 trained like random init (all weights, 
 accurately in training colours than random init with that schedule, but its agent is worse than with LoRA on three tasks. Frozen, with only
 the head trained, DINOv2 reads every task less accurately in training colours than with LoRA or our CNN (mean $R^2$
 \RtwoLunarDinofz, \RtwoReacherDinofz, \RtwoBicDinofz\ and \RtwoObstDinofz, same task order), and its agent is worse than with LoRA on
-every task (CarRacing student \ObstStudDinofz\ vs.\ \ObstStudDino). With our data and budget, pretraining is thus needed
-on these three tasks and for colour robustness on CarRacing, and so is adapting the encoder; this does not show that
-training from scratch cannot work.
+every task (CarRacing student \ObstStudDinofz\ vs.\ \ObstStudDino). In these tested DINOv2 configurations, pretraining
+and encoder adaptation improve control on three tasks and colour robustness on CarRacing; broader training from
+scratch remains untested.
 
 \subsection{Readers without colour augmentation}\label{sec:norc}
 To separate what the VLM's pretraining contributes from what the augmentation contributes, we trained the VLM and CNN
@@ -450,7 +450,7 @@ DreamerV3~\citep{hafner2023dreamerv3}.}
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\input{tables/full_bic.tex}}
 \end{table}
 \begin{table}[!htbp]\centering\small
-\caption{CarRacing with obstacles under test-time image changes applied to the reader's input only: Gaussian pixel
+\caption{CarRacing with obstacles under test-time image changes applied to the reader's input only (backbones cited in Table~\ref{tab:backbone}): Gaussian pixel
 noise (sd 25 of 255; the readers were trained with such noise, sd up to 35, on 30\% of the frames, so this change is
 not unseen), Gaussian blur (radius 1 pixel of the $96\times96$ frame), and blocks drawn as triangles with the same hit
 area. Return of the DAgger students.}
@@ -491,13 +491,13 @@ one NVIDIA A100 (40 or 80\,GB).
 \centering\scriptsize
 \caption{Requested resources and wall time from completed job allocations. Slash-separated game times follow
 LunarLander / Reacher / Ball-in-Cup; times are medians, or ranges where allocations differ. Some jobs bundle stages.
-Baselines: World Models VAE~\citep{ha2018worldmodels}, DreamerV3~\citep{hafner2023dreamerv3}. The released
+Baselines: World Models VAE~\citep{ha2018worldmodels}, DreamerV3~\citep{hafner2023dreamerv3}; other rows describe our pipeline and its controls (Ours). The released
 \texttt{compute\_summary.json} lists selected job IDs and aggregation rules.}\label{tab:compute}
 \input{tables/compute.tex}
 \end{table}
 \begin{table}[h]
 \centering\small
-\caption{Learning rate of the randomly initialised DINOv2: validation $R^2$ (held-out training episodes in the
+\caption{Learning rate of the randomly initialised DINOv2~\citep{oquab2024dinov2}: validation $R^2$ (held-out training episodes in the
 training colours, mean over the state variables; CarRacing: frames on the road), training seed 0. Bold: the learning
 rate used for the three training seeds of Table~\ref{tab:backbone} (the highest; on Reacher at the third decimal). On
 Ball-in-Cup the best value is the smallest one tried, so a smaller learning rate might help further.}
@@ -533,7 +533,7 @@ trajectories and trained checkpoints are omitted for size; the data-collection a
 \FloatBarrier
 \section{Reader accuracy per variable}\label{app:readers}
 \begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{2pt}
-\caption{$R^2$ of every state variable on held-out episodes in the training colours (CarRacing: frames on the road, so
+\caption{$R^2$ of every state variable for the backbones cited in Table~\ref{tab:backbone}, on held-out episodes in the training colours (CarRacing: frames on the road, so
 the on-grass flag, constant there, is left out), mean $\pm$ sd over three training seeds.}
 \label{tab:readers_full}
 \resizebox{\linewidth}{!}{\input{tables/readers_full.tex}}
@@ -668,9 +668,9 @@ not comparable across rows).}
 \item {\bf Experiment statistical significance}
     \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Every result is the mean over three training seeds of the per-seed mean over test episodes, $\pm$ the population standard deviation over the three seeds (Section~\ref{sec:eval}, Tables~\ref{tab:main}, \ref{tab:backbone} and \ref{tab:full_obst}--\ref{tab:perturb}); with three seeds we do not claim significance. Exceptions: the single-model
+    \item[] Justification: Control scores are the mean over three training seeds of the per-seed mean over test episodes, $\pm$ the population standard deviation over the three seeds (Section~\ref{sec:eval}, Tables~\ref{tab:main}, \ref{tab:backbone} and \ref{tab:full_obst}--\ref{tab:perturb}; any fewer-seed rows are marked); with three seeds we do not claim significance. The single-model
 simulator-state rows of the whole-method block of Table~\ref{tab:whatif}, and the whole-method rows, whose $\pm$ is over reader seeds
-with one world model (Table~\ref{tab:whatif} caption).
+with one world model, are described in its caption. The data-budget curves, frozen screening, single-seed validation sweep and compute table specify their own aggregation.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer NA means that the paper does not include experiments.
