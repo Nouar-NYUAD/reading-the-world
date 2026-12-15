@@ -2,7 +2,7 @@
 
 # Reading the World
 
-### Pretrained Vision Readers for Interpretable World Models
+### Pretrained Vision Models as Supervised State Readers
 
 **Nouar AlDahoul · Yasir Zaki** (New York University Abu Dhabi)
 
@@ -94,10 +94,11 @@ What we find:
   from scratch cannot work. Gemma's batch 8 gives it 4x the updates on the three smaller tasks.
 - The World Models VAE baseline fails on the three tasks that depend on a few-pixel object.
 - DreamerV3 is stronger in the training colours on three tasks and on par on Ball-in-Cup. In unseen colours it collapses
-  unless it gets the same kind of colour augmentation; with it, it is as robust as our agent. Robustness comes largely
+  unless it gets colour augmentation. With recolouring it exceeds all three Qwen-based controllers on three tasks;
+  on Reacher the planner and imagination actor have higher means. Each controller is reported separately. Robustness comes largely
   from augmentation, but without augmentation the pretrained reader keeps much of it on two tasks, while the CNN reader loses most of it on all four.
 - What if (`tables/whatif.tex`): after a push or a moved object, our world model predicts the effect after ten
-  steps with a median error of 0.08 (LunarLander) and 0.07 (Reacher) of the effect, against 0.21 and 0.63 for assuming
+  decisions with a median error of 0.08 (LunarLander) and 0.07 (Reacher) of the effect, against 0.21 and 0.63 for assuming
   the change persists (predicting no effect scores 1). On Ball-in-Cup the effect dies out within ten steps, and our
   world model does not beat predicting no effect. From pixels, reading errors dominate; training the reader on moved
   scenes reduces them.
@@ -163,7 +164,7 @@ docs/      images and animations of this page
 
 ```bibtex
 @misc{aldahoul2026readingworld,
-  title  = {Reading the World: Pretrained Vision Readers for Interpretable World Models},
+  title  = {Reading the World: Pretrained Vision Models as Supervised State Readers},
   author = {AlDahoul, Nouar and Zaki, Yasir},
   year   = {2026},
   note   = {Research manuscript}
@@ -184,3 +185,23 @@ Main recipe entry points: `jobs/submit_seeds.sh`, `submit_bic_seeds_gemma.sh`, `
 The data-size, no-recolouring, moved-scene and unsuccessful tuning variants are retained because the paper reports
 them. Unreported pilot models, stale generators and temporary jobs were removed. The final tree has one branch,
 `main`, and one canonical manuscript layout shared with Overleaf.
+
+## December 15 revision and prospective controls
+
+The manuscript is an empirical study of supervised state readers. It uses each controller's reported row separately,
+without selecting a combined agent from test performance. The identical LunarLander Qwen configurations now share the
+later implementation's evaluation in both tables; see `docs/lunar-provenance.json`. The earlier records remain in results-v5.
+
+`code/revision_evaluations.py` runs independent controller selection on 12 standard-colour tuning resets per task and
+training seed, and a fresh LunarLander replay. `code/bottleneck_ablation.py` implements a paired DAgger comparison
+between explicit physical-state and pre-head visual-feature inputs. Both heads share the frozen, state-supervised
+DINOv2+LoRA checkpoint and exactly the same collected observations and privileged teacher labels. This isolates the
+bottleneck conditional on that supervision; it does not train an encoder from action labels alone. The two heads have
+the same 128-unit hidden layers, optimizer, batches, fixed epochs and episode-level validation split. New rollouts
+store executed actions to permit image reconstruction. Protocol: `docs/bottleneck-protocol.json`.
+
+The new jobs were submitted on 15 December 2026. Their pending results are **not reported as completed experiments**
+in this manuscript or in results-v5. See `docs/revision-jobs.json` for the submission snapshot.
+
+The reproduction `--check` mode compares all generated TeX byte for byte and checks both aggregate JSON files
+with a 1e-9 absolute / 1e-12 relative floating-point tolerance for cross-platform roundoff.

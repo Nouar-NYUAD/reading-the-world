@@ -1,8 +1,8 @@
 \begin{tabular}{lcccc}
 \toprule
- & CarRacing with obstacles & LunarLander & Reacher & Ball-in-Cup \\
+ & CarRacing + obstacles & LunarLander & Reacher & Ball-in-Cup \\
 \midrule
-\multicolumn{5}{l}{\emph{World model on the simulator state} (error of the predicted effect after 10 steps)} \\
+\multicolumn{5}{l}{\emph{World model on the simulator state} (error of the predicted effect after 10 decisions)} \\
 \quad world model (Ours) & 6.56$\pm$0.57 & 0.08$\pm$0.00 & 0.07$\pm$0.01 & 0.62$\pm$0.08 \\
 \quad change persists (reference) & 1.14$\pm$0.00 & 0.21$\pm$0.00 & 0.63$\pm$0.00 & 1.00$\pm$0.00 \\
 \quad no effect predicted (reference) & 1.00 & 1.00 & 1.00 & 0.01$\pm$0.00 \\
@@ -17,7 +17,7 @@
 \quad DINOv2-base (Ours) & 0.36$\pm$0.03 & 2.13$\pm$0.14 & 1.14$\pm$0.01 & 1.10$\pm$0.03 \\
 \quad CNN (control) & 0.87$\pm$0.10 & 2.00$\pm$0.03 & 1.31$\pm$0.02 & 1.01$\pm$0.02 \\
 \quad Qwen3-VL-2B, moved-scene training (Ours) & 0.35$\pm$0.08 & 1.20$\pm$0.03 & 1.07$\pm$0.05 & 0.73$\pm$0.01 \\
-\multicolumn{5}{l}{\emph{Whole method from pixels} (error of the predicted effect after 10 steps, relative to the change)} \\
+\multicolumn{5}{l}{\emph{Whole method from pixels} (error of the predicted effect after 10 decisions, relative to the change)} \\
 \quad simulator state (reference) & 1.12 & 0.11 & 0.08 & 0.05 \\
 \quad no effect predicted (reference) & 1.00 & 1.00 & 1.01 & 0.03 \\
 \quad Qwen3-VL-2B reader (Ours) & 1.17$\pm$0.03 & 1.15$\pm$0.02 & 0.83$\pm$0.03 & 0.05$\pm$0.00 \\

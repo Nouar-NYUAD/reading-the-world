@@ -6,7 +6,7 @@ on grass) read by a small regression head from the last-layer hidden state of th
 Trained: LoRA adapters (text attention + vision attention) and the head; the base weights stay frozen.
 Labels: the simulator's rich state (data collection only; at test time only the frame is used).
 Baseline in the same script (--arch cnn): the World Models conv encoder + the same head, trained from scratch on the
-same labels and frames, so the comparison isolates what VLM pretraining contributes.
+same labels and frames; architecture, resolution and training budget also differ.
 
 Data: frames96 of data/rollouts_v2 (standard colours only) with labels data/states_truerich_v2.npz; episodes
 0..169 train, 170..199 validation. Optional extra evaluation set with unseen colours (--eval_dr: rollouts collected

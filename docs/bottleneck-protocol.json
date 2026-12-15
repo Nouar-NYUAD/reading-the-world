@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-15",
+  "hypothesis": "Compare explicit-state versus visual-feature policy inputs conditional on the same supervised pretrained representation.",
+  "tasks": [
+    "obst",
+    "lunar",
+    "reacher",
+    "bic"
+  ],
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "encoder": "Existing DINOv2-base state-supervised LoRA checkpoint; frozen during DAgger in both arms.",
+  "feature": "Concatenated class and mean patch tokens immediately before the state regression head.",
+  "inputs": "Current and previous physical read state, or current and previous pre-head visual features.",
+  "dataset": "Identical observations and teacher action labels supplied to both policy heads.",
+  "collection": {
+    "episodes_each_iteration": 20,
+    "training_reset_seeds": "2000000..2000019",
+    "iteration0": "Privileged learned-dynamics CEM teacher executes.",
+    "iterations1_and2": "Half the resets per student, alternated by iteration; beta=0.3 teacher mixing.",
+    "test_resets": "1000000..1000029; CarRacing 1000010..1000029",
+    "test_colourings": [
+      "standard",
+      "paired unseen recolouring"
+    ]
+  },
+  "heads": {
+    "hidden_layers": [
+      128,
+      128
+    ],
+    "activation": "SiLU",
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "epochs_each_iteration": 60,
+    "batch_size": 256,
+    "selection": "Best held-out training-episode action MSE; same split and optimization steps for both heads.",
+    "validation_split": "Reset indices 0 and 1 are held out from fitting in every full iteration, balancing the two executing students. Identical split for both heads.",
+    "parameter_matching": "Equal hidden widths and optimization steps, not equal parameter counts; visual inputs have 3072 components.",
+    "parameter_counts": {
+      "visual_games": 410114,
+      "visual_CarRacing": 410243,
+      "state_LunarLander_BallInCup": 18946,
+      "state_Reacher": 19458,
+      "state_CarRacing": 19843
+    }
+  },
+  "publication_rule": "Report all tasks and three seeds, including null or adverse outcomes. Smoke tests are excluded. Pending runs contribute no manuscript numbers.",
+  "scope_limit": "This does not test an encoder trained only with action labels; both arms inherit simulator-state supervision."
+}

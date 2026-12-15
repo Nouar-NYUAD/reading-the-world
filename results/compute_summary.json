@@ -99,7 +99,7 @@
       "wall_hours": "0.7--1.4"
     },
     {
-      "label": "CarRacing planner: 30 tracks, both colourings",
+      "label": "CarRacing planner: 20 test tracks, both colourings",
       "patterns": [
         "ob_planner_seed[0-2]"
       ],

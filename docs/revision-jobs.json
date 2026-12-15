@@ -1,0 +1,51 @@
+{
+  "submitted_on": "2026-12-15",
+  "as_of": "2026-12-15",
+  "checks": {
+    "lunar-replay-lunar": "19897945",
+    "validation-obst": "19897946",
+    "validation-lunar": "19897947",
+    "validation-reacher": "19897948",
+    "validation-bic": "19897949"
+  },
+  "status": "2-D CPU collection/head checks completed; all-task GPU smoke, full paired DAgger runs, validation and independent replay are pending. No pending outcome enters the manuscript.",
+  "scheduler_estimate": "Longer GPU jobs: 2026-12-17 12:12 +04; estimate may change.",
+  "ablation": {
+    "source": "/scratch/naa9497/carracing/revisions/20261215-ablation-v2",
+    "superseded_pending_smokes": [
+      "19897962",
+      "19897982"
+    ],
+    "cpu_smoke": "19897993",
+    "gpu_smoke": "19897994",
+    "full": {
+      "obst": "19897995",
+      "lunar": "19897996",
+      "reacher": "19897998",
+      "bic": "19897999"
+    }
+  },
+  "automatic_summary_jobs": {
+    "analysis_jobs": {
+      "selection": "19898025",
+      "bottleneck": "19898026",
+      "replay": "19898027"
+    },
+    "analysis_source_sha256": "c002d971f4641ea55b12a668310d56990f6b17d65d6f052b1be25fe3109e900d"
+  },
+  "functional_check_status": {
+    "cpu_guard_job": "19898020",
+    "gpu_smoke_job": "19897994",
+    "cpu_functional_checks": [
+      "obst",
+      "lunar"
+    ],
+    "cpu_3d_rendering": "Unavailable EGL on CPU node; deferred to GPU smoke.",
+    "full_jobs_still_depend_on_gpu_smoke": true
+  },
+  "live_status_snapshot": {
+    "checked_at": "2026-12-15T21:11:58.271665+04:00",
+    "accounting": "19897945|rtw_replay_ll|PENDING|00:00:00|0:0\n19897946|rtw_val_obst|PENDING|00:00:00|0:0\n19897947|rtw_val_lunar|PENDING|00:00:00|0:0\n19897948|rtw_val_reacher|PENDING|00:00:00|0:0\n19897949|rtw_val_bic|PENDING|00:00:00|0:0\n19897993|rtw_ab_cpu_smoke|FAILED|00:04:28|1:0\n19897994|rtw_ab_smoke|PENDING|00:00:00|0:0\n19897995|rtw_ab_obst|PENDING|00:00:00|0:0\n19897996|rtw_ab_lunar|PENDING|00:00:00|0:0\n19897998|rtw_ab_reacher|PENDING|00:00:00|0:0\n19897999|rtw_ab_bic|PENDING|00:00:00|0:0\n19898020|rtw_ab_cpu_guard|COMPLETED|00:00:04|0:0\n19898025|rtw_sum_selection|PENDING|00:00:00|0:0\n19898026|rtw_sum_bottleneck|PENDING|00:00:00|0:0\n19898027|rtw_sum_replay|PENDING|00:00:00|0:0\n",
+    "gpu_queue": "19898027,rtw_sum_replay,PENDING,(Dependency)\n19898026,rtw_sum_bottleneck,PENDING,(Dependency)\n19898025,rtw_sum_selection,PENDING,(Dependency)\n19897949,rtw_val_bic,PENDING,(Priority)\n19897948,rtw_val_reacher,PENDING,(Priority)\n19897947,rtw_val_lunar,PENDING,(Priority)\n19897946,rtw_val_obst,PENDING,(Priority)\n19897945,rtw_replay_ll,PENDING,(Priority)\n19897999,rtw_ab_bic,PENDING,(Dependency)\n19897998,rtw_ab_reacher,PENDING,(Dependency)\n19897996,rtw_ab_lunar,PENDING,(Dependency)\n19897995,rtw_ab_obst,PENDING,(Dependency)\n19897994,rtw_ab_smoke,PENDING,(Priority)\n"
+  }
+}

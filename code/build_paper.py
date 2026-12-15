@@ -9,12 +9,30 @@ import fnmatch
 import glob
 import io
 import json
+import math
 import os
 from pathlib import Path
 import runpy
 import shutil
 import subprocess
 import tarfile
+
+
+def same_aggregate(left, right):
+    """Compare aggregate records while allowing negligible platform roundoff.
+
+    Printed TeX values are compared byte-for-byte separately. Full-precision
+    JSON may differ at floating-point roundoff across NumPy/BLAS platforms.
+    """
+    if isinstance(left, dict):
+        return isinstance(right, dict) and left.keys() == right.keys() and all(
+            same_aggregate(value, right[key]) for key, value in left.items())
+    if isinstance(left, list):
+        return isinstance(right, list) and len(left) == len(right) and all(
+            same_aggregate(a, b) for a, b in zip(left, right))
+    if isinstance(left, (int, float)) and isinstance(right, (int, float)):
+        return (math.isnan(left) and math.isnan(right)) or math.isclose(left, right, rel_tol=1e-12, abs_tol=1e-9)
+    return left == right
 
 
 def run_generator(root, archive):
@@ -79,9 +97,15 @@ def main():
             if not target.exists() or source.read_bytes()!=target.read_bytes():raise SystemExit(f'Different generated output: {target}')
         else:
             target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
+    if args.check:
+        for name in ['all.json', 'compute_summary.json']:
+            if not same_aggregate(json.loads((generated/name).read_text()),
+                                  json.loads((root/'results'/name).read_text())):
+                raise SystemExit(f'Different aggregate output: results/{name}')
     if not args.check:
         for source in (generated/'figures').glob('*.pdf'):shutil.copyfile(source,root/'figures'/source.name)
         shutil.copyfile(generated/'compute_summary.json',root/'results/compute_summary.json')
+        shutil.copyfile(generated/'all.json',root/'results/all.json')
         try:
             import pymupdf
             for source in (root/'figures').glob('*.pdf'):

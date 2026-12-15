@@ -13,7 +13,10 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
-INK, MUTED = '#222222', '#666666'
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import figstyle as S
+INK, MUTED = S.INK, S.MUTED
 
 
 def texnum(x, places=2):
@@ -29,7 +32,8 @@ def environment_figure(out):
               'position, velocity,\nangle, angular rate,\nleg contacts\n(8; 3 frames)',
               'joint angles/rates,\ntarget and\nfingertip offset\n(10; 3 frames)',
               'cup position/rate;\nrelative ball\nposition/rate\n(8; 3 frames)']
-    fig = plt.figure(figsize=(5.5, 3.2))
+    S.apply()
+    fig = plt.figure(figsize=(S.TEXT_W, 3.2))
     grid = fig.add_gridspec(3, 4, height_ratios=[1, 1, .53], hspace=.08, wspace=.10)
     for j, (key, name) in enumerate(names):
         for i, mode in enumerate(['train', 'unseen']):
@@ -37,11 +41,12 @@ def environment_figure(out):
             ax.imshow(frames[key + '_' + mode], interpolation='nearest')
             ax.set_xticks([]); ax.set_yticks([]); ax.set_aspect('auto')
             for spine in ax.spines.values():
-                spine.set_color('#bbbbbb'); spine.set_linewidth(.5)
-            if not i: ax.set_title(name, fontsize=7.2, fontweight='bold')
-            if not j: ax.set_ylabel(['training colours', 'unseen colours'][i], fontsize=7, color='#555555')
+                spine.set_visible(True); spine.set_color(S.FAINT); spine.set_linewidth(.5)
+            if not i: ax.set_title(name, fontsize=8)
+            if not j: ax.set_ylabel(['training colours', 'unseen colours'][i], fontsize=7.5, color=MUTED)
         ax = fig.add_subplot(grid[2, j]); ax.axis('off')
-        ax.text(.5, .94, labels[j], ha='center', va='top', fontsize=6.6, color='#555555', transform=ax.transAxes)
+        ax.text(.5, .94, labels[j], ha='center', va='top', fontsize=7, color=MUTED, transform=ax.transAxes,
+                linespacing=1.1)
     fig.savefig(out/'figures/envs.pdf', bbox_inches='tight'); plt.close(fig)
 
 
@@ -85,7 +90,7 @@ def compute_table(out):
     add('CarRacing reader: frozen DINOv2 / DINOv2 all weights / random DINOv2, tuned lr / its lr sweep',
         [r'dinofz_rd_obst_seed[0-2]', r'dinoft_rd_obst_seed[0-2]', r'dinorand_lr3e5_rd_obst_seed[12]', r'sw_dinorand_lr(?:1e4|3e5|1e5)_obst'])
     add('CarRacing DAgger students (Ours)', [r'ob_dag_(?:ob_(?:vlm|cnn)nz|(?:vlmnz|cnnnz)_seed[12]|(?:gemma|dino|dinorand|dinoft|dinofz|dinorand_lr3e5)(?:_seed[0-2])?)'], True)
-    add('CarRacing planner: 30 tracks, both colourings', [r'ob_planner_seed[0-2]'])
+    add('CarRacing planner: 20 test tracks, both colourings', [r'ob_planner_seed[0-2]'])
     add('Games: world model, Qwen/CNN readers and planner tests', [r'seed_'+g+r'_[12]' for g in ['ll','rc','bic']])
     add('Games: Gemma reader and planner tests', [r'gm_'+g+r'_seed[0-2]' for g in ['lunar','reacher','bic']])
     add('Games: DINOv2 reader, what-if and planner tests', [r'dino_'+g+r'_s[0-2]' for g in ['ll','rc','bic']])
@@ -138,22 +143,24 @@ def draw_pipeline():
     simulator labels and the privileged DAgger teacher). The axes fill a figure of the text width (5.5 in) and one data
     unit is the same length on both axes, so font sizes are printed sizes. Returns (figure, axes, the box patches with
     their texts, the training frame with its notes)."""
+    S.apply()
     W = 5.5 * 72 / 102                                   # points per data unit (x from -1 to 101)
     y_lo, y_hi = -0.8, 31.0
     fig = plt.figure(figsize=(5.5, (y_hi - y_lo) * W / 72))
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(-1, 101); ax.set_ylim(y_lo, y_hi); ax.axis("off")
     ax.text(50, 29.0, "State-reader world model (Ours)", ha="center", va="center", fontsize=8.5, fontweight="bold",
             color=INK)
-    boxes = [(11, "camera\nframes", "#f2f2f2"), (20, "pretrained\nreader + LoRA\n(VLM or DINOv2)", "#dce9f8"),
-             (18, "interpretable\nstate (offset,\nheading, ...)", "#dce9f8"),
-             (16, "world model\n(MLP) +\nCEM planner", "#f2f2f2"), (15, "fast policy\n(DAgger\nstudent)", "#f2f2f2")]
+    GREY = "#f3f2ef"
+    boxes = [(11, "camera\nframes", GREY), (20, "pretrained\nreader + LoRA\n(VLM or DINOv2)", S.VLM_LIGHT),
+             (18, "interpretable\nstate (offset,\nheading, ...)", S.VLM_LIGHT),
+             (16, "world model\n(MLP) +\nCEM planner", GREY), (15, "fast policy\n(DAgger\nstudent)", GREY)]
     gap = (100 - sum(b[0] for b in boxes)) / (len(boxes) - 1)
     xs = [sum(b[0] for b in boxes[:k]) + k * gap for k in range(len(boxes))]
     y0, h = 13.0, 10.0
     drawn = []
     for x, (w, t, c) in zip(xs, boxes):
-        b = ax.add_patch(FancyBboxPatch((x, y0), w, h, boxstyle="round,pad=0,rounding_size=1.5", fc=c, ec="#999999",
-                                        lw=0.6))
+        b = ax.add_patch(FancyBboxPatch((x, y0), w, h, boxstyle="round,pad=0,rounding_size=1.5", fc=c,
+                                        ec=S.VLM if c == S.VLM_LIGHT else S.FAINT, lw=0.7))
         drawn.append((b, ax.text(x + w / 2, y0 + h / 2, t, ha="center", va="center", fontsize=7.5, color=INK,
                                  linespacing=1.1)))
     for k in range(len(boxes) - 1):
@@ -166,7 +173,7 @@ def draw_pipeline():
     # training only (dashed): simulator labels -> reader and world model; planner on the simulator state -> student
     fx0, fx1, fy0, fy1 = xs[1] - 1.0, 100.5, 0.0, 9.0
     frame = ax.add_patch(FancyBboxPatch((fx0, fy0), fx1 - fx0, fy1 - fy0, boxstyle="round,pad=0,rounding_size=1.5",
-                                        fc="white", ec="#aaaaaa", lw=0.6, ls=(0, (3, 2))))
+                                        fc="white", ec=S.FAINT, lw=0.7, ls=(0, (3, 2))))
     ax.text(xs[0] + boxes[0][0] / 2, (fy0 + fy1) / 2, "training\nonly", ha="center", va="center", fontsize=7.2,
             color=MUTED, fontweight="bold", linespacing=1.1)
     notes = []
@@ -175,7 +182,7 @@ def draw_pipeline():
         cx = xs[b] + boxes[b][0] / 2
         notes.append(ax.text(cx, (fy0 + fy1) / 2, t, ha="center", va="center", fontsize=6.8, color=MUTED,
                              linespacing=1.05))
-        ax.annotate("", (cx, y0 - 0.3), (cx, fy1 + 0.3), arrowprops=dict(arrowstyle="-|>", color="#aaaaaa", lw=0.6,
+        ax.annotate("", (cx, y0 - 0.3), (cx, fy1 + 0.3), arrowprops=dict(arrowstyle="-|>", color=S.FAINT, lw=0.7,
                                                                        mutation_scale=7))
     return fig, ax, drawn, (frame, notes)
 

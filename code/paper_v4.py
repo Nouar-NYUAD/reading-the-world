@@ -79,7 +79,7 @@ def dreamer(game, s, aug, mode):
 
 CAR_TRACKS = set(range(10, 30))
 GAMES = ["obst", "lunar", "reacher", "bic"]
-GNAME = {"obst": "CarRacing with obstacles", "lunar": "LunarLander", "reacher": "Reacher", "bic": "Ball-in-Cup"}
+GNAME = {"obst": "CarRacing + obstacles", "lunar": "LunarLander", "reacher": "Reacher", "bic": "Ball-in-Cup"}
 METRIC = {"obst": "ret", "lunar": "landed", "reacher": "landed", "bic": "ret"}     # main metric per task
 N_EP = {"obst": 20, "lunar": 30, "reacher": 30, "bic": 30}
 
@@ -134,7 +134,10 @@ def seed_files(game, row, mode):
         "planner_cnn": lambda s: (fix(s), f"planner_{cn(s)}{S(s)}{rc}", None),
         "planner_true": lambda s: (fix(s), f"planner_true{S(s)}", None),
         # the first planner settings (all readers alike; the backbone comparison uses these)
-        "planner0_vlm": lambda s: (main(s), f"planner_{vn(s)}{S(s)}{rc}", None),
+        # Identical LunarLander settings use the later implementation's run in
+        # both contexts; do not mix the legacy seed-0 run with later seeds.
+        # Historical inputs remain released. See docs/lunar-provenance.json.
+        "planner0_vlm": lambda s: (fix(s) if game == "lunar" else main(s), f"planner_{vn(s)}{S(s)}{rc}", None),
         "planner0_cnn": lambda s: (main(s), f"planner_{cn(s)}{S(s)}{rc}", None),
         "planner0_gemma": lambda s: (f"results/seeds/{R}", f"planner_gemma_seed{s}{rc}", None),
         "planner0_dino": lambda s: (f"results/{R}/dino", f"planner_dino{S(s)}{rc}", None),
@@ -206,7 +209,7 @@ def mval(game, row, mode=""):
 
 # ------------------------------------------------------------------------------------------------ main table
 def table_main():
-    rows = [("(Ours) planner, Qwen3-VL-2B reader", "planner_vlm"),
+    rows = [("(Ours) planner, VLM reader", "planner_vlm"),
             ("(Ours) planner, CNN reader", "planner_cnn"),
             ("(Ours) DAgger student, VLM reader", "student_vlm"),
             ("(Ours) DAgger student, CNN reader", "student_cnn"),
@@ -418,7 +421,7 @@ def table_whatif(W):
     f = lambda v: "--" if not v else (f"{np.mean(v):.2f}" + (f"$\\pm${np.std(v):.2f}" if len(v) > 1 else ""))  # noqa: E731
     L = ["\\begin{tabular}{lcccc}", "\\toprule",
          " & " + " & ".join(GNAME[g] for g in GAMES) + " \\\\", "\\midrule",
-         "\\multicolumn{5}{l}{\\emph{World model on the simulator state} (error of the predicted effect after 10 steps)} \\\\"]
+         "\\multicolumn{5}{l}{\\emph{World model on the simulator state} (error of the predicted effect after 10 decisions)} \\\\"]
     e_o = [x[0] for x in W["wm_obst"][0]]                 # the planner's own (one-step) world model, as for the games
     L.append("\\quad world model (Ours) & " + " & ".join([f(e_o)] + [f(W[f"wm_{g}"][0]) for g in ("lunar", "reacher", "bic")]) + " \\\\")
     L.append("\\quad change persists (reference) & " + " & ".join([f(W["wm_obst"][1])] + [f(W[f"wm_{g}"][1]) for g in ("lunar", "reacher", "bic")]) + " \\\\")
@@ -435,7 +438,7 @@ def table_whatif(W):
                                                  for g in GAMES) + " \\\\")
     L.append("\\quad Qwen3-VL-2B, moved-scene training (Ours) & " + " & ".join(
         f(W.get(f"reader_{g}_vlm_cfaug")[1] if W.get(f"reader_{g}_vlm_cfaug") else []) for g in GAMES) + " \\\\")
-    L.append("\\multicolumn{5}{l}{\\emph{Whole method from pixels} (error of the predicted effect after 10 steps, relative to the change)} \\\\")
+    L.append("\\multicolumn{5}{l}{\\emph{Whole method from pixels} (error of the predicted effect after 10 decisions, relative to the change)} \\\\")
     po = W.get("pipe_obst", {})
     blk = lambda fam: [v for k, v in po.get(fam, {}).get("multistep_mlp", []) if k == "block_mirror"]  # noqa: E731
     for fam, lab in (("oracle", "simulator state (reference)"), ("vlm", "Qwen3-VL-2B reader"), ("gemma", "Gemma 4 E2B reader"),
@@ -539,66 +542,81 @@ def figures(W):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    # drawn at the text width (5.5 in), so these are the printed sizes (the review found labels of ~5 pt before)
-    plt.rcParams.update({"font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "xtick.labelsize": 7.5,
-                         "ytick.labelsize": 7.5, "legend.fontsize": 7.5, "axes.spines.top": False,
-                         "axes.spines.right": False, "axes.edgecolor": "#888888", "axes.linewidth": 0.6,
-                         "pdf.fonttype": 42})
-    C = {"planner_vlm": "#2a78d6", "student_vlm": "#7fb0ea", "planner_cnn": "#eb6834", "vae": "#a3a3a3",
-         "vaedr": "#5f5f5f", "dreamer": "#2e9e5b", "dreamer_aug": "#145a32"}
-    LAB = {"planner_vlm": "1 planner, VLM (Ours)", "student_vlm": "2 student, VLM (Ours)", "planner_cnn": "3 planner, CNN (Ours)",
-           "vae": "4 World Models VAE", "vaedr": "5 VAE + recolouring", "dreamer": "6 DreamerV3",
-           "dreamer_aug": "7 DreamerV3 + recolouring"}
-    # main results
-    fig, axs = plt.subplots(1, 4, figsize=(5.5, 1.75))
+    from matplotlib.lines import Line2D
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import figstyle as S
+    S.apply()
+    TITLE = {"obst": "CarRacing + obstacles", "lunar": "LunarLander", "reacher": "Reacher", "bic": "Ball-in-Cup"}
+    XLAB = {"obst": "return", "lunar": "landed (%)", "reacher": "on target (%)", "bic": "return"}
+    # main results: one row per system, filled = training colours, open = unseen colours, bars = sd over seeds
+    ROWS = [("planner_vlm", "VLM planner (Ours)", S.VLM), ("student_vlm", "VLM DAgger student (Ours)", S.VLM),
+            ("planner_cnn", "CNN planner (Ours)", S.CNN), ("vae", "World Models VAE", S.VAE),
+            ("vaedr", "VAE + recolouring", S.VAE), ("dreamer", "DreamerV3", S.DREAMER),
+            ("dreamer_aug", "DreamerV3 + recolouring", S.DREAMER)]
+    ys = np.array([0, 1, 2, 3.5, 4.5, 5.5, 6.5])          # gap between ours and the baselines
+    fig, axs = plt.subplots(1, 4, figsize=(S.TEXT_W, 2.05), sharey=True)
     for ax, g in zip(axs, GAMES):
-        rows = list(C)
-        x = np.arange(len(rows))
-        for k, mode in enumerate(("", "_rc")):
-            ms, sds = [], []
-            for r in rows:
-                st = stat(g, r, mode)
-                ms.append(np.nan if st is None else st[0]); sds.append(0 if st is None else st[1])
-            ax.bar(x + (k - 0.5) * 0.4, ms, 0.38, yerr=sds, color=[C[r] for r in rows], edgecolor="white",
-                   hatch=None if k == 0 else "////", error_kw=dict(lw=0.6, capsize=1.5, ecolor="#333333"))
-        ax.set_xticks(x); ax.set_xticklabels([str(k + 1) for k in range(len(rows))], fontsize=6.5)   # legend numbers
-        ax.tick_params(axis="x", length=0, pad=1)
-        ax.set_title(GNAME[g] if g != "obst" else "CarRacing + obstacles")
-        ax.set_ylabel({"ret": "return", "landed": "success (%)"}[METRIC[g]], labelpad=1)
-        ax.axhline(0, color="#888888", lw=0.5)
-    handles = [plt.Rectangle((0, 0), 1, 1, color=C[r]) for r in C] + [plt.Rectangle((0, 0), 1, 1, fc="white", ec="#333333", hatch="////")]
-    fig.legend(handles, [LAB[r] for r in C] + ["hatched: unseen colours"], loc="lower center", ncol=4, frameon=False,
-               bbox_to_anchor=(0.5, -0.24), handlelength=1.2, columnspacing=1.0, handletextpad=0.4)
-    fig.tight_layout(w_pad=0.6)
+        ref = stat(g, "planner_true")
+        if ref:
+            ax.axvline(ref[0], color=S.REF, lw=0.7, ls=(0, (3, 2)), zorder=1)
+        for y, (r, _, col) in zip(ys, ROWS):
+            st = [stat(g, r, m) for m in ("", "_rc")]
+            if st[0] and st[1]:
+                ax.plot([st[0][0], st[1][0]], [y, y], color=col, lw=1.0, alpha=0.45, zorder=2, solid_capstyle="round")
+            for k, s_ in enumerate(st):
+                if s_ is None:
+                    continue
+                dy = -0.13 if k == 0 else 0.13
+                ax.errorbar(s_[0], y + dy, xerr=s_[1], fmt="none", ecolor=col, elinewidth=0.6, capsize=0, zorder=3)
+                ax.plot(s_[0], y + dy, "o", ms=4.2, mfc=col if k == 0 else "white", mec=col, mew=1.0, zorder=4)
+        ax.set_title(TITLE[g])
+        ax.set_xlabel(XLAB[g], labelpad=1)
+        ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
+        ax.grid(axis="x"); ax.set_axisbelow(True)
+        if METRIC[g] == "landed":
+            ax.set_xlim(-5, 105); ax.set_xticks([0, 50, 100])
+        elif g == "bic":
+            ax.set_xticks([0, 500, 1000])
+    axs[0].set_yticks(ys); axs[0].set_yticklabels([lab for _, lab, _ in ROWS]); axs[0].invert_yaxis()
+    axs[0].tick_params(axis="y", labelcolor=S.INK)
+    handles = [Line2D([], [], ls="none", marker="o", ms=4.2, mfc=S.MUTED, mec=S.MUTED, label="training colours"),
+               Line2D([], [], ls="none", marker="o", ms=4.2, mfc="white", mec=S.MUTED, mew=1.0, label="unseen colours"),
+               Line2D([], [], color=S.REF, lw=0.7, ls=(0, (3, 2)), label="planner on the simulator state (reference)")]
+    fig.legend(handles=handles, loc="lower center", ncol=3, bbox_to_anchor=(0.6, -0.1), handletextpad=0.3, columnspacing=1.4)
+    fig.tight_layout(w_pad=0.5)
     fig.savefig(f"{FIG}/main_results.pdf", bbox_inches="tight"); plt.close(fig)
     # data
-    fig, axs = plt.subplots(1, 4, figsize=(5.5, 1.7))
+    fig, axs = plt.subplots(1, 4, figsize=(S.TEXT_W, 1.45))
     for ax, g in zip(axs, GAMES):
-        for aug, col, lab in ((False, C["dreamer"], "DreamerV3 (training episodes)"), (True, C["dreamer_aug"], "DreamerV3 + recolouring")):
+        for aug, ls, lab in ((False, "-", "DreamerV3 (training episodes)"), (True, (0, (4, 1.5)), "DreamerV3 + recolouring")):
             cv = dreamer_curve(g, aug)
             if cv:
                 grid = np.linspace(0, min(c[0].max() for c in cv), 60)
-                ys = []
+                ys_ = []
                 for st, sc in cv:
                     k = 20
                     sm = np.convolve(sc, np.ones(k) / k, mode="valid"); stm = st[k - 1:]
-                    ys.append(np.interp(grid, stm, sm))
-                ax.plot(grid, np.mean(ys, 0), color=col, lw=1, label=lab)
+                    ys_.append(np.interp(grid, stm, sm))
+                ax.plot(grid, np.mean(ys_, 0), color=S.DREAMER, lw=1.1, ls=ls, label=lab, zorder=2)
         P = scale_points(g)
-        for r, col, lab in (("vlm", C["planner_vlm"], "VLM reader (Ours)"), ("cnn", C["planner_cnn"], "CNN reader (Ours)"),
-                            ("true", "#222222", "simulator state (reference)")):
+        for r, col, mk, lab in (("vlm", S.VLM, "o", "VLM reader (Ours)"), ("cnn", S.CNN, "s", "CNN reader (Ours)"),
+                                ("true", S.REF, "D", "simulator state (reference)")):
             if P.get(r):
                 xs, ms, sds, _ = zip(*P[r])
-                ax.errorbar(xs, ms, yerr=sds, color=col, marker="o", ms=3, lw=1, capsize=1.5, label=lab)
-        ax.set_xscale("log"); ax.set_title(GNAME[g] if g != "obst" else "CarRacing + obstacles")
+                ax.errorbar(xs, ms, yerr=sds, color=col, marker=mk, ms=3.2, mfc=col, mec="white", mew=0.5, lw=1.0,
+                            elinewidth=0.6, capsize=0, label=lab, zorder=3)
+        ax.set_xscale("log"); ax.set_title(TITLE[g])
         ax.set_xlabel("steps of data", labelpad=1)
-        ax.set_ylabel("return", labelpad=1)
-    hs, ls = {}, {}
+        ax.grid(axis="y"); ax.set_axisbelow(True)
+    axs[0].set_ylabel("return", labelpad=1)
+    hs = {}
     for ax in axs:
         for h, l in zip(*ax.get_legend_handles_labels()):
             hs.setdefault(l, h)
-    fig.legend(list(hs.values()), list(hs.keys()), loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.27),
-               handlelength=1.5, columnspacing=1.0)
+    order = ["VLM reader (Ours)", "CNN reader (Ours)", "simulator state (reference)", "DreamerV3 (training episodes)",
+             "DreamerV3 + recolouring"]
+    fig.legend([hs[l] for l in order if l in hs], [l for l in order if l in hs], loc="lower center", ncol=3,
+               bbox_to_anchor=(0.5, -0.2), handlelength=1.8, columnspacing=1.4)
     fig.tight_layout(w_pad=0.6)
     fig.savefig(f"{FIG}/data.pdf", bbox_inches="tight"); plt.close(fig)
     ALL["scale"] = {g: scale_points(g) for g in GAMES}
@@ -608,7 +626,7 @@ def figures(W):
 
 # ------------------------------------------------------------------------------------------------ appendix tables
 def table_full(game):
-    rows = [("planner, VLM reader (Qwen)", "planner_vlm"), ("planner, CNN reader", "planner_cnn"),
+    rows = [("planner, VLM reader (Qwen3-VL-2B)", "planner_vlm"), ("planner, CNN reader", "planner_cnn"),
             ("planner, simulator state", "planner_true")]
     if game != "obst":
         rows += [("planner, first settings, VLM reader", "planner0_vlm"), ("planner, first settings, Gemma reader", "planner0_gemma"),
@@ -616,10 +634,10 @@ def table_full(game):
                  ("planner, first settings, CNN reader", "planner0_cnn"), ("planner, first settings, simulator state", "planner0_true")]
     if game == "obst":
         rows += [("planner, DINOv2 reader", "planner_dino"), ("DAgger student, DINOv2 reader", "student_dino")]
-    rows += [("DAgger student, VLM reader (Qwen)", "student_vlm"), ("DAgger student, Gemma reader", "student_gemma"),
+    rows += [("DAgger student, VLM reader (Qwen3-VL-2B)", "student_vlm"), ("DAgger student, Gemma reader", "student_gemma"),
              ("DAgger student, CNN reader", "student_cnn"), ("actor in imagination, VLM reader", "imag_vlm"),
              ("actor in imagination, CNN reader", "imag_cnn"), ("actor in imagination, simulator state", "imag_true"),
-             ("planner, VLM reader without recolouring", "norc_vlm"), ("planner, CNN reader without recolouring", "norc_cnn"),
+             ("planner, first settings, VLM reader without recolouring", "norc_vlm"), ("planner, first settings, CNN reader without recolouring", "norc_cnn"),
              ("planner, first settings, VLM reader with moved scenes", "cfaug_vlm"),
              ("planner, first settings, CNN reader with moved scenes", "cfaug_cnn"),
              ("World Models VAE + planner", "vae"), ("VAE with recolouring + planner", "vaedr"),
@@ -646,7 +664,7 @@ def table_full(game):
 
 def table_perturb():
     L = ["\\begin{tabular}{lrrrrr}", "\\toprule", " & train & unseen colours & pixel noise & blur & triangular blocks \\\\", "\\midrule"]
-    for lab, r in (("DAgger student, Qwen reader", "vlm"), ("DAgger student, Gemma reader", "gemma"),
+    for lab, r in (("DAgger student, Qwen3-VL-2B reader", "vlm"), ("DAgger student, Gemma reader", "gemma"),
                    ("DAgger student, DINOv2 reader", "dino"), ("DAgger student, CNN reader", "cnn")):
         lab += " (Ours)"
         cs = [cell("obst", f"student_{r}", m) for m in ("", "_rc", "_noise", "_blur", "_shape")]
@@ -715,9 +733,9 @@ def r2fmt(v):
 
 
 READER_FAMS = (("Qwen3-VL-2B", "vlm"), ("Gemma 4 E2B", "gemma"), ("DINOv2-base", "dino"),
-               ("DINOv2, frozen", "dinofz"), ("DINOv2, all weights", "dinoft"),
-               ("DINOv2, random init", "dinorand"),
-               ("DINOv2, random init, tuned lr", "dinort"), ("CNN", "cnn"))
+               ("DINOv2-base, frozen", "dinofz"), ("DINOv2-base, all weights", "dinoft"),
+               ("DINOv2-base, random init", "dinorand"),
+               ("DINOv2-base, random init, tuned lr", "dinort"), ("CNN", "cnn"))
 APPENDIX_ONLY = ("dinofz", "dinoft", "dinort")     # DINOv2 controls shown per variable only (Tables readers_full*), not in readers.tex
 VEL = {"obst": ["fwd_speed", "yaw_rate"], "lunar": ["vx", "vy", "angvel"], "reacher": ["dq1", "dq2"],
        "bic": ["cup_vx", "cup_vz", "dvx", "dvz"]}
@@ -782,8 +800,8 @@ def table_readers_full():
     training colours and one for the unseen colours (held-out episodes; CarRacing: frames on the road)."""
     fmt = r2fmt
     for mode, fn in (("val", "readers_full"), ("rc", "readers_full_rc")):
-        L = ["\\begin{tabular}{ll" + "r" * len(READER_FAMS) + "}", "\\toprule",
-             "task & variable & " + " & ".join("\\shortstack{" + lab.replace(", ", "\\\\")
+        L = ["\\begin{tabular}{l" + "r" * len(READER_FAMS) + "}", "\\toprule",
+             "variable & " + " & ".join("\\shortstack{" + lab.replace(", ", "\\\\")
                                                 + ("\\\\(Ours)" if fam in ("vlm", "gemma", "dino") else "\\\\(control)")
                                                 + "}" for lab, fam in READER_FAMS) + " \\\\", "\\midrule"]
         for gi, g in enumerate(GAMES):
@@ -791,6 +809,7 @@ def table_readers_full():
             names = [k for k in max((d for v in per.values() for d in v), key=len, default={})]
             if gi:
                 L.append("\\midrule")
+            L.append("\\multicolumn{" + str(1 + len(READER_FAMS)) + "}{l}{\\emph{" + GNAME[g] + "}} \\\\")
             for n_, var in enumerate(names):
                 cells = []
                 for _, fam in READER_FAMS:
@@ -798,8 +817,7 @@ def table_readers_full():
                     ALL[f"readers_full/{g}/{fam}/{mode}/{var}"] = v
                     cells.append("--" if not v else fmt(np.mean(v)) + f"$\\pm${np.std(v):.2f}"
                                  + ("" if len(v) == 3 else f"$^{{{len(v)}}}$"))
-                task = GNAME[g] if n_ == 0 else ""
-                L.append(f"{task} & \\texttt{{{var.replace('_', chr(92) + '_')}}} & " + " & ".join(cells) + " \\\\")
+                L.append(f"\\texttt{{{var.replace('_', chr(92) + '_')}}} & " + " & ".join(cells) + " \\\\")
         L += ["\\bottomrule", "\\end{tabular}"]
         open(f"{TAB}/{fn}.tex", "w", newline="\n").write("\n".join(L) + "\n")
 

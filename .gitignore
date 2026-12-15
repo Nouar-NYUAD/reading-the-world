@@ -14,3 +14,5 @@ build/
 *.out
 *.synctex.gz
 reading-the-world-results.tar.gz
+main.fdb_latexmk
+main.fls

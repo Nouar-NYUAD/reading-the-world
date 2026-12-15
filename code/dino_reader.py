@@ -23,7 +23,7 @@ class DINOReader:
         self.torch, self.dev, self.repo = torch, dev, repo
         self.size = (int(size[0]) // 14 * 14, int(size[1]) // 14 * 14)
         # control for pretraining (DINO_RANDOM_INIT=1): the same DINOv2-base architecture with random weights, all of them
-        # trained (LoRA on frozen random weights would leave nothing useful to adapt); everything else unchanged
+        # trained; this is the full-weight random-initialization control described in the paper
         self.random_init = (os.environ.get("DINO_RANDOM_INIT") == "1") if random_init is None else random_init
         # its pretrained counterpart (DINO_FULL_FT=1): the pretrained weights, all of them trained the same way (no LoRA),
         # so that only the initialisation differs from the random-init control

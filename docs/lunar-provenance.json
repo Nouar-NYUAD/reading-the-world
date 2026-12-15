@@ -1,0 +1,62 @@
+{
+  "raw_mean_returns_first": [
+    134.94711285899487,
+    102.50270994908077,
+    44.50676997105056
+  ],
+  "raw_mean_returns_tuned": [
+    98.01853136641373,
+    102.5027099490808,
+    44.506769971050545
+  ],
+  "landing_rates_first": [
+    0.5,
+    0.36666666666666664,
+    0.1
+  ],
+  "landing_rates_tuned": [
+    0.4,
+    0.36666666666666664,
+    0.1
+  ],
+  "finding": "Difference is localized to training seed 0; both records point to the same model and reader paths, P=15, candidates=128, lambda=10, no fusion. Archived code versions differ. Exact causal attribution remains unverified.",
+  "source_evidence": {
+    "first_job": "19712886",
+    "tuned_job": "19776866",
+    "snapshot_archive": "/archive/naa9497/carracing-code-snapshots-2026-12-13.tar",
+    "classes": {
+      "WorldModel": {
+        "19712886": "4240c1734403f5b03feaed19734eea559608d11b29bcd6363c8d992b7cc9e3f0",
+        "19776866": "4240c1734403f5b03feaed19734eea559608d11b29bcd6363c8d992b7cc9e3f0"
+      },
+      "CEM": {
+        "19712886": "735805602cf346baf43a52e5be054dc2d9c07cebba990103fca9eddf21c5de71",
+        "19776866": "a071c7e4511dda4e7f7d778f75e12ae84444ced7856901f6fe8aa31a42207b3a"
+      }
+    },
+    "reward_operation_order_check": {
+      "float32_inputs": 10000,
+      "unequal": 107,
+      "max_abs_diff": 1.52587890625e-05,
+      "interpretation": "A verified numerical change, not proof that it caused the historical return difference."
+    }
+  },
+  "date": "2026-12-15",
+  "canonical_rule": "For identical LunarLander Qwen configurations, use the post-search implementation evaluations (fix/main for seed 0; seeds/lunar/fix for seeds 1 and 2) in both main and backbone tables. No historical raw file is edited.",
+  "selected_seed0": {
+    "directory": "results/lunar/fix/main",
+    "prefixes": [
+      "planner_vlm2",
+      "planner_vlm2_rc"
+    ]
+  },
+  "legacy_seed0": {
+    "directory": "results/lunar/main",
+    "prefixes": [
+      "planner_vlm2",
+      "planner_vlm2_rc"
+    ]
+  },
+  "fresh_replay_job": "19897945",
+  "fresh_replay_status": "Pending at publication; no new outcomes are claimed."
+}

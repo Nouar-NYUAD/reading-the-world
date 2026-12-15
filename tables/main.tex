@@ -1,11 +1,11 @@
 \begin{tabular}{lrrrrrrrr}
 \toprule
- & \multicolumn{2}{c}{CarRacing with obstacles} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{Reacher} & \multicolumn{2}{c}{Ball-in-Cup} \\
+ & \multicolumn{2}{c}{CarRacing + obstacles} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{Reacher} & \multicolumn{2}{c}{Ball-in-Cup} \\
  & \multicolumn{2}{c}{return} & \multicolumn{2}{c}{landed (\%)} & \multicolumn{2}{c}{on target (\%)} & \multicolumn{2}{c}{return} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
  & train & unseen & train & unseen & train & unseen & train & unseen \\
 \midrule
-(Ours) planner, Qwen3-VL-2B reader & 404$\pm$71 & 445$\pm$73 & 29$\pm$13 & 20$\pm$10 & 44$\pm$10 & 27$\pm$5 & 925$\pm$8 & 908$\pm$5 \\
+(Ours) planner, VLM reader & 404$\pm$71 & 445$\pm$73 & 29$\pm$13 & 20$\pm$10 & 44$\pm$10 & 27$\pm$5 & 925$\pm$8 & 908$\pm$5 \\
 (Ours) planner, CNN reader & 238$\pm$100 & 193$\pm$79 & 1$\pm$2 & 1$\pm$2 & 13$\pm$5 & 2$\pm$2 & 868$\pm$10 & 648$\pm$101 \\
 (Ours) DAgger student, VLM reader & 572$\pm$61 & 580$\pm$52 & 52$\pm$18 & 38$\pm$9 & 19$\pm$10 & 11$\pm$8 & 164$\pm$27 & 153$\pm$43 \\
 (Ours) DAgger student, CNN reader & 525$\pm$153 & 549$\pm$114 & 20$\pm$5 & 4$\pm$2 & 11$\pm$6 & 2$\pm$3 & 97$\pm$25 & 202$\pm$127 \\

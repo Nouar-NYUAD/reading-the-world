@@ -1,24 +1,52 @@
 {
-  "date": "2026-12-13",
-  "title": "Reading the World: Pretrained Vision Readers for Interpretable World Models",
-  "scope": "Manuscript text, appendix, checklist, 38 cited sources, result aggregation, figures, tables and repository dependencies.",
-  "base_github_commit": "49685f559a726f36361635edea57e3bbc1143648",
-  "base_overleaf_commit": "2026e8fb652b13be1cd29fe54b47af7d04c4fb0b",
+  "date": "2026-12-15",
+  "title": "Reading the World: Pretrained Vision Models as Supervised State Readers",
+  "scope": "Revised manuscript, appendix and checklist; 44 cited-source metadata checks, citation support, reproducible reported tables/figures and repository dependencies. Prospective experiments are separately marked pending.",
+  "base_github_commit": "c855c3300e6581d809857eaab0f3a89d8dc3639c",
+  "base_overleaf_commit": "d16dc82",
   "source_checks": {
-    "references": 38,
-    "citation_key_occurrences": 71,
+    "references": 44,
+    "citation_key_occurrences": 77,
     "missing_citations": [],
-    "missing_crossrefs": [],
     "unused_references": [],
+    "missing_crossrefs": [],
     "figures": 3,
-    "tables": 13,
+    "tables": 14,
     "missing_explicit_main_body_mentions": [],
-    "original_performance_macro_changes": {},
-    "new_source_macros": {
-      "ScreenFrames": "500",
-      "ScreenUniqueAnswers": "30",
-      "TotalCpuHours": "9,388",
-      "TotalGpuHours": "608"
+    "python_files": 52,
+    "performance_macro_changes": {
+      "CfLunarVlmBase": {
+        "before": "32",
+        "after": "29"
+      },
+      "CfLunarVlmRcBase": {
+        "before": "22",
+        "after": "20"
+      },
+      "LunarPlanZVlm": {
+        "before": "32",
+        "after": "29"
+      },
+      "LunarPlanZVlmRc": {
+        "before": "22",
+        "after": "20"
+      },
+      "LunarPlanZVlmRcSd": {
+        "before": "11",
+        "after": "10"
+      },
+      "LunarPlanZVlmRet": {
+        "before": "94",
+        "after": "82"
+      },
+      "LunarPlanZVlmRetSd": {
+        "before": "37",
+        "after": "26"
+      },
+      "LunarPlanZVlmSd": {
+        "before": "17",
+        "after": "13"
+      }
     }
   },
   "citation_claim_audit": [
@@ -29,35 +57,27 @@
       "claim_matching_judgment": "VAE compression, learned latent dynamics, compact controller, and learning in imagination. Our VAE+MLP+CEM is an adaptation, not an exact reproduction of its recurrent controller.",
       "occurrences": [
         {
-          "line": 64,
+          "line": 69,
           "command": "\\citep{ha2018worldmodels,hafner2019planet,hafner2023dreamerv3}"
         },
         {
-          "line": 66,
+          "line": 71,
           "command": "\\citep{ha2018worldmodels,hafner2020dreamer}"
         },
         {
-          "line": 95,
+          "line": 103,
           "command": "\\citep{ha2018worldmodels}"
         },
         {
-          "line": 200,
+          "line": 212,
           "command": "\\citep{ha2018worldmodels}"
         },
         {
-          "line": 210,
+          "line": 222,
           "command": "\\citep{ha2018worldmodels}"
         },
         {
-          "line": 300,
-          "command": "\\citep{ha2018worldmodels}"
-        },
-        {
-          "line": 415,
-          "command": "\\citep{ha2018worldmodels}"
-        },
-        {
-          "line": 420,
+          "line": 313,
           "command": "\\citep{ha2018worldmodels}"
         },
         {
@@ -69,11 +89,19 @@
           "command": "\\citep{ha2018worldmodels}"
         },
         {
-          "line": 470,
+          "line": 439,
           "command": "\\citep{ha2018worldmodels}"
         },
         {
-          "line": 513,
+          "line": 444,
+          "command": "\\citep{ha2018worldmodels}"
+        },
+        {
+          "line": 491,
+          "command": "\\citep{ha2018worldmodels}"
+        },
+        {
+          "line": 561,
           "command": "\\citep{ha2018worldmodels}"
         }
       ],
@@ -87,11 +115,11 @@
       "claim_matching_judgment": "Learned stochastic/deterministic latent dynamics and online action selection by cross-entropy planning.",
       "occurrences": [
         {
-          "line": 64,
+          "line": 69,
           "command": "\\citep{ha2018worldmodels,hafner2019planet,hafner2023dreamerv3}"
         },
         {
-          "line": 96,
+          "line": 104,
           "command": "\\citep{hafner2019planet}"
         }
       ],
@@ -105,15 +133,15 @@
       "claim_matching_judgment": "Learning behavior by differentiating imagined trajectories and learned state values. Supports imagination actor motivation, not a claim of reproducing Dreamer.",
       "occurrences": [
         {
-          "line": 66,
+          "line": 71,
           "command": "\\citep{ha2018worldmodels,hafner2020dreamer}"
         },
         {
-          "line": 97,
+          "line": 105,
           "command": "\\citep{hafner2020dreamer,hafner2023dreamerv3}"
         },
         {
-          "line": 172,
+          "line": 184,
           "command": "\\citep{hafner2020dreamer}"
         }
       ],
@@ -127,35 +155,27 @@
       "claim_matching_judgment": "DreamerV3 learns environment dynamics and behavior by imagination from reward and observations. Published Nature title/year verified; arXiv predecessor has an earlier title.",
       "occurrences": [
         {
-          "line": 64,
+          "line": 69,
           "command": "\\citep{ha2018worldmodels,hafner2019planet,hafner2023dreamerv3}"
         },
         {
-          "line": 97,
+          "line": 105,
           "command": "\\citep{hafner2020dreamer,hafner2023dreamerv3}"
         },
         {
-          "line": 175,
+          "line": 187,
           "command": "\\citep{hafner2023dreamerv3}"
         },
         {
-          "line": 201,
+          "line": 213,
           "command": "\\citep{hafner2023dreamerv3}"
         },
         {
-          "line": 210,
+          "line": 222,
           "command": "\\citep{hafner2023dreamerv3}"
         },
         {
-          "line": 354,
-          "command": "\\citep{hafner2023dreamerv3}"
-        },
-        {
-          "line": 415,
-          "command": "\\citep{hafner2023dreamerv3}"
-        },
-        {
-          "line": 421,
+          "line": 373,
           "command": "\\citep{hafner2023dreamerv3}"
         },
         {
@@ -167,7 +187,15 @@
           "command": "\\citep{hafner2023dreamerv3}"
         },
         {
-          "line": 470,
+          "line": 439,
+          "command": "\\citep{hafner2023dreamerv3}"
+        },
+        {
+          "line": 445,
+          "command": "\\citep{hafner2023dreamerv3}"
+        },
+        {
+          "line": 491,
           "command": "\\citep{hafner2023dreamerv3}"
         }
       ],
@@ -181,7 +209,7 @@
       "claim_matching_judgment": "Probabilistic dynamics ensembles and trajectory sampling enable model-based planning on low-dimensional states.",
       "occurrences": [
         {
-          "line": 122,
+          "line": 132,
           "command": "\\citep{chua2018pets}"
         }
       ],
@@ -195,7 +223,7 @@
       "claim_matching_judgment": "Models offline dynamics in pretrained DINOv2 spatial patch features, then optimizes action sequences for goal features. Does not directly use named physical state as dynamics input.",
       "occurrences": [
         {
-          "line": 107,
+          "line": 117,
           "command": "\\citep{zhou2024dinowm}"
         }
       ],
@@ -209,7 +237,7 @@
       "claim_matching_judgment": "Action-conditioned long-horizon simulation using stateful latent representations, an LLM/diffusion mixed backbone and reconstruction. Kept description of video/latent modeling scoped to the source.",
       "occurrences": [
         {
-          "line": 97,
+          "line": 105,
           "command": "\\citep{pan2025worldmodel}"
         }
       ],
@@ -223,7 +251,7 @@
       "claim_matching_judgment": "Benchmarks frozen pretrained representations in DreamerV3/TD-MPC2; reports no general improvement in efficiency/generalization in the tested settings. Not a universal impossibility statement.",
       "occurrences": [
         {
-          "line": 108,
+          "line": 116,
           "command": "\\citep{schneider2024surprising}"
         }
       ],
@@ -237,7 +265,7 @@
       "claim_matching_judgment": "Replaces DreamerV3 vision CNN with CLIP or DINOv2; evaluates frozen, partial and full tuning and visual domain shifts. Prior CLIP-vs-DINO comparison acknowledged.",
       "occurrences": [
         {
-          "line": 109,
+          "line": 119,
           "command": "\\citet{pvr2025generalize}"
         }
       ],
@@ -251,11 +279,11 @@
       "claim_matching_judgment": "Randomized simulated rendering for transfer. Supports augmentation motivation; our recolouring scheme is our implementation.",
       "occurrences": [
         {
-          "line": 127,
+          "line": 137,
           "command": "\\citep{tobin2017domain}"
         },
         {
-          "line": 182,
+          "line": 194,
           "command": "\\citep{tobin2017domain}"
         }
       ],
@@ -269,7 +297,7 @@
       "claim_matching_judgment": "VLM-based robot action policy, pretrained visual features, fine-tuning and LoRA. Corrected author list to the published proceedings: removed Grace Lam and restored remaining listed authors.",
       "occurrences": [
         {
-          "line": 115,
+          "line": 125,
           "command": "\\citep{kim2024openvla}"
         }
       ],
@@ -283,7 +311,7 @@
       "claim_matching_judgment": "VLM generates desired-speed/headway control parameters for a lower-level MPC. Journal metadata differs from earlier arXiv title/author list; cite journal version.",
       "occurrences": [
         {
-          "line": 116,
+          "line": 126,
           "command": "\\citep{long2024vlmmpc}"
         }
       ],
@@ -297,7 +325,7 @@
       "claim_matching_judgment": "Semantic VLM embeddings fused with geometric, LiDAR and control feedback in a PPO observation space. Does not output named state for a learned dynamics model.",
       "occurrences": [
         {
-          "line": 117,
+          "line": 127,
           "command": "\\citep{blipfuseppo2025}"
         }
       ],
@@ -311,7 +339,7 @@
       "claim_matching_judgment": "VLM proposes/evaluates visual symbolic predicates and constructs a symbolic world state for planning. Distinction from continuous physical state is supported.",
       "occurrences": [
         {
-          "line": 117,
+          "line": 127,
           "command": "\\citep{pixels2predicates2025}"
         }
       ],
@@ -325,7 +353,7 @@
       "claim_matching_judgment": "Predicts point-based affordances/keypoints with LoRA; compares regression on final-token hidden state and natural-language coordinate output. Acknowledged as closely related VLM regression.",
       "occurrences": [
         {
-          "line": 118,
+          "line": 128,
           "command": "\\citep{tang2024kalie}"
         }
       ],
@@ -339,7 +367,7 @@
       "claim_matching_judgment": "Fine-tuned PaliGemma for vehicle plate recognition. Relevant only as prior specialized visual reading; no claim that it performs physical-state dynamics/control.",
       "occurrences": [
         {
-          "line": 74,
+          "line": 80,
           "command": "\\citep{aldahoul2025vehiclepaligemma}"
         }
       ],
@@ -353,7 +381,7 @@
       "claim_matching_judgment": "Four specialized fine-tuned PaliGemma models for facial attribute classification. Introduction now identifies this classification task explicitly.",
       "occurrences": [
         {
-          "line": 75,
+          "line": 81,
           "command": "\\citep{aldahoul2026facescan}"
         }
       ],
@@ -367,11 +395,11 @@
       "claim_matching_judgment": "Dynamics-uncertainty reward penalties for offline model-based RL. Our nearest-neighbor penalty is described as motivated by this work, not attributed as its formula.",
       "occurrences": [
         {
-          "line": 124,
+          "line": 134,
           "command": "\\citep{yu2020mopo,kidambi2020morel}"
         },
         {
-          "line": 166,
+          "line": 178,
           "command": "\\citep{yu2020mopo,kidambi2020morel}"
         }
       ],
@@ -385,11 +413,11 @@
       "claim_matching_judgment": "Pessimistic learned MDP limits model exploitation. Distinct from MOPO and our data-distance penalty; related-work wording corrected accordingly.",
       "occurrences": [
         {
-          "line": 124,
+          "line": 134,
           "command": "\\citep{yu2020mopo,kidambi2020morel}"
         },
         {
-          "line": 166,
+          "line": 178,
           "command": "\\citep{yu2020mopo,kidambi2020morel}"
         }
       ],
@@ -403,7 +431,7 @@
       "claim_matching_judgment": "Iterative learner-induced-distribution imitation with expert labels. Supports DAgger teacher/student training description.",
       "occurrences": [
         {
-          "line": 80,
+          "line": 86,
           "command": "\\citep{ross2011dagger}"
         }
       ],
@@ -417,7 +445,7 @@
       "claim_matching_judgment": "Privileged-information agent teaches an image-based agent that lacks privileged information at test time.",
       "occurrences": [
         {
-          "line": 125,
+          "line": 135,
           "command": "\\citep{chen2020lbc}"
         }
       ],
@@ -431,7 +459,7 @@
       "claim_matching_judgment": "Identifies original CarRacing environment and creator. Obstacles/penalties are our modifications and are separately described.",
       "occurrences": [
         {
-          "line": 135,
+          "line": 146,
           "command": "\\citep{klimov2016carracing}"
         }
       ],
@@ -445,7 +473,7 @@
       "claim_matching_judgment": "Credits simulator interface and LunarLander environment. Published proceedings author order/year retained rather than earlier arXiv metadata.",
       "occurrences": [
         {
-          "line": 138,
+          "line": 149,
           "command": "\\citep{towers2024gymnasium}"
         }
       ],
@@ -459,7 +487,7 @@
       "claim_matching_judgment": "Credits MuJoCo physics engine used by Reacher. The citation identifies the simulator, not evidence for our numerical results.",
       "occurrences": [
         {
-          "line": 139,
+          "line": 150,
           "command": "\\citep{todorov2012mujoco}"
         }
       ],
@@ -473,15 +501,15 @@
       "claim_matching_judgment": "Identifies the multimodal backbone family, including 2B/4B/8B dense variants. Our fine-tuning accuracy is empirical evidence of this paper.",
       "occurrences": [
         {
-          "line": 77,
+          "line": 83,
           "command": "\\citep{qwen3vl2025}"
         },
         {
-          "line": 299,
+          "line": 312,
           "command": "\\citep{qwen3vl2025}"
         },
         {
-          "line": 513,
+          "line": 561,
           "command": "\\citep{qwen3vl2025}"
         }
       ],
@@ -495,7 +523,7 @@
       "claim_matching_judgment": "Frozen pretrained weights with trainable low-rank adaptations. Supports attention adapters; does not imply random frozen weights cannot be adapted.",
       "occurrences": [
         {
-          "line": 76,
+          "line": 82,
           "command": "\\citep{hu2022lora}"
         }
       ],
@@ -509,7 +537,7 @@
       "claim_matching_judgment": "Cross-entropy iterative optimization over continuous/combinatorial problems. Supports CEM attribution.",
       "occurrences": [
         {
-          "line": 163,
+          "line": 175,
           "command": "\\citep{rubinstein1999cem}"
         }
       ],
@@ -523,7 +551,7 @@
       "claim_matching_judgment": "Prompt-driven vision model with detection, grounding and segmentation outputs. Screening performance is our own result, not attributed to this source.",
       "occurrences": [
         {
-          "line": 513,
+          "line": 561,
           "command": "\\citep{xiao2024florence2}"
         }
       ],
@@ -537,7 +565,7 @@
       "claim_matching_judgment": "MuJoCo-based continuous-control benchmark suite. Supports Ball-in-Cup provenance; our distance shaping is separately disclosed.",
       "occurrences": [
         {
-          "line": 140,
+          "line": 151,
           "command": "\\citep{tassa2018dmc}"
         }
       ],
@@ -551,11 +579,11 @@
       "claim_matching_judgment": "Identifies native multimodal Gemma 4 family including small models. Does not support any claim of equal training budgets.",
       "occurrences": [
         {
-          "line": 77,
+          "line": 83,
           "command": "\\citep{gemma4}"
         },
         {
-          "line": 299,
+          "line": 312,
           "command": "\\citep{gemma4}"
         }
       ],
@@ -569,15 +597,15 @@
       "claim_matching_judgment": "Self-supervised vision features; supports vision-only pretrained baseline identification. Language-not-required conclusion comes from our measured results.",
       "occurrences": [
         {
-          "line": 72,
+          "line": 77,
           "command": "\\citep{oquab2024dinov2}"
         },
         {
-          "line": 299,
+          "line": 312,
           "command": "\\citep{oquab2024dinov2}"
         },
         {
-          "line": 322,
+          "line": 336,
           "command": "\\citep{oquab2024dinov2}"
         }
       ],
@@ -591,11 +619,11 @@
       "claim_matching_judgment": "Local trajectory optimization with learned terminal value to estimate long-term return. Supports the terminal-value ablation motivation.",
       "occurrences": [
         {
-          "line": 123,
-          "command": "\\citep{hansen2022tdmpc}"
+          "line": 133,
+          "command": "\\citep{hansen2022tdmpc,hansen2024tdmpc2}"
         },
         {
-          "line": 370,
+          "line": 388,
           "command": "\\citep{hansen2022tdmpc}"
         }
       ],
@@ -609,7 +637,7 @@
       "claim_matching_judgment": "Fine-tuned Florence VLM localizes microscopic parasitic eggs. Relevant specialized localization self-citation; no control/world-model result implied.",
       "occurrences": [
         {
-          "line": 75,
+          "line": 81,
           "command": "\\citep{sien2026parasitic}"
         }
       ],
@@ -623,7 +651,7 @@
       "claim_matching_judgment": "Object-structured embeddings and relational dynamics learned contrastively without direct object-state labels.",
       "occurrences": [
         {
-          "line": 99,
+          "line": 107,
           "command": "\\citep{kipf2020cswm}"
         }
       ],
@@ -637,7 +665,7 @@
       "claim_matching_judgment": "Spatial autoencoder learns image feature points for local-model control without physical-state labels. Added published DOI and page range.",
       "occurrences": [
         {
-          "line": 100,
+          "line": 108,
           "command": "\\citep{finn2016dsae}"
         }
       ],
@@ -651,7 +679,7 @@
       "claim_matching_judgment": "Latent dynamics induces proportional controllability and interpretable goal discovery. Added published DOI and page range.",
       "occurrences": [
         {
-          "line": 101,
+          "line": 109,
           "command": "\\citep{jaques2021newtonianvae}"
         }
       ],
@@ -665,7 +693,7 @@
       "claim_matching_judgment": "Physically interpretable/aligned latent organization with multiple supervision types including physical-state labels. Does not support a claim of wholly unsupervised alignment.",
       "occurrences": [
         {
-          "line": 102,
+          "line": 110,
           "command": "\\citet{peper2025fourprinciples}"
         }
       ],
@@ -679,12 +707,96 @@
       "claim_matching_judgment": "Pretrains patch tokens with language/reconstruction/spatial objectives; frozen tokens are used in downstream world modeling, with supervised state probes for evaluation. Does not feed named regressed variables into the cited downstream dynamics pipeline.",
       "occurrences": [
         {
-          "line": 110,
+          "line": 120,
           "command": "\\citep{liu2026alps}"
         }
       ],
       "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2610.30120",
       "metadata_http_status": 200
+    },
+    {
+      "key": "parisi2022pvr",
+      "source_parts_reviewed": "PMLR 162 proceedings abstract and publication record",
+      "claim_matching_judgment": "Pretrained frozen visual features support model-free control; cited as prior pretrained vision for control, not as a named-state world model.",
+      "source_url": "https://proceedings.mlr.press/v162/parisi22a.html",
+      "metadata_url": "https://proceedings.mlr.press/v162/parisi22a.html",
+      "metadata_http_status": 200,
+      "occurrences": [
+        {
+          "line": 116,
+          "command": "\\citep{parisi2022pvr}"
+        }
+      ]
+    },
+    {
+      "key": "assran2025vjepa2",
+      "source_parts_reviewed": "Author arXiv abstract and model description",
+      "claim_matching_judgment": "Self-supervised video representations and an action-conditioned latent world model support robot planning; does not regress the named physical state used here.",
+      "source_url": "https://doi.org/10.48550/arXiv.2506.09985",
+      "metadata_url": "https://api.datacite.org/dois/10.48550/arXiv.2506.09985",
+      "metadata_http_status": 200,
+      "occurrences": [
+        {
+          "line": 117,
+          "command": "\\citep{assran2025vjepa2}"
+        }
+      ]
+    },
+    {
+      "key": "pinto2018asymmetric",
+      "source_parts_reviewed": "Official RSS 2018 proceedings abstract and BibTeX",
+      "claim_matching_judgment": "An image-based actor is trained with a critic using full state. Supports privileged training for image-based control, not equivalence to DAgger.",
+      "source_url": "https://doi.org/10.15607/RSS.2018.XIV.008",
+      "metadata_url": "https://www.roboticsproceedings.org/rss14/p08.html",
+      "metadata_http_status": 200,
+      "occurrences": [
+        {
+          "line": 135,
+          "command": "\\citep{pinto2018asymmetric}"
+        }
+      ]
+    },
+    {
+      "key": "hansen2021soda",
+      "source_parts_reviewed": "Author arXiv abstract and Crossref publication record",
+      "claim_matching_judgment": "Augmentation regularizes visual representation learning for control and generalization. The revised text no longer attributes our colour randomization scheme to SODA.",
+      "source_url": "https://doi.org/10.1109/ICRA48506.2021.9561103",
+      "metadata_url": "https://api.crossref.org/works/10.1109/ICRA48506.2021.9561103",
+      "metadata_http_status": 200,
+      "occurrences": [
+        {
+          "line": 138,
+          "command": "\\citep{kostrikov2021drq,hansen2021soda}"
+        }
+      ]
+    },
+    {
+      "key": "hansen2024tdmpc2",
+      "source_parts_reviewed": "Author arXiv description and official ICLR publication",
+      "claim_matching_judgment": "Learned implicit latent dynamics and terminal value support local trajectory optimization. Cited as a model-based control framework.",
+      "source_url": "https://openreview.net/forum?id=Oxh5CstDJU",
+      "metadata_url": "https://openreview.net/forum?id=Oxh5CstDJU",
+      "metadata_http_status": 200,
+      "occurrences": [
+        {
+          "line": 133,
+          "command": "\\citep{hansen2022tdmpc,hansen2024tdmpc2}"
+        }
+      ]
+    },
+    {
+      "key": "kostrikov2021drq",
+      "source_parts_reviewed": "Author arXiv abstract and ICLR metadata",
+      "claim_matching_judgment": "Image augmentation regularizes learning control from pixels. Not cited as evidence for all colour-shift robustness claims.",
+      "source_url": "https://openreview.net/forum?id=GY6-6sTvGaf",
+      "metadata_url": "https://openreview.net/forum?id=GY6-6sTvGaf",
+      "metadata_http_status": 200,
+      "occurrences": [
+        {
+          "line": 138,
+          "command": "\\citep{kostrikov2021drq,hansen2021soda}"
+        }
+      ]
     }
   ],
   "self_citations": {
@@ -1464,26 +1576,131 @@
     ]
   },
   "code_validation": {
-    "python_files": 48,
+    "python_files": 52,
     "python_syntax_errors": [],
-    "shell_files": 74,
-    "shell_syntax_errors": {},
-    "missing_code_dependencies": {}
+    "validation_selection_fixture_checks": {
+      "validation_only_selection_passed": true,
+      "incomplete_run_refused": true
+    },
+    "shell_scripts": 81,
+    "syntax_errors": {}
   },
   "remaining_scientific_limits": [
-    "Three training seeds with descriptive comparisons",
-    "Whole-method what-if varies readers with a fixed world model",
-    "Ball-in-Cup what-if does not beat the zero-effect reference; CarRacing intervention modeling remains weak",
-    "Random-init DINO uses full training while pretrained DINO uses LoRA; optimization is not fully matched",
-    "Historical GPU training did not use a preserved original environment lockfile; requirements-training.txt is the observed finalization snapshot"
+    "Empirical supervised-state study; physical interpretability is imposed by chosen labels",
+    "Three training seeds and descriptive comparisons",
+    "Whole-method what-if varies reader seeds with one fixed world model",
+    "CarRacing intervention dynamics remain inadequate; Ball-in-Cup no-effect reference is stronger",
+    "Random-init tuning searches three learning rates on one validation seed; full-weight pretrained control uses the first schedule",
+    "Architecture, resolution and training budgets differ between backbones",
+    "Historical training did not preserve an original environment lockfile; requirements-training.txt is a finalization snapshot",
+    "New validation/replay/paired DAgger experiments are pending and supply no manuscript outcome"
   ],
-  "file_parity_protocol": "After publication, fetch both main branches and compare complete tracked file names and Git blob IDs; independent commit histories are retained.",
+  "file_parity_protocol": "Fetch both remotes after deployment and compare their complete tracked file names, modes and Git blob IDs.",
   "pdf_validation": {
-    "pages": 25,
+    "pages": 27,
     "main_content_pages": 9,
-    "references_begin_on_page": 9,
+    "references_begin_on_page": 10,
     "missing_glyph_or_crossref_markers": [],
-    "all_pages_rendered_and_visually_checked": true
+    "all_pages_rendered_and_visually_checked": true,
+    "per_variable_table_fonts_pt": [
+      7.43,
+      7.32
+    ],
+    "previous_per_variable_table_fonts_pt": [
+      5.24,
+      5.18
+    ]
   },
-  "portable_generation": "Generated TeX uses LF line endings; byte comparison is portable across Windows/Linux."
+  "portable_generation": "Generated TeX uses LF line endings; byte comparison is portable across Windows/Linux.",
+  "canonical_lunar_evaluation": {
+    "raw_mean_returns_first": [
+      134.94711285899487,
+      102.50270994908077,
+      44.50676997105056
+    ],
+    "raw_mean_returns_tuned": [
+      98.01853136641373,
+      102.5027099490808,
+      44.506769971050545
+    ],
+    "landing_rates_first": [
+      0.5,
+      0.36666666666666664,
+      0.1
+    ],
+    "landing_rates_tuned": [
+      0.4,
+      0.36666666666666664,
+      0.1
+    ],
+    "finding": "Difference is localized to training seed 0; both records point to the same model and reader paths, P=15, candidates=128, lambda=10, no fusion. Archived code versions differ. Exact causal attribution remains unverified.",
+    "source_evidence": {
+      "first_job": "19712886",
+      "tuned_job": "19776866",
+      "snapshot_archive": "/archive/naa9497/carracing-code-snapshots-2026-12-13.tar",
+      "classes": {
+        "WorldModel": {
+          "19712886": "4240c1734403f5b03feaed19734eea559608d11b29bcd6363c8d992b7cc9e3f0",
+          "19776866": "4240c1734403f5b03feaed19734eea559608d11b29bcd6363c8d992b7cc9e3f0"
+        },
+        "CEM": {
+          "19712886": "735805602cf346baf43a52e5be054dc2d9c07cebba990103fca9eddf21c5de71",
+          "19776866": "a071c7e4511dda4e7f7d778f75e12ae84444ced7856901f6fe8aa31a42207b3a"
+        }
+      },
+      "reward_operation_order_check": {
+        "float32_inputs": 10000,
+        "unequal": 107,
+        "max_abs_diff": 1.52587890625e-05,
+        "interpretation": "A verified numerical change, not proof that it caused the historical return difference."
+      }
+    },
+    "date": "2026-12-15",
+    "canonical_rule": "For identical LunarLander Qwen configurations, use the post-search implementation evaluations (fix/main for seed 0; seeds/lunar/fix for seeds 1 and 2) in both main and backbone tables. No historical raw file is edited.",
+    "selected_seed0": {
+      "directory": "results/lunar/fix/main",
+      "prefixes": [
+        "planner_vlm2",
+        "planner_vlm2_rc"
+      ]
+    },
+    "legacy_seed0": {
+      "directory": "results/lunar/main",
+      "prefixes": [
+        "planner_vlm2",
+        "planner_vlm2_rc"
+      ]
+    },
+    "fresh_replay_job": "19897945",
+    "fresh_replay_status": "Pending at publication; no new outcomes are claimed."
+  },
+  "revision_changes": [
+    "Accepted Yasir merge and empirical supervised-state framing",
+    "Removed a combined agent chosen from test performance; individual controllers reported",
+    "Corrected Gemma whole-panel budgets and actual counts",
+    "Corrected OneCycleLR versus constant schedules",
+    "Used the later implementation consistently for identical LunarLander Qwen configurations",
+    "Added prospective paired DAgger and validation code, with results not yet claimed",
+    "Builder synchronizes the aggregate results/all.json as well as tables and macros",
+    "Refreshed README previews and source audit",
+    "Regrouped per-variable table task labels and reduced column padding, improving fonts from about 5.2pt to over 7.3pt"
+  ],
+  "prospective_experiment_status": "Queued/running functional smoke checks on 15 December; no new scientific outcome is included in the manuscript.",
+  "reproduction_checks": {
+    "generated_tables": 14,
+    "numeric_macro_files": 1,
+    "reported_tex_comparison": "byte-for-byte",
+    "aggregate_json_comparison": {
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-09,
+      "reason": "Negligible NumPy/BLAS platform roundoff; printed manuscript values still match exactly."
+    },
+    "fresh_staged_source_replay": {
+      "passed": true,
+      "raw_archive_files": 19186,
+      "byte_identical_tex_outputs": 15,
+      "aggregate_json_files_checked": 2,
+      "source_snapshot": "Git staged tree, isolated directory; no untracked result files available"
+    }
+  }
 }
