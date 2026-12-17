@@ -2318,5 +2318,36 @@
       "ResNet-18 reader R^2 added to the ResNet table with a Gemma 4 reference row; Gemma 4 reads LunarLander, Reacher and Ball-in-Cup more accurately than both ResNet-18 variants in every seed (asserted by the generator), and the ImageNet ResNet-18 reads CarRacing better",
       "Gemma 4 lands four times as often as the ImageNet ResNet-18 on LunarLander (ratio asserted by the generator)"
     ]
+  },
+  "literature_check_2026_12_18": {
+    "date": "2026-12-18",
+    "scope": "Search for prior work that reads named continuous physical state from pixels, learns a world model on it, and checks what-if/intervention predictions against a simulator",
+    "added_references": [
+      "baradel2020cophy",
+      "janny2022filteredcophy",
+      "wu2017deanimation",
+      "christou2026structure",
+      "balestriero2026counterfactual",
+      "dong2026visualstructure",
+      "sandilya2026identifiable"
+    ],
+    "closest_prior_work": "Sandilya et al. (arXiv:2610.07028) align frozen diffusion latents with physical state, learn dynamics on it and compare command interventions with the simulator; no encoder fine-tuning, no state interventions, no planning or control, no colour shift",
+    "related_work_changes": [
+      "World models from pixels: CoPhy, Filtered-CoPhy, visual de-animation and Christou et al. cited; Gap now also covers interventions without an agent",
+      "Pretrained vision for model-based control: Balestriero et al., Dong et al. and Sandilya et al. cited; the clause 'the pretrained features remain the latent of the world model' removed because it does not hold for Sandilya et al.; Gap now says 'learned, planned with and intervened on'"
+    ],
+    "checked_not_cited": [
+      "Peper et al. 2025 (already cited): the LunarLander position shift is an equivariance training loss, not a simulator-checked intervention",
+      "arXiv:2412.12870, 2604.07712, 2605.30542, 2606.15032, 2608.11601, 2609.37378, 2610.02860, 2611.01039, 2611.33745: no named state read from pixels on which a world model is learned and intervened on, or no reported results"
+    ],
+    "pdf_validation": {
+      "pages": 29,
+      "main_content_pages": 9,
+      "references_begin_on_page": 10,
+      "references": 51,
+      "overfull_boxes": 0,
+      "undefined_references": 0,
+      "pdf_sha256": "8428d983df144b7addd35f7adc65e7852cca5ea5e9e97bd9cbae3018cd636f62"
+    }
   }
 }

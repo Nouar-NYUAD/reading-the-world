@@ -111,9 +111,12 @@ models~\citep{kipf2020cswm} learn object slots without labels. Other work gives 
 spatial autoencoders~\citep{finn2016dsae} learn image feature points for control and
 NewtonianVAE~\citep{jaques2021newtonianvae} a latent in which proportional control works, both without state labels,
 while \citet{peper2025fourprinciples} set out principles for physically interpretable world models, including
-supervised alignment of the latent with known physical states. \emph{Gap:} these works study learned physical
-coordinates or the principle of aligning them; we evaluate fine-tuned pretrained vision readers of specified continuous
-simulator variables, together with learned dynamics, planning and simulator-checked what-if predictions.
+supervised alignment of the latent with known physical states. CoPhy~\citep{baradel2020cophy,janny2022filteredcophy}
+predicts from video the effect of moving an object and checks it in simulation; visual
+de-animation~\citep{wu2017deanimation} and \citet{christou2026structure} read object states or pendulum angles from images.
+\emph{Gap:} these works study learned physical coordinates, the principle of aligning them, or interventions without an
+agent; we evaluate fine-tuned pretrained vision readers of specified continuous simulator variables, together with
+learned dynamics, planning and simulator-checked what-if predictions.
 
 \emph{Pretrained vision for model-based control.} Frozen pretrained encoders can feed model-free
 policies~\citep{parisi2022pvr} but often do not help model-based reinforcement learning (RL)~\citep{schneider2024surprising};
@@ -121,9 +124,12 @@ DINO-WM~\citep{zhou2024dinowm} learns a world model on frozen pretrained patch f
 plans in the latent of a self-supervised video model;
 \citet{pvr2025generalize} put frozen and fine-tuned CLIP and DINOv2 encoders into DreamerV3 and find that they help
 under visual shifts; ALPS~\citep{liu2026alps} pretrains an encoder whose tokens carry physical state for world models.
-\emph{Gap:} in these methods the pretrained features remain the latent of the world model; none of them fine-tunes the
-encoder to output named continuous physical variables on which the world model is learned and intervened on. We do so,
-and compare two VLMs, DINOv2 and a CNN, and ablate augmentation.
+Closer to us, a state readout on frozen DINOv2 features scores counterfactual action
+effects~\citep{balestriero2026counterfactual}, frozen features' state regression predicts control
+quality~\citep{dong2026visualstructure}, and \citet{sandilya2026identifiable} align frozen diffusion latents with
+physical state, learn dynamics on it and check command interventions in simulation.
+\emph{Gap:} none of them fine-tunes the encoder to output named continuous physical variables on which the world model
+is learned, planned with and intervened on. We do so, and compare two VLMs, DINOv2 and a CNN, and ablate augmentation.
 
 \emph{VLMs for control.} Vision--language--action models fine-tune a VLM to output actions~\citep{kim2024openvla}, so
 the state stays implicit. VLMs have also set the parameters of a model-predictive controller~\citep{long2024vlmmpc},
