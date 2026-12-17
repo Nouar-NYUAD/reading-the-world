@@ -39,7 +39,8 @@ positions, velocities, road geometry and obstacles; offline expert trajectories 
 (and recorded CarRacing rewards). A planner controls the agent and teaches a fast policy. We evaluate
 Qwen3-VL-2B, Gemma~4~E2B, the vision-only DINOv2 and a scratch CNN on CarRacing with obstacles, LunarLander, MuJoCo
 Reacher and DeepMind Control Ball-in-Cup, with three training seeds and unseen colours. Under the shared controller settings, every pretrained reader
-fine-tuned with LoRA has higher mean control performance than our CNN on every task. DINOv2 is comparable to
+fine-tuned with LoRA has higher mean control performance than our CNN on every task; a matched ResNet-18 from scratch is
+comparable except on LunarLander, and ImageNet initialisation improves it. DINOv2 is comparable to
 Qwen3-VL, so language is not required; from random weights, even with a tuned learning rate, DINOv2 fails on three
 tasks and keeps much less of its CarRacing control in unseen colours; frozen, it is worse than with LoRA on every task. The World
 Models variational autoencoder (VAE) performs poorly on the three small-object tasks. DreamerV3 has higher mean
@@ -238,7 +239,9 @@ reader is better than the CNN reader on every task: LunarLander \LunarPlanVlm\% 
 \BicPlanVlmRc\ vs.\ \BicPlanCnnRc), and the CarRacing planner \ObstPlanVlm\ vs.\ \ObstPlanCnn. The CNN reads the
 state less well (except the CarRacing velocities) and loses much more in unseen colours (Table~\ref{tab:readers}: mean $R^2$ over the
 state variables). On CarRacing the gap between the students is small (\ObstStudVlm\ vs.\ \ObstStudCnn): DAgger
-trains each student on the states its own reader produces, which may hide much of the reader's error.
+trains each student on the states its own reader produces, which may hide much of the reader's error. A student on the
+same frozen DINOv2 reader's pre-head features matches or beats one on the read state except on Reacher, though not
+in unseen colours on LunarLander and Reacher (Table~\ref{tab:ctl_bottleneck}): the named state aids interpretation more than control.
 
 Which controller works best depends on the task. On CarRacing and LunarLander the DAgger student beats the planner on
 the same read state (\ObstStudVlm\ vs.\ \ObstPlanVlm; \LunarStudVlm\% vs.\ \LunarPlanVlm\%); on Reacher and Ball-in-Cup it falls
@@ -253,7 +256,9 @@ DreamerV3 trained on the standard colours is the strongest system in the trainin
 LunarLander (\LunarDream\% landed) and Reacher (\ReacherDream\%), and on par with our planner on Ball-in-Cup
 (\BicDream\ vs.\ \BicPlanVlm). In unseen colours it collapses on three tasks (\ObstDreamRc, \LunarDreamRc\%,
 \ReacherDreamRc\%) and drops to \BicDreamRc\ on Ball-in-Cup. Table~\ref{tab:main} reports each of our three controllers separately;
-we do not select a combined agent using test performance. Comparing these with unaugmented DreamerV3 is unfair:
+we do not select a combined agent using test performance; choosing on twelve validation resets instead picks the
+student on CarRacing and LunarLander and the planner on Reacher and Ball-in-Cup (Table~\ref{tab:ctl_selection}).
+Comparing these with unaugmented DreamerV3 is unfair:
 our readers are trained with recolouring. With recolouring, DreamerV3 outperforms all three Qwen-based controllers
 on CarRacing (\ObstDreamAugRc), LunarLander (\LunarDreamAugRc\%) and Ball-in-Cup (\BicDreamAugRc) in unseen colours.
 On Reacher its \ReacherDreamAugRc\% is below the planner's \ReacherPlanVlmRc\% and imagination actor's
@@ -261,7 +266,8 @@ On Reacher its \ReacherDreamAugRc\% is below the planner's \ReacherPlanVlmRc\% a
 as the test does and our reader only saw pixel jitter.
 Colour robustness therefore comes largely from augmentation. What the pretrained reader adds is a
 reader that is better than a CNN under the same augmentation (Table~\ref{tab:readers}), part of the robustness even
-without augmentation (Section~\ref{sec:norc}), and the readable state.
+without augmentation (Section~\ref{sec:norc}), and the readable state. Linear probes of the frozen DreamerV3 latent
+decode the named state in training colours ($R^2$ \DpLunar--\DpReacher\ on the games) but far less in unseen ones (Table~\ref{tab:ctl_probes}).
 
 \subsection{What-if prediction: reading and dynamics limits}\label{sec:whatif}
 \begin{table}[!tbp]\centering\small\setlength{\tabcolsep}{4pt}
@@ -353,8 +359,10 @@ accurately in training colours than random init with that schedule, but its agen
 the head trained, DINOv2 reads every task less accurately in training colours than with LoRA or our CNN (mean $R^2$
 \RtwoLunarDinofz, \RtwoReacherDinofz, \RtwoBicDinofz\ and \RtwoObstDinofz, same task order), and its agent is worse than with LoRA on
 every task (CarRacing student \ObstStudDinofz\ vs.\ \ObstStudDino). In these tested DINOv2 configurations, pretraining
-and encoder adaptation improve control on three tasks and colour robustness on CarRacing; broader training from
-scratch remains untested.
+and encoder adaptation improve control on three tasks and colour robustness on CarRacing. A matched ResNet-18 from scratch
+($224\times224$ pixels, all weights, validation-chosen learning rate, the planner) is a much stronger reader than our
+CNN, comparable to the pretrained readers except on LunarLander (\RnLunarScratch\% landed); ImageNet initialisation
+improves it on three tasks and on all four in unseen colours (Table~\ref{tab:ctl_resnet}).
 
 \subsection{Readers without colour augmentation}\label{sec:norc}
 To separate what the VLM's pretraining contributes from what the augmentation contributes, we trained the VLM and CNN
@@ -370,11 +378,10 @@ in unseen colours. Without augmentation the pretrained reader thus keeps part of
 \subsection{How much data}
 \begin{figure}[!tbp]\centering
 \includegraphics[width=\linewidth]{figures/data.pdf}
-\caption{Return against the simulator steps of data. Ours (markers): test return with readers and world model
-trained on part of the expert data (one-step world model, no velocity fusion, $\lambda$ re-tuned per size, so the
-full-data points differ from Table~\ref{tab:main}; CarRacing: the DAgger student); mean $\pm$ sd over three training seeds.
-DreamerV3~\citep{hafner2023dreamerv3} (lines): training-episode return during online learning, mean of three seeds.
-Measured differently: data budgets, not a controlled sample-efficiency comparison.}
+\caption{Return against the simulator steps of data. Ours (markers): test return, readers and world model trained on
+part of the expert data (one-step world model, no velocity fusion, $\lambda$ re-tuned per size, so full-data points
+differ from Table~\ref{tab:main}; CarRacing: the student), mean $\pm$ sd over three seeds. DreamerV3~\citep{hafner2023dreamerv3}
+(lines): training-episode return, mean of three seeds. Data budgets, not a controlled sample-efficiency comparison.}
 \label{fig:data}
 \end{figure}
 Figure~\ref{fig:data} plots return against the amount of data. Our agent needs a reader that has seen enough data: with
@@ -382,37 +389,27 @@ a tenth of the CarRacing episodes or a twentieth of the LunarLander episodes the
 drive or land. At the amount of data our agents use, DreamerV3's training return is \DreamAtObst\ on CarRacing and
 \DreamAtBic\ on Ball-in-Cup---higher than ours---but \DreamAtLunar\ on LunarLander and \DreamAtReacher\ on Reacher, below
 our planner; DreamerV3 then continues to improve with more online interaction, without expert data or state labels.
-
-\subsection{What did not help}
-Ten-step fine-tuning of the world model, chosen for Ball-in-Cup and Reacher, lowered the CarRacing planner and its
-students (Appendix~\ref{app:settings}). On CarRacing, planning costs written in the state (for leaving the road or touching a
-block) and growing the world model's data with the planner's own episodes lowered the return on the tuning tracks;
-temporal smoothing of the readings did not transfer to test tracks.
-A learned terminal value for the planner as in TD-MPC~\citep{hansen2022tdmpc} (the imagination actor's critic)
-lowered the tuning return on every task (without / with it: CarRacing
-\ValBaseObst\ / \ValBestObst, LunarLander \ValBaseLunar\ / \ValBestLunar, Reacher \ValBaseReacher\ / \ValBestReacher,
-Ball-in-Cup \ValBaseBic\ / \ValBestBic).
+Changes that did not help are listed in Appendix~\ref{app:settings}.
 
 \FloatBarrier
 \section{Limitations}\label{sec:limits}
-The reader and the world model are trained with simulator labels (the CNN and DINOv2 readers use the same labels) on
-offline data from noisy expert controllers; DreamerV3 needs neither. The comparison with DreamerV3 also differs in input
-($64\times64$ frames) and, on Ball-in-Cup, in action repeat (1 for DreamerV3, 4 for our agent). The randomly initialised DINOv2's
-learning rate was chosen from three values on one seed, and the pretrained DINOv2 with all weights trained used the
-untuned first schedule; the backbones' training budgets differ (Table~\ref{tab:backbone}). With three seeds, small differences (e.g.\ the CarRacing students) are not conclusive. The whole-method what-if test
-uses one world model. On CarRacing and LunarLander the test colourings come from the same random family as the training
-augmentation, so ``unseen'' means unseen colours, not an unseen kind of change. DINOv2 was tested with colour
-augmentation only. A one-pixel blur lowers the CarRacing students' returns by 18--53\% (Table~\ref{tab:perturb}). What-if predictions from pixels are limited by the reader, and on CarRacing by a world model that
-misses the car's physics. The scenes are simulated with a fixed camera, and reading adds GPU inference at each decision.
+The reader and the world model are trained with simulator labels on offline data from noisy expert controllers;
+DreamerV3 needs neither, and its comparison also differs in input ($64\times64$ frames) and, on Ball-in-Cup, in action
+repeat (1 against our 4). The random-init DINOv2's learning rate was chosen from three values on one seed, the
+all-weights DINOv2 used the untuned first schedule, and the backbones' training budgets differ (Table~\ref{tab:backbone}).
+With three seeds, small differences are not conclusive. The whole-method what-if test uses one world model. On CarRacing
+and LunarLander the test colourings share the training augmentation's random family; DINOv2 was only tested with augmentation. Re-run with the released code, the seed-0 LunarLander
+Qwen3-VL planner lands \ReplayLunar\% instead of the reported \ReportedLunarZero\% (Appendix~\ref{app:settings}). A one-pixel
+blur lowers the CarRacing students' returns by 18--53\% (Table~\ref{tab:perturb}). What-if predictions are limited
+by the reader and, on CarRacing, missing car physics; the camera is fixed and reading adds GPU inference.
 
 \section{Conclusion}\label{sec:concl}
-Supervised adaptation of pretrained vision models provides readable physical states for learned dynamics and
-control on four tasks. The empirical advantage over our CNN and VAE baselines depends on the setting; recoloured
-DreamerV3 outperforms all three Qwen-based controllers on three tasks in unseen colours. A named state makes
-interventions easy to specify, but useful predictions require both accurate readings and adequate dynamics.
-Gemma and moved-scene Qwen improve over no effect on LunarLander and Reacher; CarRacing and Ball-in-Cup remain failures.
-\emph{Code and data:}
-\url{https://github.com/Nouar-NYUAD/reading-the-world} (release \texttt{results-v5}; Appendix~\ref{app:settings}).
+Fine-tuned pretrained vision models provide readable physical states for learned dynamics and control on four
+tasks. Their advantage over our baselines depends on the setting; a matched ResNet-18 from scratch narrows it
+except on LunarLander, and recoloured DreamerV3 outperforms the Qwen-based controllers on three tasks in
+unseen colours. A named state makes interventions easy to specify, but useful predictions need accurate readings and
+adequate dynamics: CarRacing and Ball-in-Cup remain failures. \emph{Code and data:}
+\url{https://github.com/Nouar-NYUAD/reading-the-world} (release \texttt{results-v6}).
 
 \FloatBarrier
 \bibliographystyle{plainnat}
@@ -467,7 +464,11 @@ $\lambda=10$ / 3 / 3 on LunarLander / Reacher / Ball-in-Cup, one-step MLP, no ve
 without recolouring or with moved scenes, were chosen before the search. LunarLander's Qwen settings coincide, so both rows use the later implementation's
 evaluation: seed 0 returns 98.02 with 40\% landed; a legacy implementation returned 134.95 with 50\% under the same
 recorded settings. Seeds 1 and 2 agree. Historical files remain released; \texttt{docs/lunar-provenance.json} records
-the source versions. These rows do not measure a tuning gain. Imagination actor:
+the source versions. A fresh run of the released code on the same checkpoints reproduces the legacy evaluation
+exactly (\ReplayLunarLegacyMatch\ of 30 returns within $10^{-6}$ in both colourings: \ReplayLunar\% landed, unseen
+\ReplayLunarRc\%, against the reported \ReportedLunarZero\% and \ReportedLunarZeroRc\%), not the later one; with it the
+mean over seeds would be \ReplayLunarMean\% (unseen \ReplayLunarMeanRc\%) instead of \LunarPlanVlm\% (\LunarPlanVlmRc\%).
+These rows do not measure a tuning gain. Imagination actor:
 penalty, imagination horizon (15 or 30), world model and snapshot chosen the same way. The multi-step world model was
 not chosen for CarRacing; with it the planner on the simulator state scores lower than with the one-step model, and the
 students it teaches as well (this was tested after the CarRacing settings had been fixed and did not change them). In
@@ -482,9 +483,17 @@ The randomly initialised DINOv2 uses the pretrained DINOv2's batch, epochs and u
 DINOv2 with all weights trained and the frozen DINOv2 (only its head trained). The tuned random-init DINOv2 has three times as many epochs and updates, gradient-norm
 clipping at 1.0 and, on CarRacing, the games' warm-up and cosine learning-rate schedule; its learning rate is the one
 with the highest validation $R^2$ for training seed 0 (Table~\ref{tab:sweep}), and that seed's sweep reader is reused.
+\emph{What did not help.} Ten-step fine-tuning of the world model, chosen for Ball-in-Cup and Reacher, lowered the CarRacing planner and its
+students. On CarRacing, planning costs written in the state (for leaving the road or touching a
+block) and growing the world model's data with the planner's own episodes lowered the return on the tuning tracks;
+temporal smoothing of the readings did not transfer to test tracks.
+A learned terminal value for the planner as in TD-MPC~\citep{hansen2022tdmpc} (the imagination actor's critic)
+lowered the tuning return on every task (without / with it: CarRacing
+\ValBaseObst\ / \ValBestObst, LunarLander \ValBaseLunar\ / \ValBestLunar, Reacher \ValBaseReacher\ / \ValBestReacher,
+Ball-in-Cup \ValBaseBic\ / \ValBestBic).
 Compute: all jobs of this
 project, including tuning, preliminary and failed runs, used about \TotalGpuHours\ GPU-hours (NVIDIA A100) and
-\TotalCpuHours\ CPU core-hours (accounting snapshot, 14 December 2026). Table~\ref{tab:compute} gives the resources and wall time of each kind of run; every GPU job used
+\TotalCpuHours\ CPU core-hours (accounting snapshot, 17 December 2026). Table~\ref{tab:compute} gives the resources and wall time of each kind of run; every GPU job used
 one NVIDIA A100 (40 or 80\,GB).
 
 \begin{table}[h]
@@ -523,7 +532,7 @@ $d_{\mathrm{ref}}$ is the 95\% quantile of nearest-neighbour distances within th
 hidden layers of 128 units. \emph{Imagination actor}: 20,000 updates, batch 1024, $\gamma=0.99$, $\lambda$-return
 $0.95$, learning rate $3\cdot10^{-4}$ for actor and critic.
 
-Reproduction inputs: release \texttt{results-v5} contains per-episode results, reader/what-if metrics, training curves,
+Reproduction inputs: release \texttt{results-v6} contains per-episode results, reader/what-if metrics, training curves,
 tuning choices and original frozen-screening arrays. The repository also contains the eight original Figure~\ref{fig:envs}
 example frames, screening score files, direct numeric answers and the frozen accounting snapshot.
 \texttt{code/paper\_v4.py} and \texttt{code/paper\_assets.py} regenerate all tables, figures and numerical macros from
@@ -531,6 +540,44 @@ these files. Reader update counts are excerpted in \texttt{results/reader\_train
 trajectories and trained checkpoints are omitted for size; the data-collection and training scripts regenerate them.
 
 \FloatBarrier
+\section{Supplementary controls}\label{app:controls}
+Four controls were run after the main study with protocols fixed in advance (\texttt{docs/}); all tasks and three
+seeds are reported, including adverse outcomes. \emph{Controller choice} (Table~\ref{tab:ctl_selection}): planner or
+student, chosen by the mean return of the Qwen3-VL controllers on twelve validation resets in the training colours,
+never on test seeds. \emph{Student input} (Table~\ref{tab:ctl_bottleneck}): DAgger students on the read state or on the
+pre-head features of the same frozen, state-supervised DINOv2 reader, with the same teacher labels and optimisation;
+both inputs inherit the reader's simulator-state supervision, so this does not test an encoder trained without state
+labels. \emph{ResNet-18} (Table~\ref{tab:ctl_resnet}): a reader of the same architecture from scratch or from ImageNet
+weights. \emph{DreamerV3 probes} (Table~\ref{tab:ctl_probes}): ridge readouts of the named state from the frozen latent of
+the trained DreamerV3 agents; a limited readout, so a low $R^2$ does not show that the information is absent.
+\begin{table}[!htbp]\centering\small
+\caption{Controller chosen on validation (Qwen3-VL reader): mean return over 12 validation resets and three training
+seeds, $\pm$ sd over seeds; bold: chosen (ties would go to the planner). Test: the chosen controller's result from
+Table~\ref{tab:main} (LunarLander: landed \%; Reacher: on target \%).}\label{tab:ctl_selection}
+\input{tables/controls_selection.tex}
+\end{table}
+\begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Student input with the same frozen DINOv2 reader: the read state $(s_t,s_{t-1})$ or the pre-head features (class
+and mean patch tokens) of the current and previous frame; same teacher labels, two hidden layers of 128 units and
+optimisation; test seeds, mean $\pm$ sd over three training seeds.}\label{tab:ctl_bottleneck}
+\input{tables/controls_bottleneck.tex}
+\end{table}
+\begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Matched ResNet-18 readers: all weights trained, $224\times224$ pixels per frame, the pretrained readers' head,
+data, augmentation and splits, OneCycle schedule with gradient clipping at 1.0; learning rate chosen from
+$\{10^{-4},3\cdot10^{-4},10^{-3}\}$ on training seed 0's validation $R^2$. Controller: the planner with the first settings,
+also on CarRacing (not the student of Table~\ref{tab:backbone}). Test seeds, mean $\pm$ sd over three training seeds.}\label{tab:ctl_resnet}
+\input{tables/controls_resnet.tex}
+\end{table}
+\begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Linear probes of the frozen DreamerV3 latent (deterministic and sampled state, 5,120 dimensions): mean $R^2$
+over the state variables on eight held-out episodes, $\pm$ sd over the three DreamerV3 seeds; ridge strength chosen on
+separate validation episodes in the training colours. Reference: the Qwen3-VL reader on its own held-out episodes
+(Table~\ref{tab:readers}); examples, fitting budget and temporal context differ.}\label{tab:ctl_probes}
+\input{tables/controls_probes.tex}
+\end{table}
+
+\clearpage
 \section{Reader accuracy per variable}\label{app:readers}
 \begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{2pt}
 \caption{$R^2$ of every state variable for the backbones cited in Table~\ref{tab:backbone}, on held-out episodes in the training colours (CarRacing: frames on the road, so
@@ -640,7 +687,7 @@ not comparable across rows).}
 \item {\bf Open access to data and code}
     \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
     \item[] Answer: \answerYes{}
-    \item[] Justification: The simulators (Gymnasium, MuJoCo, DeepMind Control) and pretrained models are public; our code, job files, per-seed summaries and (in release results-v5) the result files from which the script reproduces every generated table and number are public at \url{https://github.com/Nouar-NYUAD/reading-the-world} (end of Section~\ref{sec:concl}).
+    \item[] Justification: The simulators (Gymnasium, MuJoCo, DeepMind Control) and pretrained models are public; our code, job files, per-seed summaries and (in release results-v6) the result files from which the script reproduces every generated table and number are public at \url{https://github.com/Nouar-NYUAD/reading-the-world} (end of Section~\ref{sec:concl}).
     \item[] Guidelines:
     \begin{itemize}
         \item The answer NA means that paper does not include experiments requiring code.

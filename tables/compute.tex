@@ -14,6 +14,10 @@ Games: random DINOv2 lr sweep, reader only (seed 0) & 16 / 160 & 1 & 2.0 / 0.3 /
 Games: random DINOv2 at the tuned lr, same jobs & 16 / 160 & 1 & 2.1 / 0.4 / 0.6 \\
 Games: DINOv2 all weights, same jobs & 16 / 160 & 1 & 0.8 / 0.2 / 0.3 \\
 Games: frozen DINOv2, same jobs & 16 / 160 & 1 & 0.6 / 0.1 / 0.2 \\
+Supplementary controls: controller validation / LunarLander replay & 8 / 96 & 1 & 0.6 / 0.6 \\
+Supplementary controls: read state vs. visual features as student input & 8 / 96 & 1 & 0.3--2.7 \\
+Supplementary controls: ResNet-18 from scratch / ImageNet init, reader and planner tests & 12 / 96 & 1 & 2.0 / 2.2 \\
+Supplementary controls: DreamerV3 probe data / linear probes & 8--16 / 32--96 & 0--1 & 0.1 / 0.1 \\
 Games: standalone DAgger jobs & 8 / 96 & 1 & 0.3--0.8 \\
 DreamerV3: CarRacing / LunarLander / Reacher / Ball-in-Cup & 16 / 110 & 1 & 9.9 / 4.2 / 2.6 / 4.3 \\
 DreamerV3 with recolouring: same task order & 16 / 110 & 1 & 6.4 / 3.7 / 4.2 / 4.2 \\

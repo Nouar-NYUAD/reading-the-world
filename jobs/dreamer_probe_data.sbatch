@@ -4,7 +4,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=01:00:00
-#SBATCH --output=/scratch/naa9497/carracing/logs/%x_%j.out
+#SBATCH --output=/scratch/%u/carracing/logs/%x_%j.out
 set -eo pipefail
 module load miniconda/3-4.11.0
 source activate /scratch/$USER/conda-envs/carracing-vlm

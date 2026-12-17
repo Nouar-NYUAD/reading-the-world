@@ -11,7 +11,7 @@
   "status": "All-task GPU functional smoke completed successfully; full paired DAgger runs, validation and independent Lunar replay remain queued. No pending outcome enters the manuscript.",
   "scheduler_estimate": "Pending scientific jobs are priority-limited; start times are not guaranteed.",
   "ablation": {
-    "source": "/scratch/naa9497/carracing/revisions/20261215-ablation-v2",
+    "source": "/scratch/$USER/carracing/revisions/20261215-ablation-v2",
     "superseded_pending_smokes": [
       "19897962",
       "19897982"
@@ -82,5 +82,14 @@
     "status": "Submitted; full jobs wait for successful integration checks and data dependencies.",
     "job_ledger": "docs/control-jobs-20261216.json",
     "new_rl_training_seeds_requested": false
+  },
+  "outcome": {
+    "checked_on": "2026-12-18",
+    "status": "All jobs finished COMPLETED (sacct, checked 2026-12-18). Outcomes are reported in Appendix C of the manuscript and released in results-v6.",
+    "tables": [
+      "tables/controls_selection.tex",
+      "tables/controls_bottleneck.tex"
+    ],
+    "lunar_replay": "Completed (job 19897945). Seed 0 lands 50% (unseen 30%); all 30 episode returns in both colourings match the legacy results/lunar/main evaluation within 1e-6, not fix/main (13 / 10 landing disagreements). The reported fix/main files are kept; the discrepancy is stated in the Limitations and Appendix B."
   }
 }

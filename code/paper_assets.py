@@ -99,6 +99,13 @@ def compute_table(out):
     add('Games: random DINOv2 at the tuned lr, same jobs', [r'dinorand_lr1e4_ll_s[0-2]', r'dinorand_lr1e4_rc_s[0-2]', r'dinorand_lr1e5_bic_s[0-2]'])
     add('Games: DINOv2 all weights, same jobs', [r'dinoft_'+g+r'_s[0-2]' for g in ['ll','rc','bic']])
     add('Games: frozen DINOv2, same jobs', [r'dinofz_'+g+r'_s[0-2]' for g in ['ll','rc','bic']])
+    add('Supplementary controls: controller validation / LunarLander replay',
+        [r'rtw_val_(?:obst|lunar|reacher|bic)', r'rtw_replay_ll'])
+    add('Supplementary controls: read state vs. visual features as student input', [r'rtw_ab_(?:obst|lunar|reacher|bic)'], True)
+    add('Supplementary controls: ResNet-18 from scratch / ImageNet init, reader and planner tests',
+        [r'r18_(?:obst|lunar|reacher|bic)_scratch', r'r18_(?:obst|lunar|reacher|bic)_imagenet'])
+    add('Supplementary controls: DreamerV3 probe data / linear probes',
+        [r'probe_data_(?:obst|lunar|reacher|bic)', r'probe_(?:obst|lunar|reacher|bic)_aug[01]'])
     add('Games: standalone DAgger jobs', [r'(?:ll_dagger|rc_dagger|bic_dagger|gm_dg_(?:lunar|reacher|bic)_seed[0-2])'], True)
     add('DreamerV3: CarRacing / LunarLander / Reacher / Ball-in-Cup',
         [r'dreamer_'+g+r'_s[0-2]' for g in ['carobst','lunar','reacher']] + [r'dreamer_bic(?:_s[12])?'])

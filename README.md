@@ -113,7 +113,7 @@ This figure describes data budgets; it is not a controlled sample-efficiency com
 
 ## Reproducing the tables and numbers
 
-The [results-v5 release](https://github.com/Nouar-NYUAD/reading-the-world/releases/tag/results-v5) contains the main result files and original frozen-screening arrays. Small inputs, example frames and the accounting snapshot are tracked here. [Read the manuscript](main.pdf).
+The [results-v6 release](https://github.com/Nouar-NYUAD/reading-the-world/releases/tag/results-v6) contains the main result files and original frozen-screening arrays. Small inputs, example frames and the accounting snapshot are tracked here. [Read the manuscript](main.pdf).
 
 Download `reading-the-world-results.tar.gz`, then run:
 
@@ -122,7 +122,7 @@ python -m pip install -r requirements-reproduce.txt
 python code/build_paper.py --archive reading-the-world-results.tar.gz --compile
 ```
 
-Compilation requires [Tectonic](https://tectonic-typesetting.github.io/). Omit `--compile` to rebuild the 14 tables,
+Compilation requires [Tectonic](https://tectonic-typesetting.github.io/). Omit `--compile` to rebuild the 18 tables,
 four figure PDFs and numerical macros. Add `--check` to compare all generated TeX files against the canonical paper.
 The archive is read in memory, avoiding thousands of small-file writes on Windows. Ordinary unpacked use
 (`tar xzf reading-the-world-results.tar.gz`, then `python code/paper_v4.py`) also works.
@@ -190,7 +190,7 @@ them. Unreported pilot models, stale generators and temporary jobs were removed.
 
 The manuscript is an empirical study of supervised state readers. It uses each controller's reported row separately,
 without selecting a combined agent from test performance. The identical LunarLander Qwen configurations now share the
-later implementation's evaluation in both tables; see `docs/lunar-provenance.json`. The earlier records remain in results-v5.
+later implementation's evaluation in both tables; see `docs/lunar-provenance.json`. The earlier records remain in the results release.
 
 `code/revision_evaluations.py` runs independent controller selection on 12 standard-colour tuning resets per task and
 training seed, and a fresh LunarLander replay. `code/bottleneck_ablation.py` implements a paired DAgger comparison
@@ -200,8 +200,7 @@ bottleneck conditional on that supervision; it does not train an encoder from ac
 the same 128-unit hidden layers, optimizer, batches, fixed epochs and episode-level validation split. New rollouts
 store executed actions to permit image reconstruction. Protocol: `docs/bottleneck-protocol.json`.
 
-The new jobs were submitted on 15 December 2026. Their pending results are **not reported as completed experiments**
-in this manuscript or in results-v5. See `docs/revision-jobs.json` for the submission snapshot.
+The new jobs were submitted on 15 December 2026 and completed; see `docs/revision-jobs.json`.
 
 On 16 December, matched **ResNet-18 scratch versus ImageNet controls** and **frozen DreamerV3 latent probes** were
 also submitted, with seeds 0–2 on all four tasks. The ResNet control trains the full backbone and an identical head
@@ -215,11 +214,24 @@ and render-only moved-object interventions. Their limited fitting budget and ext
 main readers; they diagnose state decoding rather than ten-step imagined counterfactual dynamics. Protocol:
 [`docs/dreamer-probes-protocol.json`](docs/dreamer-probes-protocol.json).
 
-The CPU functional checks passed. All-task GPU checks and the full scientific runs are pending; successful checks
-automatically release the dependent jobs. No new Dreamer RL training or additional training seeds are requested.
-Job IDs, source hashes, dependencies and the timestamped status snapshot are in
-[`docs/control-jobs-20261216.json`](docs/control-jobs-20261216.json). Summaries run after every required seed completes;
-pending outcomes are excluded from the manuscript.
+No new Dreamer RL training or additional training seeds were used. Job IDs, source hashes, dependencies and the
+submission snapshot are in [`docs/control-jobs-20261216.json`](docs/control-jobs-20261216.json).
+
+### Outcomes (all jobs completed 17 December; manuscript Appendix C, release results-v6)
+
+- **Controller choice on validation** (12 resets, no test data): the student on CarRacing and LunarLander, the planner
+  on Reacher and Ball-in-Cup.
+- **Read state vs. visual features** (same frozen DINOv2 reader): the visual-feature student matches or beats the
+  read-state student in training colours except on Reacher; in unseen colours the read state is better on
+  LunarLander (36% vs. 26% landed) and Reacher (19% vs. 10% on target).
+- **ResNet-18** (planner, train / unseen): from scratch CarRacing 394 / 409, LunarLander 4% / 0%, Reacher 53% / 17%,
+  Ball-in-Cup 690 / 661; ImageNet init 514 / 497, 13% / 6%, 51% / 38%, 760 / 765. From scratch it is comparable to the
+  pretrained readers except on LunarLander; ImageNet initialisation helps in unseen colours on all four tasks.
+- **DreamerV3 linear probes** (mean R², train / unseen colours): CarRacing 0.42 / −0.42, LunarLander 0.74 / 0.16,
+  Reacher 0.91 / −0.02, Ball-in-Cup 0.89 / 0.55; the recoloured DreamerV3 is also far lower in unseen colours.
+- **LunarLander replay**: a fresh seed-0 run lands 50% (unseen 30%) and matches the legacy `results/lunar/main`
+  evaluation episode for episode, not the reported `fix/main` files (40% / 23%). The reported files are kept and the
+  discrepancy is stated in the paper.
 
 The reproduction `--check` mode compares all generated TeX byte for byte and checks both aggregate JSON files
 with a 1e-9 absolute / 1e-12 relative floating-point tolerance for cross-platform roundoff.

@@ -1,0 +1,12 @@
+\begin{tabular}{lrrlrr}
+\toprule
+ & \multicolumn{2}{c}{validation return} & & \multicolumn{2}{c}{test, chosen controller} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}
+task & planner & student & chosen & train & unseen \\
+\midrule
+CarRacing + obstacles & 346$\pm$101 & \textbf{468$\pm$44} & student & 572$\pm$61 & 580$\pm$52 \\
+LunarLander & 72$\pm$37 & \textbf{105$\pm$21} & student & 52$\pm$18 & 38$\pm$9 \\
+Reacher & \textbf{$-$5.1$\pm$0.1} & $-$5.5$\pm$0.1 & planner & 44$\pm$10 & 27$\pm$5 \\
+Ball-in-Cup & \textbf{924$\pm$3} & 161$\pm$62 & planner & 925$\pm$8 & 908$\pm$5 \\
+\bottomrule
+\end{tabular}

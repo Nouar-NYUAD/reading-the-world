@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{CarRacing + obstacles} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{Reacher} & \multicolumn{2}{c}{Ball-in-Cup} \\
+ & \multicolumn{2}{c}{return} & \multicolumn{2}{c}{landed (\%)} & \multicolumn{2}{c}{on target (\%)} & \multicolumn{2}{c}{return} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+ResNet-18 & train & unseen & train & unseen & train & unseen & train & unseen \\
+\midrule
+from scratch & 394$\pm$136 & 409$\pm$143 & 4$\pm$4 & 0$\pm$0 & 53$\pm$8 & 17$\pm$5 & 690$\pm$78 & 661$\pm$105 \\
+\quad chosen lr & \multicolumn{2}{c}{$3\cdot10^{-4}$} & \multicolumn{2}{c}{$10^{-3}$} & \multicolumn{2}{c}{$10^{-3}$} & \multicolumn{2}{c}{$10^{-3}$} \\
+ImageNet init & 514$\pm$178 & 497$\pm$84 & 13$\pm$9 & 6$\pm$2 & 51$\pm$7 & 38$\pm$6 & 760$\pm$66 & 765$\pm$55 \\
+\quad chosen lr & \multicolumn{2}{c}{$3\cdot10^{-4}$} & \multicolumn{2}{c}{$3\cdot10^{-4}$} & \multicolumn{2}{c}{$10^{-3}$} & \multicolumn{2}{c}{$3\cdot10^{-4}$} \\
+\bottomrule
+\end{tabular}

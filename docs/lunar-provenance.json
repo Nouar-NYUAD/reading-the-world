@@ -23,7 +23,7 @@
   "source_evidence": {
     "first_job": "19712886",
     "tuned_job": "19776866",
-    "snapshot_archive": "/archive/naa9497/carracing-code-snapshots-2026-12-13.tar",
+    "snapshot_archive": "/archive/$USER/carracing-code-snapshots-2026-12-13.tar",
     "classes": {
       "WorldModel": {
         "19712886": "4240c1734403f5b03feaed19734eea559608d11b29bcd6363c8d992b7cc9e3f0",
@@ -58,5 +58,5 @@
     ]
   },
   "fresh_replay_job": "19897945",
-  "fresh_replay_status": "Pending at publication; no new outcomes are claimed."
+  "fresh_replay_status": "Completed (job 19897945). Seed 0 lands 50% (unseen 30%); all 30 episode returns in both colourings match the legacy results/lunar/main evaluation within 1e-6, not fix/main (13 / 10 landing disagreements). The reported fix/main files are kept; the discrepancy is stated in the Limitations and Appendix B."
 }

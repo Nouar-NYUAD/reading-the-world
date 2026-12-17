@@ -2084,7 +2084,7 @@
     "source_evidence": {
       "first_job": "19712886",
       "tuned_job": "19776866",
-      "snapshot_archive": "/archive/naa9497/carracing-code-snapshots-2026-12-13.tar",
+      "snapshot_archive": "/archive/$USER/carracing-code-snapshots-2026-12-13.tar",
       "classes": {
         "WorldModel": {
           "19712886": "4240c1734403f5b03feaed19734eea559608d11b29bcd6363c8d992b7cc9e3f0",
@@ -2119,7 +2119,7 @@
       ]
     },
     "fresh_replay_job": "19897945",
-    "fresh_replay_status": "Pending at publication; no new outcomes are claimed."
+    "fresh_replay_status": "Completed (job 19897945). Seed 0 lands 50% (unseen 30%); all 30 episode returns in both colourings match the legacy results/lunar/main evaluation within 1e-6, not fix/main (13 / 10 landing disagreements). The reported fix/main files are kept; the discrepancy is stated in the Limitations and Appendix B."
   },
   "revision_changes": [
     "Accepted Yasir merge and empirical supervised-state framing",
@@ -2270,8 +2270,48 @@
     "python_syntax_errors": [],
     "immutable_job_code_matches_published_source": true,
     "cpu_functional_checks_passed": true,
-    "gpu_integration_pending": true,
+    "gpu_integration_pending": false,
     "manuscript_figures_tables_references_changed": false,
     "historical_december_15_audit_counts_preserved": true
+  },
+  "results_integration_2026_12_18": {
+    "jobs": "All 41 control jobs (rtw_*, r18_*, probe_*) COMPLETED; compute accounting re-queried and extended (Table compute).",
+    "release": "results-v6",
+    "release_sha256": "69b5a30457d08660b52b462c200e8d90d47c01e786dd0ab87eca3dd39f81e6a3",
+    "released_input_files": 23507,
+    "added_result_files": 4321,
+    "added_result_directories": [
+      "results/revision20261215/{validation,bottleneck,lunar_replay}",
+      "results/resnet18_controls",
+      "results/dreamer_latent_probes"
+    ],
+    "excluded_from_release": "smoke and integration outputs, arrays, checkpoints and logs",
+    "username_paths_replaced_with": "$USER",
+    "generated_tables": 18,
+    "new_tables": [
+      "controls_selection",
+      "controls_bottleneck",
+      "controls_resnet",
+      "controls_probes"
+    ],
+    "test_results_used_for_selection": false,
+    "manuscript_changes": [
+      "Abstract, Sections 4.1, 4.2, 4.4, Limitations and Conclusion cite the four controls",
+      "New Appendix C (Supplementary controls) with protocols and four tables",
+      "LunarLander replay reported in Appendix B and Limitations; reported files unchanged",
+      "'What did not help' moved from Section 4.7 to Appendix B (unchanged content) to keep nine pages"
+    ],
+    "interpretation_notes": [
+      "ResNet-18 from scratch is comparable to the pretrained readers except on LunarLander; ImageNet initialisation improves it on three tasks and on all four in unseen colours",
+      "Pre-head visual features match or beat the read state for the student in training colours except on Reacher",
+      "Linear probes decode the named state from DreamerV3 latents in training colours but far less in unseen colours"
+    ],
+    "pdf_validation": {
+      "pages": 29,
+      "main_content_pages": 9,
+      "references_begin_on_page": 10,
+      "overfull_boxes": 0,
+      "pdf_sha256": "705c696f57aca53b9c432a552f703a0b7d34c9f2c48270912922dbfe38d5ad8d"
+    }
   }
 }

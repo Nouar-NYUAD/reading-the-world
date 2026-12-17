@@ -860,6 +860,118 @@ def table_sweep():
     open(f"{TAB}/sweep.tex", "w", newline="\n").write("\n".join(L) + "\n")
 
 
+def table_controls():
+    """Supplementary controls of 15-17 December (protocols in docs/): controller choice on validation resets, explicit
+    state vs. pre-head visual features as the DAgger student's input, matched ResNet-18 scratch vs. ImageNet readers,
+    linear probes of the frozen DreamerV3 latent, and a fresh replay of the seed-0 LunarLander planner. Inputs: the
+    summaries written by code/summarize_revision.py and code/summarize_controls.py (every seed checked there), and the
+    LunarLander replay's per-episode files."""
+    R = "results/revision20261215"
+    pm = lambda m, sd, dec=0: f"{m:.{dec}f}".replace("-", "$-$") + f"$\\pm${sd:.{dec}f}"  # noqa: E731
+    one = lambda v: f"{v:.0f}".replace("-", "$-$")  # noqa: E731
+    sel = j(f"{R}/controller_selection.json")
+    bot = j(f"{R}/bottleneck_summary.json")
+    rn = j("results/resnet18_controls/summary.json")
+    dp = j("results/dreamer_latent_probes/summary.json")
+    if None in (sel, bot, rn, dp):
+        print("WARNING supplementary controls: a summary is missing; tables not written"); return
+    assert sel["test_results_used"] is False
+    # (1) controller chosen on 12 validation resets (standard colours), mean validation return over three seeds
+    L = ["\\begin{tabular}{lrrlrr}", "\\toprule",
+         " & \\multicolumn{2}{c}{validation return} & & \\multicolumn{2}{c}{test, chosen controller} \\\\",
+         "\\cmidrule(lr){2-3}\\cmidrule(lr){5-6}", "task & planner & student & chosen & train & unseen \\\\", "\\midrule"]
+    for g in GAMES:
+        c = sel["tasks"][g]["candidates"]; ch = sel["tasks"][g]["selected"]
+        dec = 1 if g == "reacher" else 0
+        cells = [pm(c[a]["mean"], c[a]["population_sd"], dec) for a in ("planner_vlm", "student_vlm")]
+        cells = [f"\\textbf{{{x}}}" if a == ch else x for x, a in zip(cells, ("planner_vlm", "student_vlm"))]
+        L.append(f"{GNAME[g]} & " + " & ".join(cells) + f" & {ch.split('_')[0]} & {cell(g, ch)} & {cell(g, ch, '_rc')} \\\\")
+        macro(f"Sel{g.capitalize()}", ch.split("_")[0]); ALL[f"controls/selection/{g}"] = sel["tasks"][g]
+    L += ["\\bottomrule", "\\end{tabular}"]
+    open(f"{TAB}/controls_selection.tex", "w", newline="\n").write("\n".join(L) + "\n")
+    # (2) explicit read state vs. pre-head visual features as the DAgger student's input, same frozen DINOv2 reader
+    assert bot["state_supervised_shared_encoder"] and bot["encoder_frozen_during_dagger"]
+    head = ["return", "landed (\\%)", "on target (\\%)", "return"]
+    L = ["\\begin{tabular}{l" + "rr" * 4 + "}", "\\toprule",
+         " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{GNAME[g]}}}" for g in GAMES) + " \\\\",
+         " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{h}}}" for h in head) + " \\\\",
+         " ".join(f"\\cmidrule(lr){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(4)),
+         "student input & " + " & ".join(["train", "unseen"] * 4) + " \\\\", "\\midrule"]
+    for arm, lab in (("state", "read state $(s_t, s_{t-1})$"), ("visual", "pre-head visual features")):
+        cells = []
+        for g in GAMES:
+            for mode in ("standard", "unseen"):
+                x = bot["tasks"][g][arm][mode]
+                key = "success" if METRIC[g] == "landed" else "return"
+                m, sd = x[f"{key}_mean"], x[f"{key}_population_sd"]
+                cells.append(pm(m, sd))
+                macro(f"Bn{g.capitalize()}{arm.capitalize()}{'Rc' if mode == 'unseen' else ''}", one(m))
+        L.append(lab + " & " + " & ".join(cells) + " \\\\")
+    L += ["\\bottomrule", "\\end{tabular}"]
+    ALL["controls/bottleneck"] = bot
+    open(f"{TAB}/controls_bottleneck.tex", "w", newline="\n").write("\n".join(L) + "\n")
+    # (3) matched ResNet-18 readers, scratch vs. ImageNet initialisation, planner with the first settings
+    lr = lambda v: {1e-4: "$10^{-4}$", 3e-4: "$3\\cdot10^{-4}$", 1e-3: "$10^{-3}$"}[round(v, 6)]  # noqa: E731
+    L = ["\\begin{tabular}{l" + "rr" * 4 + "}", "\\toprule",
+         " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{GNAME[g]}}}" for g in GAMES) + " \\\\",
+         " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{h}}}" for h in head) + " \\\\",
+         " ".join(f"\\cmidrule(lr){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(4)),
+         "ResNet-18 & " + " & ".join(["train", "unseen"] * 4) + " \\\\", "\\midrule"]
+    for init, lab in (("scratch", "from scratch"), ("imagenet", "ImageNet init")):
+        cells, lrs = [], []
+        for g in GAMES:
+            row = rn["rows"][f"{g}/{init}"]
+            assert row["selection"]["test_results_used"] is False
+            lrs.append(lr(row["selection"]["chosen"]["lr"]))
+            for mode in ("std", "rc"):
+                x = row["scores"][mode]["success_percent" if METRIC[g] == "landed" else "return"]
+                assert x["n_defined"] == 3
+                cells.append(pm(x["mean"], x["population_sd"]))
+                macro(f"Rn{g.capitalize()}{init.capitalize()}{'Rc' if mode == 'rc' else ''}", one(x["mean"]))
+        L.append(lab + " & " + " & ".join(cells) + " \\\\")
+        L.append("\\quad chosen lr & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{v}}}" for v in lrs) + " \\\\")
+    L += ["\\bottomrule", "\\end{tabular}"]
+    ALL["controls/resnet18"] = rn["rows"]
+    open(f"{TAB}/controls_resnet.tex", "w", newline="\n").write("\n".join(L) + "\n")
+    # (4) linear probes of the frozen DreamerV3 latent: mean R^2 over the state variables; the main reader for reference
+    L = ["\\begin{tabular}{l" + "rr" * 3 + "}", "\\toprule",
+         " & \\multicolumn{2}{c}{DreamerV3} & \\multicolumn{2}{c}{DreamerV3 + recolouring} & "
+         "\\multicolumn{2}{c}{Qwen3-VL reader} \\\\",
+         "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}",
+         "task & train & unseen & train & unseen & train & unseen \\\\", "\\midrule"]
+    for g in GAMES:
+        cells = []
+        for aug in (0, 1):
+            m = dp["rows"][f"{g}/aug{aug}"]["mean_state_r2"]
+            for mode in ("std", "rc"):
+                assert m[mode]["n_defined"] == 3
+                cells.append(r2fmt(m[mode]["mean"]) + "$\\pm$" + f"{m[mode]['population_sd']:.2f}")
+                macro(f"Dp{g.capitalize()}{'Aug' if aug else ''}{'Rc' if mode == 'rc' else ''}", r2fmt(m[mode]["mean"]))
+        for mode in ("val", "rc"):
+            per = [reader_r2(g, "vlm", s, mode) for s in range(3)]
+            v = [np.mean(list(d.values())) for d in per if d]
+            cells.append((r2fmt(np.mean(v)) + "$\\pm$" + f"{np.std(v):.2f}") if len(v) == 3 else "--")
+        L.append(f"{GNAME[g]} & " + " & ".join(cells) + " \\\\")
+    L += ["\\bottomrule", "\\end{tabular}"]
+    ALL["controls/dreamer_probes"] = {k: v["mean_state_r2"] for k, v in dp["rows"].items()}
+    open(f"{TAB}/controls_probes.tex", "w", newline="\n").write("\n".join(L) + "\n")
+    # (5) fresh replay of the seed-0 LunarLander Qwen3-VL planner (canonical evaluation: results/lunar/fix/main)
+    for mode, M in (("", ""), ("_rc", "Rc")):
+        fresh = [json.load(open(f"{R}/lunar_replay/planner_vlm{mode}_s{k}.json"))["episodes"][0] for k in range(30)]
+        old = [json.load(open(f"results/lunar/fix/main/planner_vlm2{mode}_s{k}.json"))["episodes"][0] for k in range(30)]
+        assert [e["seed"] for e in fresh] == [e["seed"] for e in old] == [1000000 + k for k in range(30)]
+        lf, lo = 100 * np.mean([bool(e["landed"]) for e in fresh]), 100 * np.mean([bool(e["landed"]) for e in old])
+        macro(f"ReplayLunar{M}", one(lf)); macro(f"ReportedLunarZero{M}", one(lo))
+        macro(f"ReplayLunarDisagree{M}", str(sum(bool(a["landed"]) != bool(b["landed"]) for a, b in zip(fresh, old))))
+        leg = [json.load(open(f"results/lunar/main/planner_vlm2{mode}_s{k}.json"))["episodes"][0] for k in range(30)]
+        assert [e["seed"] for e in leg] == [e["seed"] for e in fresh]
+        macro(f"ReplayLunarLegacyMatch{M}", str(sum(abs(a["ret"] - c["ret"]) <= 1e-6 for a, c in zip(fresh, leg))))
+        r = stat("lunar", "planner_vlm", mode)
+        if r is not None and len(r[2]) == 3:
+            macro(f"ReplayLunarMean{M}", one(np.mean([lf] + list(r[2][1:]))))
+        ALL[f"controls/lunar_replay{mode}"] = dict(fresh_landed=lf, reported_landed=lo)
+
+
 def numbers_data():
     """our data size (simulator steps) and DreamerV3's training score at that point of its training (mean of the 3 seeds,
     running mean over 20 training episodes), and the steps DreamerV3 took to pass our VLM agent's test score."""
@@ -918,7 +1030,7 @@ def numbers_value():
 
 
 if __name__ == "__main__":
-    table_main(); table_backbone(); numbers_data(); table_readers(); table_sweep()
+    table_main(); table_backbone(); numbers_data(); table_readers(); table_sweep(); table_controls()
     W = whatif(); table_whatif(W); numbers_whatif(W)
     for g in GAMES:
         table_full(g)

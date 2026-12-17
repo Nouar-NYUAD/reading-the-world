@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{CarRacing + obstacles} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{Reacher} & \multicolumn{2}{c}{Ball-in-Cup} \\
+ & \multicolumn{2}{c}{return} & \multicolumn{2}{c}{landed (\%)} & \multicolumn{2}{c}{on target (\%)} & \multicolumn{2}{c}{return} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+student input & train & unseen & train & unseen & train & unseen & train & unseen \\
+\midrule
+read state $(s_t, s_{t-1})$ & 732$\pm$32 & 734$\pm$61 & 44$\pm$6 & 36$\pm$6 & 23$\pm$5 & 19$\pm$7 & 207$\pm$42 & 153$\pm$66 \\
+pre-head visual features & 759$\pm$22 & 739$\pm$28 & 47$\pm$14 & 26$\pm$3 & 17$\pm$7 & 10$\pm$5 & 331$\pm$30 & 255$\pm$6 \\
+\bottomrule
+\end{tabular}

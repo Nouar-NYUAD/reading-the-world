@@ -1,11 +1,11 @@
 {
-  "release": "results-v5",
+  "release": "results-v6",
   "asset": "reading-the-world-results.tar.gz",
-  "url": "https://github.com/Nouar-NYUAD/reading-the-world/releases/download/results-v5/reading-the-world-results.tar.gz",
-  "sha256": "818e90ebbf5b12ce76f70e165876d8c3ef7588986f464e3e8868f83adad586b6",
-  "compressed_bytes": 70322831,
-  "files": 19186,
-  "uncompressed_bytes": 184834864,
+  "url": "https://github.com/Nouar-NYUAD/reading-the-world/releases/download/results-v6/reading-the-world-results.tar.gz",
+  "sha256": "69b5a30457d08660b52b462c200e8d90d47c01e786dd0ab87eca3dd39f81e6a3",
+  "compressed_bytes": 74335188,
+  "files": 23507,
+  "uncompressed_bytes": 202012584,
   "main_results_source": "results-v2, sha256 03c66fdaa30b7aa55c5cd9c90eedc315afd5be67e7074a8ff45acf362121dba6",
   "additional_original_inputs": [
     "Frozen-screening score files, feature arrays and held-out frames",
@@ -13,10 +13,11 @@
     "Eight original Figure 1 example frames and pixel hashes",
     "Frozen project Slurm accounting snapshot",
     "DINOv2 controls added in results-v4 (1,352 files): random-init learning-rate sweep, random init at the tuned learning rate, pretrained with all weights trained",
-    "Frozen DINOv2 control added in results-v5 (672 files): pretrained encoder unchanged, only the head trained"
+    "Frozen DINOv2 control added in results-v5 (672 files): pretrained encoder unchanged, only the head trained",
+    "Supplementary controls added in results-v6 (4,321 files): controller validation, LunarLander replay, read-state vs. visual-feature students, ResNet-18 scratch/ImageNet readers, frozen DreamerV3 latent probes"
   ],
   "reproduction": "python code/build_paper.py --archive reading-the-world-results.tar.gz --compile",
-  "expected_generated_tables": 14,
+  "expected_generated_tables": 18,
   "expected_figure_pdf_components": 4,
   "training_repeated_during_audit": false
 }

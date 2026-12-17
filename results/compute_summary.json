@@ -1,8 +1,8 @@
 {
-  "captured_on_utc": "2026-12-14",
-  "allocation_count": 1512,
-  "gpu_hours": 638.0325,
-  "cpu_core_hours": 9753.544444444444,
+  "captured_on_utc": "2026-12-17",
+  "allocation_count": 1560,
+  "gpu_hours": 663.6808333333333,
+  "cpu_core_hours": 10030.766666666666,
   "scope": "All project allocations in the frozen accounting snapshot, including preliminary and failed jobs.",
   "groups": [
     {
@@ -293,6 +293,86 @@
       "memory_gb": "160",
       "gpus": "1",
       "wall_hours": "0.6 / 0.1 / 0.2"
+    },
+    {
+      "label": "Supplementary controls: controller validation / LunarLander replay",
+      "patterns": [
+        "rtw_val_(?:obst|lunar|reacher|bic)",
+        "rtw_replay_ll"
+      ],
+      "job_ids": [
+        "19897946",
+        "19897947",
+        "19897948",
+        "19897949",
+        "19897945"
+      ],
+      "cores": "8",
+      "memory_gb": "96",
+      "gpus": "1",
+      "wall_hours": "0.6 / 0.6"
+    },
+    {
+      "label": "Supplementary controls: read state vs. visual features as student input",
+      "patterns": [
+        "rtw_ab_(?:obst|lunar|reacher|bic)"
+      ],
+      "job_ids": [
+        "19897995",
+        "19897996",
+        "19897998",
+        "19897999"
+      ],
+      "cores": "8",
+      "memory_gb": "96",
+      "gpus": "1",
+      "wall_hours": "0.3--2.7"
+    },
+    {
+      "label": "Supplementary controls: ResNet-18 from scratch / ImageNet init, reader and planner tests",
+      "patterns": [
+        "r18_(?:obst|lunar|reacher|bic)_scratch",
+        "r18_(?:obst|lunar|reacher|bic)_imagenet"
+      ],
+      "job_ids": [
+        "19899086",
+        "19899088",
+        "19899090",
+        "19899092",
+        "19899087",
+        "19899089",
+        "19899091",
+        "19899093"
+      ],
+      "cores": "12",
+      "memory_gb": "96",
+      "gpus": "1",
+      "wall_hours": "2.0 / 2.2"
+    },
+    {
+      "label": "Supplementary controls: DreamerV3 probe data / linear probes",
+      "patterns": [
+        "probe_data_(?:obst|lunar|reacher|bic)",
+        "probe_(?:obst|lunar|reacher|bic)_aug[01]"
+      ],
+      "job_ids": [
+        "19899315",
+        "19899318",
+        "19899321",
+        "19899324",
+        "19899316",
+        "19899317",
+        "19899319",
+        "19899320",
+        "19899322",
+        "19899323",
+        "19899325",
+        "19899326"
+      ],
+      "cores": "8--16",
+      "memory_gb": "32--96",
+      "gpus": "0--1",
+      "wall_hours": "0.1 / 0.1"
     },
     {
       "label": "Games: standalone DAgger jobs",

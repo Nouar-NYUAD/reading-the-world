@@ -5575,6 +5575,1068 @@
   "3e5": -0.0008023076926004791,
   "1e5": 0.1520493836954944
  },
+ "controls/selection/obst": {
+  "candidates": {
+   "planner_vlm": {
+    "mean": 345.8732177012408,
+    "population_sd": 100.67916025583474,
+    "training_seed_means": [
+     214.68158880178223,
+     363.55236130709636,
+     459.3857029948438
+    ]
+   },
+   "student_vlm": {
+    "mean": 468.0647129559107,
+    "population_sd": 43.92699355370169,
+    "training_seed_means": [
+     410.9301752395418,
+     475.51079354371035,
+     517.75317008448
+    ]
+   }
+  },
+  "selected": "student_vlm"
+ },
+ "controls/selection/lunar": {
+  "candidates": {
+   "planner_vlm": {
+    "mean": 72.04882760449168,
+    "population_sd": 36.5687888627425,
+    "training_seed_means": [
+     123.15877504920873,
+     53.330843898248155,
+     39.65686386601816
+    ]
+   },
+   "student_vlm": {
+    "mean": 104.62978958050572,
+    "population_sd": 20.597472047432642,
+    "training_seed_means": [
+     119.87102283052984,
+     118.5071353910577,
+     75.5112105199296
+    ]
+   }
+  },
+  "selected": "student_vlm"
+ },
+ "controls/selection/reacher": {
+  "candidates": {
+   "planner_vlm": {
+    "mean": -5.120020668990789,
+    "population_sd": 0.14018584243922055,
+    "training_seed_means": [
+     -4.965269199351641,
+     -5.090078685729964,
+     -5.304714121890761
+    ]
+   },
+   "student_vlm": {
+    "mean": -5.501494771647162,
+    "population_sd": 0.05777877585219825,
+    "training_seed_means": [
+     -5.422527355961726,
+     -5.559163386787982,
+     -5.522793572191778
+    ]
+   }
+  },
+  "selected": "planner_vlm"
+ },
+ "controls/selection/bic": {
+  "candidates": {
+   "planner_vlm": {
+    "mean": 923.5555555555555,
+    "population_sd": 2.9315756518413867,
+    "training_seed_means": [
+     919.4166666666666,
+     925.8333333333334,
+     925.4166666666666
+    ]
+   },
+   "student_vlm": {
+    "mean": 160.61111111111111,
+    "population_sd": 62.04155318000714,
+    "training_seed_means": [
+     234.66666666666666,
+     82.83333333333333,
+     164.33333333333334
+    ]
+   }
+  },
+  "selected": "planner_vlm"
+ },
+ "controls/bottleneck": {
+  "state_supervised_shared_encoder": true,
+  "encoder_frozen_during_dagger": true,
+  "tasks": {
+   "obst": {
+    "state": {
+     "standard": {
+      "return_seed_means": [
+       701.9963108744294,
+       717.9367637412104,
+       776.5151962055581
+      ],
+      "return_mean": 732.1494236070661,
+      "return_population_sd": 32.03920351793364,
+      "success_seed_percentages": [],
+      "success_mean": null,
+      "success_population_sd": null
+     },
+     "unseen": {
+      "return_seed_means": [
+       649.6562180995207,
+       756.73324318506,
+       794.5337851682509
+      ],
+      "return_mean": 733.6410821509438,
+      "return_population_sd": 61.35858150173598,
+      "success_seed_percentages": [],
+      "success_mean": null,
+      "success_population_sd": null
+     }
+    },
+    "visual": {
+     "standard": {
+      "return_seed_means": [
+       732.5542795869642,
+       787.1918316489274,
+       756.0611285902903
+      ],
+      "return_mean": 758.602413275394,
+      "return_population_sd": 22.377952240527463,
+      "success_seed_percentages": [],
+      "success_mean": null,
+      "success_population_sd": null
+     },
+     "unseen": {
+      "return_seed_means": [
+       702.4418201407112,
+       769.2792454694702,
+       743.9910080217909
+      ],
+      "return_mean": 738.5706912106575,
+      "return_population_sd": 27.554131352595746,
+      "success_seed_percentages": [],
+      "success_mean": null,
+      "success_population_sd": null
+     }
+    }
+   },
+   "lunar": {
+    "state": {
+     "standard": {
+      "return_seed_means": [
+       77.68866013656185,
+       131.46797320857934,
+       102.37405367706943
+      ],
+      "return_mean": 103.84356234073687,
+      "return_population_sd": 21.97988808598993,
+      "success_seed_percentages": [
+       46.666666666666664,
+       50.0,
+       36.666666666666664
+      ],
+      "success_mean": 44.444444444444436,
+      "success_population_sd": 5.6655772373253175
+     },
+     "unseen": {
+      "return_seed_means": [
+       29.807132917679503,
+       122.45945086261464,
+       67.82950530735076
+      ],
+      "return_mean": 73.36536302921498,
+      "return_population_sd": 38.027159554541896,
+      "success_seed_percentages": [
+       30.0,
+       43.333333333333336,
+       33.33333333333333
+      ],
+      "success_mean": 35.55555555555556,
+      "success_population_sd": 5.6655772373253175
+     }
+    },
+    "visual": {
+     "standard": {
+      "return_seed_means": [
+       118.89212885885965,
+       124.64730190435097,
+       99.98098188635832
+      ],
+      "return_mean": 114.50680421652298,
+      "return_population_sd": 10.536607296200554,
+      "success_seed_percentages": [
+       46.666666666666664,
+       63.33333333333333,
+       30.0
+      ],
+      "success_mean": 46.666666666666664,
+      "success_population_sd": 13.608276348795432
+     },
+     "unseen": {
+      "return_seed_means": [
+       64.0287628837989,
+       76.00539064946257,
+       72.52585516825134
+      ],
+      "return_mean": 70.8533362338376,
+      "return_population_sd": 5.030433569703232,
+      "success_seed_percentages": [
+       23.333333333333332,
+       30.0,
+       23.333333333333332
+      ],
+      "success_mean": 25.555555555555554,
+      "success_population_sd": 3.142696805273545
+     }
+    }
+   },
+   "reacher": {
+    "state": {
+     "standard": {
+      "return_seed_means": [
+       -5.267909644364017,
+       -4.755886403983693,
+       -5.608053515865726
+      ],
+      "return_mean": -5.210616521404479,
+      "return_population_sd": 0.3502466493745838,
+      "success_seed_percentages": [
+       30.0,
+       20.0,
+       20.0
+      ],
+      "success_mean": 23.333333333333332,
+      "success_population_sd": 4.714045207910316
+     },
+     "unseen": {
+      "return_seed_means": [
+       -5.291609973969989,
+       -5.0189218899811205,
+       -5.799919932408538
+      ],
+      "return_mean": -5.370150598786549,
+      "return_population_sd": 0.32364173389598183,
+      "success_seed_percentages": [
+       26.666666666666668,
+       20.0,
+       10.0
+      ],
+      "success_mean": 18.88888888888889,
+      "success_population_sd": 6.849348892187752
+     }
+    },
+    "visual": {
+     "standard": {
+      "return_seed_means": [
+       -4.990740888823798,
+       -4.74195171671871,
+       -5.178270159347221
+      ],
+      "return_mean": -4.97032092162991,
+      "return_population_sd": 0.1787105241064291,
+      "success_seed_percentages": [
+       13.333333333333334,
+       10.0,
+       26.666666666666668
+      ],
+      "success_mean": 16.666666666666668,
+      "success_population_sd": 7.200822998230956
+     },
+     "unseen": {
+      "return_seed_means": [
+       -5.166578316739648,
+       -5.774956522815363,
+       -5.690513035780304
+      ],
+      "return_mean": -5.544015958445105,
+      "return_population_sd": 0.2691059960409562,
+      "success_seed_percentages": [
+       13.333333333333334,
+       3.3333333333333335,
+       13.333333333333334
+      ],
+      "success_mean": 10.0,
+      "success_population_sd": 4.714045207910316
+     }
+    }
+   },
+   "bic": {
+    "state": {
+     "standard": {
+      "return_seed_means": [
+       262.1,
+       197.1,
+       161.86666666666667
+      ],
+      "return_mean": 207.02222222222224,
+      "return_population_sd": 41.517210472671444,
+      "success_seed_percentages": [
+       26.666666666666668,
+       20.0,
+       16.666666666666664
+      ],
+      "success_mean": 21.11111111111111,
+      "success_population_sd": 4.157397096415491
+     },
+     "unseen": {
+      "return_seed_means": [
+       227.86666666666667,
+       163.36666666666667,
+       66.43333333333334
+      ],
+      "return_mean": 152.55555555555557,
+      "return_population_sd": 66.34676766992432,
+      "success_seed_percentages": [
+       23.333333333333332,
+       16.666666666666664,
+       6.666666666666667
+      ],
+      "success_mean": 15.555555555555555,
+      "success_population_sd": 6.849348892187751
+     }
+    },
+    "visual": {
+     "standard": {
+      "return_seed_means": [
+       357.76666666666665,
+       346.56666666666666,
+       289.6333333333333
+      ],
+      "return_mean": 331.3222222222222,
+      "return_population_sd": 29.830997218693984,
+      "success_seed_percentages": [
+       36.666666666666664,
+       36.666666666666664,
+       30.0
+      ],
+      "success_mean": 34.44444444444444,
+      "success_population_sd": 3.1426968052735433
+     },
+     "unseen": {
+      "return_seed_means": [
+       261.6333333333333,
+       246.7,
+       255.43333333333334
+      ],
+      "return_mean": 254.58888888888887,
+      "return_population_sd": 6.125679604524217,
+      "success_seed_percentages": [
+       26.666666666666668,
+       26.666666666666668,
+       26.666666666666668
+      ],
+      "success_mean": 26.666666666666668,
+      "success_population_sd": 0.0
+     }
+    }
+   }
+  }
+ },
+ "controls/resnet18": {
+  "obst/scratch": {
+   "selection": {
+    "criterion": "seed-0 mean held-out training-colour R2; CarRacing on-road frames",
+    "candidates": [
+     {
+      "lr": 0.0001,
+      "validation_mean_r2": 0.8278372299106384,
+      "reader": "results/resnet18_controls/obst/scratch/tuning/lr0.0001_seed0"
+     },
+     {
+      "lr": 0.0003,
+      "validation_mean_r2": 0.8442026418435009,
+      "reader": "results/resnet18_controls/obst/scratch/tuning/lr0.0003_seed0"
+     },
+     {
+      "lr": 0.001,
+      "validation_mean_r2": 0.8412653837886653,
+      "reader": "results/resnet18_controls/obst/scratch/tuning/lr0.001_seed0"
+     }
+    ],
+    "chosen": {
+     "lr": 0.0003,
+     "validation_mean_r2": 0.8442026418435009,
+     "reader": "results/resnet18_controls/obst/scratch/tuning/lr0.0003_seed0"
+    },
+    "test_results_used": false
+   },
+   "scores": {
+    "std": {
+     "return": {
+      "per_seed": [
+       202.4966854724378,
+       473.47375958896157,
+       505.11001305308884
+      ],
+      "mean": 393.69348603816275,
+      "population_sd": 135.81206510772847,
+      "n_defined": 3
+     }
+    },
+    "rc": {
+     "return": {
+      "per_seed": [
+       222.07297696940168,
+       434.819853824245,
+       568.7779013704894
+      ],
+      "mean": 408.5569107213787,
+      "population_sd": 142.75476124297754,
+      "n_defined": 3
+     }
+    }
+   }
+  },
+  "obst/imagenet": {
+   "selection": {
+    "criterion": "seed-0 mean held-out training-colour R2; CarRacing on-road frames",
+    "candidates": [
+     {
+      "lr": 0.0001,
+      "validation_mean_r2": 0.8999002769121661,
+      "reader": "results/resnet18_controls/obst/imagenet/tuning/lr0.0001_seed0"
+     },
+     {
+      "lr": 0.0003,
+      "validation_mean_r2": 0.9162178594876622,
+      "reader": "results/resnet18_controls/obst/imagenet/tuning/lr0.0003_seed0"
+     },
+     {
+      "lr": 0.001,
+      "validation_mean_r2": 0.8448223515145324,
+      "reader": "results/resnet18_controls/obst/imagenet/tuning/lr0.001_seed0"
+     }
+    ],
+    "chosen": {
+     "lr": 0.0003,
+     "validation_mean_r2": 0.9162178594876622,
+     "reader": "results/resnet18_controls/obst/imagenet/tuning/lr0.0003_seed0"
+    },
+    "test_results_used": false
+   },
+   "scores": {
+    "std": {
+     "return": {
+      "per_seed": [
+       264.9945481738477,
+       671.1392945274529,
+       606.685113975601
+      ],
+      "mean": 514.2729855589672,
+      "population_sd": 178.2196956128921,
+      "n_defined": 3
+     }
+    },
+    "rc": {
+     "return": {
+      "per_seed": [
+       379.43206368401076,
+       571.1975049979401,
+       539.304956841116
+      ],
+      "mean": 496.6448418410223,
+      "population_sd": 83.89839163912275,
+      "n_defined": 3
+     }
+    }
+   }
+  },
+  "lunar/scratch": {
+   "selection": {
+    "criterion": "seed-0 mean held-out training-colour R2; CarRacing on-road frames",
+    "candidates": [
+     {
+      "lr": 0.0001,
+      "validation_mean_r2": 0.8866352795053578,
+      "reader": "results/resnet18_controls/lunar/scratch/tuning/lr0.0001_seed0"
+     },
+     {
+      "lr": 0.0003,
+      "validation_mean_r2": 0.9059232884286514,
+      "reader": "results/resnet18_controls/lunar/scratch/tuning/lr0.0003_seed0"
+     },
+     {
+      "lr": 0.001,
+      "validation_mean_r2": 0.9106870574806669,
+      "reader": "results/resnet18_controls/lunar/scratch/tuning/lr0.001_seed0"
+     }
+    ],
+    "chosen": {
+     "lr": 0.001,
+     "validation_mean_r2": 0.9106870574806669,
+     "reader": "results/resnet18_controls/lunar/scratch/tuning/lr0.001_seed0"
+    },
+    "test_results_used": false
+   },
+   "scores": {
+    "std": {
+     "return": {
+      "per_seed": [
+       -38.48741901955388,
+       -3.815931900936717,
+       -34.26578956435558
+      ],
+      "mean": -25.52304682828206,
+      "population_sd": 15.44570420680097,
+      "n_defined": 3
+     },
+     "success_percent": {
+      "per_seed": [
+       0.0,
+       10.0,
+       3.3333333333333335
+      ],
+      "mean": 4.444444444444445,
+      "population_sd": 4.15739709641549,
+      "n_defined": 3
+     }
+    },
+    "rc": {
+     "return": {
+      "per_seed": [
+       -51.010344606987374,
+       -93.1709656852319,
+       -61.50706623213223
+      ],
+      "mean": -68.56279217478384,
+      "population_sd": 17.92050862111498,
+      "n_defined": 3
+     },
+     "success_percent": {
+      "per_seed": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "mean": 0.0,
+      "population_sd": 0.0,
+      "n_defined": 3
+     }
+    }
+   }
+  },
+  "lunar/imagenet": {
+   "selection": {
+    "criterion": "seed-0 mean held-out training-colour R2; CarRacing on-road frames",
+    "candidates": [
+     {
+      "lr": 0.0001,
+      "validation_mean_r2": 0.9304066146168047,
+      "reader": "results/resnet18_controls/lunar/imagenet/tuning/lr0.0001_seed0"
+     },
+     {
+      "lr": 0.0003,
+      "validation_mean_r2": 0.9360347357129535,
+      "reader": "results/resnet18_controls/lunar/imagenet/tuning/lr0.0003_seed0"
+     },
+     {
+      "lr": 0.001,
+      "validation_mean_r2": 0.934422451553061,
+      "reader": "results/resnet18_controls/lunar/imagenet/tuning/lr0.001_seed0"
+     }
+    ],
+    "chosen": {
+     "lr": 0.0003,
+     "validation_mean_r2": 0.9360347357129535,
+     "reader": "results/resnet18_controls/lunar/imagenet/tuning/lr0.0003_seed0"
+    },
+    "test_results_used": false
+   },
+   "scores": {
+    "std": {
+     "return": {
+      "per_seed": [
+       -77.2420871079512,
+       5.752064408075967,
+       -51.148126949702686
+      ],
+      "mean": -40.87938321652597,
+      "population_sd": 34.65152829587329,
+      "n_defined": 3
+     },
+     "success_percent": {
+      "per_seed": [
+       6.666666666666667,
+       26.666666666666668,
+       6.666666666666667
+      ],
+      "mean": 13.333333333333334,
+      "population_sd": 9.428090415820634,
+      "n_defined": 3
+     }
+    },
+    "rc": {
+     "return": {
+      "per_seed": [
+       -90.85251008613801,
+       -99.33155152178213,
+       -27.695609908422192
+      ],
+      "mean": -72.62655717211412,
+      "population_sd": 31.95899510754722,
+      "n_defined": 3
+     },
+     "success_percent": {
+      "per_seed": [
+       3.3333333333333335,
+       6.666666666666667,
+       6.666666666666667
+      ],
+      "mean": 5.555555555555556,
+      "population_sd": 1.5713484026367723,
+      "n_defined": 3
+     }
+    }
+   }
+  },
+  "reacher/scratch": {
+   "selection": {
+    "criterion": "seed-0 mean held-out training-colour R2; CarRacing on-road frames",
+    "candidates": [
+     {
+      "lr": 0.0001,
+      "validation_mean_r2": 0.9150435558467024,
+      "reader": "results/resnet18_controls/reacher/scratch/tuning/lr0.0001_seed0"
+     },
+     {
+      "lr": 0.0003,
+      "validation_mean_r2": 0.9353086243275014,
+      "reader": "results/resnet18_controls/reacher/scratch/tuning/lr0.0003_seed0"
+     },
+     {
+      "lr": 0.001,
+      "validation_mean_r2": 0.9442141563130786,
+      "reader": "results/resnet18_controls/reacher/scratch/tuning/lr0.001_seed0"
+     }
+    ],
+    "chosen": {
+     "lr": 0.001,
+     "validation_mean_r2": 0.9442141563130786,
+     "reader": "results/resnet18_controls/reacher/scratch/tuning/lr0.001_seed0"
+    },
+    "test_results_used": false
+   },
+   "scores": {
+    "std": {
+     "return": {
+      "per_seed": [
+       -5.095443704871277,
+       -5.1653685427896185,
+       -5.229767478407715
+      ],
+      "mean": -5.163526575356204,
+      "population_sd": 0.054852916466288135,
+      "n_defined": 3
+     },
+     "success_percent": {
+      "per_seed": [
+       63.33333333333333,
+       53.333333333333336,
+       43.333333333333336
+      ],
+      "mean": 53.333333333333336,
+      "population_sd": 8.164965809277257,
+      "n_defined": 3
+     }
+    },
+    "rc": {
+     "return": {
+      "per_seed": [
+       -6.18472194743102,
+       -6.524782996229027,
+       -6.480147044612692
+      ],
+      "mean": -6.39655066275758,
+      "population_sd": 0.15088990582949185,
+      "n_defined": 3
+     },
+     "success_percent": {
+      "per_seed": [
+       23.333333333333332,
+       13.333333333333334,
+       13.333333333333334
+      ],
+      "mean": 16.666666666666668,
+      "population_sd": 4.714045207910316,
+      "n_defined": 3
+     }
+    }
+   }
+  },
+  "reacher/imagenet": {
+   "selection": {
+    "criterion": "seed-0 mean held-out training-colour R2; CarRacing on-road frames",
+    "candidates": [
+     {
+      "lr": 0.0001,
+      "validation_mean_r2": 0.9503892113893568,
+      "reader": "results/resnet18_controls/reacher/imagenet/tuning/lr0.0001_seed0"
+     },
+     {
+      "lr": 0.0003,
+      "validation_mean_r2": 0.9583484738115766,
+      "reader": "results/resnet18_controls/reacher/imagenet/tuning/lr0.0003_seed0"
+     },
+     {
+      "lr": 0.001,
+      "validation_mean_r2": 0.9614294993323732,
+      "reader": "results/resnet18_controls/reacher/imagenet/tuning/lr0.001_seed0"
+     }
+    ],
+    "chosen": {
+     "lr": 0.001,
+     "validation_mean_r2": 0.9614294993323732,
+     "reader": "results/resnet18_controls/reacher/imagenet/tuning/lr0.001_seed0"
+    },
+    "test_results_used": false
+   },
+   "scores": {
+    "std": {
+     "return": {
+      "per_seed": [
+       -5.003791780901952,
+       -5.048705111287747,
+       -5.132473882779221
+      ],
+      "mean": -5.06165692498964,
+      "population_sd": 0.05332655963972932,
+      "n_defined": 3
+     },
+     "success_percent": {
+      "per_seed": [
+       60.0,
+       50.0,
+       43.333333333333336
+      ],
+      "mean": 51.111111111111114,
+      "population_sd": 6.84934889218775,
+      "n_defined": 3
+     }
+    },
+    "rc": {
+     "return": {
+      "per_seed": [
+       -5.239510930415216,
+       -5.202976870122667,
+       -5.213701804227103
+      ],
+      "mean": -5.218729868254996,
+      "population_sd": 0.01533287233943995,
+      "n_defined": 3
+     },
+     "success_percent": {
+      "per_seed": [
+       43.333333333333336,
+       40.0,
+       30.0
+      ],
+      "mean": 37.77777777777778,
+      "population_sd": 5.6655772373253175,
+      "n_defined": 3
+     }
+    }
+   }
+  },
+  "bic/scratch": {
+   "selection": {
+    "criterion": "seed-0 mean held-out training-colour R2; CarRacing on-road frames",
+    "candidates": [
+     {
+      "lr": 0.0001,
+      "validation_mean_r2": 0.8269826562827683,
+      "reader": "results/resnet18_controls/bic/scratch/tuning/lr0.0001_seed0"
+     },
+     {
+      "lr": 0.0003,
+      "validation_mean_r2": 0.8383960644432351,
+      "reader": "results/resnet18_controls/bic/scratch/tuning/lr0.0003_seed0"
+     },
+     {
+      "lr": 0.001,
+      "validation_mean_r2": 0.8394044709427657,
+      "reader": "results/resnet18_controls/bic/scratch/tuning/lr0.001_seed0"
+     }
+    ],
+    "chosen": {
+     "lr": 0.001,
+     "validation_mean_r2": 0.8394044709427657,
+     "reader": "results/resnet18_controls/bic/scratch/tuning/lr0.001_seed0"
+    },
+    "test_results_used": false
+   },
+   "scores": {
+    "std": {
+     "return": {
+      "per_seed": [
+       620.9333333333333,
+       649.1666666666666,
+       799.5666666666667
+      ],
+      "mean": 689.8888888888888,
+      "population_sd": 78.4057458841782,
+      "n_defined": 3
+     }
+    },
+    "rc": {
+     "return": {
+      "per_seed": [
+       578.3666666666667,
+       596.2666666666667,
+       809.2666666666667
+      ],
+      "mean": 661.3,
+      "population_sd": 104.88312013326495,
+      "n_defined": 3
+     }
+    }
+   }
+  },
+  "bic/imagenet": {
+   "selection": {
+    "criterion": "seed-0 mean held-out training-colour R2; CarRacing on-road frames",
+    "candidates": [
+     {
+      "lr": 0.0001,
+      "validation_mean_r2": 0.8614992618792177,
+      "reader": "results/resnet18_controls/bic/imagenet/tuning/lr0.0001_seed0"
+     },
+     {
+      "lr": 0.0003,
+      "validation_mean_r2": 0.8633961608124385,
+      "reader": "results/resnet18_controls/bic/imagenet/tuning/lr0.0003_seed0"
+     },
+     {
+      "lr": 0.001,
+      "validation_mean_r2": 0.8617401032698475,
+      "reader": "results/resnet18_controls/bic/imagenet/tuning/lr0.001_seed0"
+     }
+    ],
+    "chosen": {
+     "lr": 0.0003,
+     "validation_mean_r2": 0.8633961608124385,
+     "reader": "results/resnet18_controls/bic/imagenet/tuning/lr0.0003_seed0"
+    },
+    "test_results_used": false
+   },
+   "scores": {
+    "std": {
+     "return": {
+      "per_seed": [
+       719.1666666666666,
+       708.4333333333333,
+       852.7333333333333
+      ],
+      "mean": 760.111111111111,
+      "population_sd": 65.64022216166018,
+      "n_defined": 3
+     }
+    },
+    "rc": {
+     "return": {
+      "per_seed": [
+       734.9,
+       719.1666666666666,
+       841.9
+      ],
+      "mean": 765.3222222222222,
+      "population_sd": 54.5282891808248,
+      "n_defined": 3
+     }
+    }
+   }
+  }
+ },
+ "controls/dreamer_probes": {
+  "obst/aug0": {
+   "std": {
+    "per_seed": [
+     0.4332662462002841,
+     0.3917294007476099,
+     0.4215744688845607
+    ],
+    "mean": 0.41552337194415156,
+    "population_sd": 0.017488838596402108,
+    "n_defined": 3
+   },
+   "rc": {
+    "per_seed": [
+     -0.35355207146844364,
+     -0.46181608380176353,
+     -0.43855912711989736
+    ],
+    "mean": -0.41797576079670157,
+    "population_sd": 0.046533359492758636,
+    "n_defined": 3
+   }
+  },
+  "obst/aug1": {
+   "std": {
+    "per_seed": [
+     0.352970662721811,
+     0.3709295421871788,
+     0.31732700028329924
+    ],
+    "mean": 0.34707573506409634,
+    "population_sd": 0.022276605871130922,
+    "n_defined": 3
+   },
+   "rc": {
+    "per_seed": [
+     -0.6522930729805848,
+     -0.6884157988978503,
+     -1.1729042358299935
+    ],
+    "mean": -0.8378710359028094,
+    "population_sd": 0.23736279773377825,
+    "n_defined": 3
+   }
+  },
+  "lunar/aug0": {
+   "std": {
+    "per_seed": [
+     0.7502690372665075,
+     0.7295455646323905,
+     0.7365277644733057
+    ],
+    "mean": 0.7387807887907346,
+    "population_sd": 0.008609013433041886,
+    "n_defined": 3
+   },
+   "rc": {
+    "per_seed": [
+     0.07059463335686324,
+     0.26220819908166376,
+     0.14052087452079076
+    ],
+    "mean": 0.15777456898643924,
+    "population_sd": 0.07917157369484991,
+    "n_defined": 3
+   }
+  },
+  "lunar/aug1": {
+   "std": {
+    "per_seed": [
+     0.7447715710356237,
+     0.7107254747627026,
+     0.7529597030456582
+    ],
+    "mean": 0.7361522496146615,
+    "population_sd": 0.018287555622746924,
+    "n_defined": 3
+   },
+   "rc": {
+    "per_seed": [
+     0.15608579264853883,
+     0.16298194237354546,
+     0.39840328606930764
+    ],
+    "mean": 0.23915700703046397,
+    "population_sd": 0.11263931303366917,
+    "n_defined": 3
+   }
+  },
+  "reacher/aug0": {
+   "std": {
+    "per_seed": [
+     0.9241174526096433,
+     0.887711540702482,
+     0.9312811390147979
+    ],
+    "mean": 0.9143700441089745,
+    "population_sd": 0.019075926428063262,
+    "n_defined": 3
+   },
+   "rc": {
+    "per_seed": [
+     -0.08939250129321412,
+     0.021500028992879727,
+     -0.0031112654625010004
+    ],
+    "mean": -0.023667912587611795,
+    "population_sd": 0.047548011694025685,
+    "n_defined": 3
+   }
+  },
+  "reacher/aug1": {
+   "std": {
+    "per_seed": [
+     0.8981849192934742,
+     0.9083815204513448,
+     0.9327506648450996
+    ],
+    "mean": 0.913105701529973,
+    "population_sd": 0.014501404679838854,
+    "n_defined": 3
+   },
+   "rc": {
+    "per_seed": [
+     0.6739574865478961,
+     0.527998205029635,
+     0.4785847904524426
+    ],
+    "mean": 0.560180160676658,
+    "population_sd": 0.08294327899977517,
+    "n_defined": 3
+   }
+  },
+  "bic/aug0": {
+   "std": {
+    "per_seed": [
+     0.897455404314919,
+     0.8634519339887885,
+     0.8962237332782268
+    ],
+    "mean": 0.8857103571939781,
+    "population_sd": 0.015747112033039554,
+    "n_defined": 3
+   },
+   "rc": {
+    "per_seed": [
+     0.014373411569923555,
+     0.8349678685691042,
+     0.7955162719727725
+    ],
+    "mean": 0.5482858507039334,
+    "population_sd": 0.37787650241405657,
+    "n_defined": 3
+   }
+  },
+  "bic/aug1": {
+   "std": {
+    "per_seed": [
+     0.8931397098778884,
+     0.8205714344168409,
+     0.8614887244617733
+    ],
+    "mean": 0.8583999562521676,
+    "population_sd": 0.029706273385006525,
+    "n_defined": 3
+   },
+   "rc": {
+    "per_seed": [
+     -0.9443016221814788,
+     -0.009295969660148035,
+     -0.06749528294361162
+    ],
+    "mean": -0.34036429159507947,
+    "population_sd": 0.4277086348388242,
+    "n_defined": 3
+   }
+  }
+ },
+ "controls/lunar_replay": {
+  "fresh_landed": 50.0,
+  "reported_landed": 40.0
+ },
+ "controls/lunar_replay_rc": {
+  "fresh_landed": 30.0,
+  "reported_landed": 23.333333333333332
+ },
  "whatif": {
   "wm_lunar": [
    [
