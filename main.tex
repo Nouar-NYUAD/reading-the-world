@@ -39,8 +39,9 @@ positions, velocities, road geometry and obstacles; offline expert trajectories 
 (and recorded CarRacing rewards). A planner controls the agent and teaches a fast policy. We evaluate
 Qwen3-VL-2B, Gemma~4~E2B, the vision-only DINOv2 and a scratch CNN on CarRacing with obstacles, LunarLander, MuJoCo
 Reacher and DeepMind Control Ball-in-Cup, with three training seeds and unseen colours. Under the shared controller settings, every pretrained reader
-fine-tuned with LoRA has higher mean control performance than our CNN on every task; a matched ResNet-18 from scratch is
-comparable except on LunarLander, and ImageNet initialisation improves it. DINOv2 is comparable to
+fine-tuned with LoRA has higher mean control performance than a scratch CNN on every task. A matched ResNet-18 comes
+close, but Gemma~4 reads three tasks more accurately than even an ImageNet-initialised one and lands four times as
+often on LunarLander. DINOv2 is comparable to
 Qwen3-VL, so language is not required; from random weights, even with a tuned learning rate, DINOv2 fails on three
 tasks and keeps much less of its CarRacing control in unseen colours; frozen, it is worse than with LoRA on every task. The World
 Models variational autoencoder (VAE) performs poorly on the three small-object tasks. DreamerV3 has higher mean
@@ -73,7 +74,7 @@ state must first be extracted from the image, and the common answer is a learned
 state of the world model~\citep{ha2018worldmodels,hafner2020dreamer}. In these conventional approaches the encoder is
 trained on the target environment. Its coordinates lack prescribed physical meanings, making named physical
 interventions and hand-written state costs difficult. Reconstruction can miss task-relevant small objects, and
-representations learned on one appearance can be sensitive to changes such as new scene colours.
+representations learned on one appearance can be sensitive to new scene colours.
 
 Large pretrained vision models---vision--language models (VLMs) and self-supervised encoders such as
 DINOv2~\citep{oquab2024dinov2}---have seen far more varied images. Used as they are, the frozen VLMs we screened do not expose
@@ -91,10 +92,10 @@ Our contributions are empirical lessons about readable world models:
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \item \emph{An empirical study of supervised state interfaces for world models}, evaluated on four tasks, each also in unseen
 colours, with three training seeds.
-\item \emph{Reader backbone controls:} three pretrained readers (LoRA) outperform our convolutional network (CNN)
-trained from scratch in mean control
-performance; DINOv2 is comparable to the VLMs; from random weights it fails on three tasks even when tuned, and frozen
-it falls behind LoRA on all four.
+\item \emph{Reader backbone controls:} three pretrained readers (LoRA) outperform the World Models CNN~\citep{ha2018worldmodels}
+in mean control
+performance; DINOv2 is comparable to the VLMs but fails on three tasks from random weights, even tuned, and trails
+LoRA when frozen.
 \item \emph{Controlled pixel-latent baselines:} comparisons with the World Models variational autoencoder (VAE) and official DreamerV3,
 including augmentation controls showing that recolouring accounts for much of the colour robustness.
 \item \emph{Simulator-checked interventions:} separating reader and dynamics errors, and reducing spurious reading
@@ -122,7 +123,7 @@ plans in the latent of a self-supervised video model;
 under visual shifts; ALPS~\citep{liu2026alps} pretrains an encoder whose tokens carry physical state for world models.
 \emph{Gap:} in these methods the pretrained features remain the latent of the world model; none of them fine-tunes the
 encoder to output named continuous physical variables on which the world model is learned and intervened on. We do so,
-and compare two VLMs, DINOv2 and a CNN; we separately ablate augmentation for the Qwen3-VL and CNN readers.
+and compare two VLMs, DINOv2 and a CNN, and ablate augmentation.
 
 \emph{VLMs for control.} Vision--language--action models fine-tune a VLM to output actions~\citep{kim2024openvla}, so
 the state stays implicit. VLMs have also set the parameters of a model-predictive controller~\citep{long2024vlmmpc},
@@ -164,7 +165,7 @@ background and blocks, or sky, ground and lander, get random colours from the sa
 (never a test colouring); on Reacher and Ball-in-Cup the images only get a pixel-level colour jitter (channel
 permutation, gains, offsets), whereas the test recolours every geom and material of the 3D scene. The CarRacing readers
 also see Gaussian pixel noise on 30\% of the frames. The CNN reader
-has the World Models encoder architecture and is trained from scratch on the same frames, labels, augmentation and loss,
+has the World Models encoder architecture~\citep{ha2018worldmodels} and is trained from scratch on the same frames, labels, augmentation and loss,
 with more epochs (it is small; on CarRacing, with batch 256, this is still fewer updates, Appendix~\ref{app:settings})
 and, on CarRacing, at $64\times64$ pixels against $224\times224$ for the pretrained
 readers; it therefore differs in architecture, input size and training budget as well as in pretraining.
@@ -214,8 +215,8 @@ Figure~\ref{fig:main} and Table~\ref{tab:main} compare the systems.
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{figures/main_results.pdf}
 \caption{Mean over three training seeds ($\pm$ sd over seeds, thin bars) on the test seeds; filled: training colours,
-open: unseen colours; dashed: the planner on the simulator state. Blue and orange: ours. Baselines: World Models VAE~\citep{ha2018worldmodels} and
-DreamerV3~\citep{hafner2023dreamerv3}; full numbers in Table~\ref{tab:main}.}
+open: unseen colours; dashed: the planner on the simulator state. Blue: ours (VLM reader); orange: CNN~\citep{ha2018worldmodels} (control). Baselines: World Models VAE~\citep{ha2018worldmodels} and
+DreamerV3~\citep{hafner2023dreamerv3} (Table~\ref{tab:main}).}
 \label{fig:main}
 \end{figure}
 \begin{table}[H]\centering\small\setlength{\tabcolsep}{3pt}
@@ -223,7 +224,7 @@ DreamerV3~\citep{hafner2023dreamerv3}; full numbers in Table~\ref{tab:main}.}
 $\pm$ sd over three training seeds. LunarLander: share
 of episodes that land; Reacher: share that end with the fingertip within 2\,cm of the target. VLM reader:
 Qwen3-VL-2B. Best per column in bold
-(the planner on the simulator state is a reference, not a competitor).
+(the simulator-state planner is a reference).
 Baselines: World Models VAE~\citep{ha2018worldmodels}, DreamerV3~\citep{hafner2023dreamerv3}.}
 \label{tab:main}
 \resizebox{\linewidth}{!}{\input{tables/main.tex}}
@@ -239,9 +240,9 @@ reader is better than the CNN reader on every task: LunarLander \LunarPlanVlm\% 
 \BicPlanVlmRc\ vs.\ \BicPlanCnnRc), and the CarRacing planner \ObstPlanVlm\ vs.\ \ObstPlanCnn. The CNN reads the
 state less well (except the CarRacing velocities) and loses much more in unseen colours (Table~\ref{tab:readers}: mean $R^2$ over the
 state variables). On CarRacing the gap between the students is small (\ObstStudVlm\ vs.\ \ObstStudCnn): DAgger
-trains each student on the states its own reader produces, which may hide much of the reader's error. A student on the
-same frozen DINOv2 reader's pre-head features matches or beats one on the read state except on Reacher, though not
-in unseen colours on LunarLander and Reacher (Table~\ref{tab:ctl_bottleneck}): the named state aids interpretation more than control.
+trains each student on the states its own reader produces, which may hide much of the reader's error. With the same frozen
+DINOv2 reader, pre-head features serve the student as well as the read state except on Reacher and, in unseen
+colours, LunarLander (Table~\ref{tab:ctl_bottleneck}): the named state aids interpretation more than control.
 
 Which controller works best depends on the task. On CarRacing and LunarLander the DAgger student beats the planner on
 the same read state (\ObstStudVlm\ vs.\ \ObstPlanVlm; \LunarStudVlm\% vs.\ \LunarPlanVlm\%); on Reacher and Ball-in-Cup it falls
@@ -345,24 +346,23 @@ To ask whether the language--vision pretraining matters, we fine-tuned the visio
 DINOv2-base~\citep{oquab2024dinov2} with the same recipe. It is about
 as good as Qwen3-VL: better on CarRacing (student \ObstStudDino) and Reacher (\ReacherPlanZDino\%), worse on LunarLander
 (\LunarPlanZDino\%) and Ball-in-Cup (\BicPlanZDino), with similar accuracy and what-if behaviour
-(Tables~\ref{tab:whatif} and~\ref{tab:readers}). A language model is thus not required. Because our CNN differs from
+(Tables~\ref{tab:whatif} and~\ref{tab:readers}). A language model is thus not required. Because the CNN differs from
 the pretrained readers in architecture and input size, we also trained the DINOv2-base architecture from random
 weights with the same data, labels, augmentation, epochs and controller (all weights trained). It reads the state far
-less accurately, though it learns a few variables (Tables~\ref{tab:readers_full} and~\ref{tab:readers_full_rc}; mean
-$R^2$ \RtwoLunarDinorand, \RtwoReacherDinorand, \RtwoBicDinorand\ and \RtwoObstDinorand\ on LunarLander, Reacher,
-Ball-in-Cup and CarRacing, against \RtwoLunarDino, \RtwoReacherDino, \RtwoBicDino\ and \RtwoObstDino\ pretrained), and
-the agent fails on every task (Table~\ref{tab:backbone}). With a learning rate tuned on validation $R^2$
+less accurately (Table~\ref{tab:readers}), though it learns a few variables (Tables~\ref{tab:readers_full}
+and~\ref{tab:readers_full_rc}), and the agent fails on every task (Table~\ref{tab:backbone}). With a learning rate tuned on validation $R^2$
 (Table~\ref{tab:sweep}) its CarRacing student nearly matches the pretrained one in training colours (\ObstStudDinort\ vs.\
 \ObstStudDino) but not in unseen colours (\ObstStudDinortRc\ vs.\ \ObstStudDinoRc), and the agent still fails on the
 other three tasks. The pretrained DINOv2 trained like random init (all weights, no LoRA) reads every task more
-accurately in training colours than random init with that schedule, but its agent is worse than with LoRA on three tasks. Frozen, with only
-the head trained, DINOv2 reads every task less accurately in training colours than with LoRA or our CNN (mean $R^2$
-\RtwoLunarDinofz, \RtwoReacherDinofz, \RtwoBicDinofz\ and \RtwoObstDinofz, same task order), and its agent is worse than with LoRA on
+accurately in training colours than random init with that schedule, but its agent is worse than with LoRA on three tasks. Frozen (head
+only), DINOv2 reads every task less accurately than with LoRA or the CNN ($R^2$
+\RtwoLunarDinofz, \RtwoReacherDinofz, \RtwoBicDinofz, \RtwoObstDinofz), and its agent is worse than with LoRA on
 every task (CarRacing student \ObstStudDinofz\ vs.\ \ObstStudDino). In these tested DINOv2 configurations, pretraining
-and encoder adaptation improve control on three tasks and colour robustness on CarRacing. A matched ResNet-18 from scratch
-($224\times224$ pixels, all weights, validation-chosen learning rate, the planner) is a much stronger reader than our
-CNN, comparable to the pretrained readers except on LunarLander (\RnLunarScratch\% landed); ImageNet initialisation
-improves it on three tasks and on all four in unseen colours (Table~\ref{tab:ctl_resnet}).
+and encoder adaptation improve control on three tasks and colour robustness on CarRacing. A matched ResNet-18 from scratch (with
+the planner) is a much stronger reader than the CNN, comparable to the pretrained readers except on LunarLander (\RnLunarScratch\% landed); ImageNet initialisation
+improves it on three tasks and on all four in unseen colours. Gemma~4 still reads the games more accurately in
+every seed ($R^2$ \RtwoLunarGemma/\RtwoReacherGemma/\RtwoBicGemma\ vs.\ \RnRtwoLunarImagenet/\RnRtwoReacherImagenet/\RnRtwoBicImagenet)
+and lands \LunarPlanZGemma\% vs.\ \RnLunarImagenet\%; the ResNet reads CarRacing better (Table~\ref{tab:ctl_resnet}).
 
 \subsection{Readers without colour augmentation}\label{sec:norc}
 To separate what the VLM's pretraining contributes from what the augmentation contributes, we trained the VLM and CNN
@@ -373,15 +373,15 @@ The CNN reader then loses most of its skill in unseen colours on every task (tra
 \ObstNorcCnn\ / \ObstNorcCnnRc). The VLM reader keeps much of its skill on Ball-in-Cup (\BicNorcVlm\ / \BicNorcVlmRc)
 and CarRacing (\ObstNorcVlm\ / \ObstNorcVlmRc), but not on LunarLander (\LunarNorcVlm\% / \LunarNorcVlmRc\%) or Reacher
 (\ReacherNorcVlm\% / \ReacherNorcVlmRc\%), where the augmented readers keep \LunarPlanZVlmRc\% and \ReacherPlanZVlmRc\%
-in unseen colours. Without augmentation the pretrained reader thus keeps part of the robustness on two tasks; our CNN on none.
+in unseen colours. Without augmentation the pretrained reader thus keeps part of the robustness on two tasks; the CNN on none.
 
 \subsection{How much data}
 \begin{figure}[!tbp]\centering
 \includegraphics[width=\linewidth]{figures/data.pdf}
-\caption{Return against the simulator steps of data. Ours (markers): test return, readers and world model trained on
-part of the expert data (one-step world model, no velocity fusion, $\lambda$ re-tuned per size, so full-data points
-differ from Table~\ref{tab:main}; CarRacing: the student), mean $\pm$ sd over three seeds. DreamerV3~\citep{hafner2023dreamerv3}
-(lines): training-episode return, mean of three seeds. Data budgets, not a controlled sample-efficiency comparison.}
+\caption{Return against the simulator steps of data. Markers: test return of our VLM reader and the CNN~\citep{ha2018worldmodels} (control),
+trained on part of the expert data (one-step model, no fusion, $\lambda$ re-tuned per size, so full-data points
+differ from Table~\ref{tab:main}; CarRacing: student), mean $\pm$ sd over three seeds. Lines: DreamerV3~\citep{hafner2023dreamerv3}
+training-episode return, three-seed mean. Data budgets, not a controlled sample-efficiency comparison.}
 \label{fig:data}
 \end{figure}
 Figure~\ref{fig:data} plots return against the amount of data. Our agent needs a reader that has seen enough data: with
@@ -398,15 +398,15 @@ DreamerV3 needs neither, and its comparison also differs in input ($64\times64$ 
 repeat (1 against our 4). The random-init DINOv2's learning rate was chosen from three values on one seed, the
 all-weights DINOv2 used the untuned first schedule, and the backbones' training budgets differ (Table~\ref{tab:backbone}).
 With three seeds, small differences are not conclusive. The whole-method what-if test uses one world model. On CarRacing
-and LunarLander the test colourings share the training augmentation's random family; DINOv2 was only tested with augmentation. Re-run with the released code, the seed-0 LunarLander
-Qwen3-VL planner lands \ReplayLunar\% instead of the reported \ReportedLunarZero\% (Appendix~\ref{app:settings}). A one-pixel
+and LunarLander the test colourings share the training augmentation's random family; DINOv2 was only tested with augmentation. A fresh seed-0 LunarLander Qwen3-VL run
+lands \ReplayLunar\%, not the reported \ReportedLunarZero\% (Appendix~\ref{app:settings}). A one-pixel
 blur lowers the CarRacing students' returns by 18--53\% (Table~\ref{tab:perturb}). What-if predictions are limited
-by the reader and, on CarRacing, missing car physics; the camera is fixed and reading adds GPU inference.
+by the reader and, on CarRacing, missing car physics; the camera is fixed; reading costs GPU time.
 
 \section{Conclusion}\label{sec:concl}
 Fine-tuned pretrained vision models provide readable physical states for learned dynamics and control on four
-tasks. Their advantage over our baselines depends on the setting; a matched ResNet-18 from scratch narrows it
-except on LunarLander, and recoloured DreamerV3 outperforms the Qwen-based controllers on three tasks in
+tasks. Their advantage over the baselines depends on the setting; a matched ResNet-18 narrows it, least against
+Gemma~4, and recoloured DreamerV3 outperforms the Qwen-based controllers on three tasks in
 unseen colours. A named state makes interventions easy to specify, but useful predictions need accurate readings and
 adequate dynamics: CarRacing and Ball-in-Cup remain failures. \emph{Code and data:}
 \url{https://github.com/Nouar-NYUAD/reading-the-world} (release \texttt{results-v6}).
@@ -500,7 +500,7 @@ one NVIDIA A100 (40 or 80\,GB).
 \centering\scriptsize
 \caption{Requested resources and wall time from completed job allocations. Slash-separated game times follow
 LunarLander / Reacher / Ball-in-Cup; times are medians, or ranges where allocations differ. Some jobs bundle stages.
-Baselines: World Models VAE~\citep{ha2018worldmodels}, DreamerV3~\citep{hafner2023dreamerv3}; other rows describe our pipeline and its controls (Ours). The released
+Baselines: World Models VAE~\citep{ha2018worldmodels}, DreamerV3~\citep{hafner2023dreamerv3}; other rows describe our pipeline and its controls (CNN: World Models encoder~\citep{ha2018worldmodels}). The released
 \texttt{compute\_summary.json} lists selected job IDs and aggregation rules.}\label{tab:compute}
 \input{tables/compute.tex}
 \end{table}
@@ -566,7 +566,9 @@ optimisation; test seeds, mean $\pm$ sd over three training seeds.}\label{tab:ct
 \caption{Matched ResNet-18 readers: all weights trained, $224\times224$ pixels per frame, the pretrained readers' head,
 data, augmentation and splits, OneCycle schedule with gradient clipping at 1.0; learning rate chosen from
 $\{10^{-4},3\cdot10^{-4},10^{-3}\}$ on training seed 0's validation $R^2$. Controller: the planner with the first settings,
-also on CarRacing (not the student of Table~\ref{tab:backbone}). Test seeds, mean $\pm$ sd over three training seeds.}\label{tab:ctl_resnet}
+also on CarRacing (not the student of Table~\ref{tab:backbone}). Test seeds, mean $\pm$ sd over three training seeds. Reader
+$R^2$: mean over the state variables, held-out episodes in the training colours (CarRacing: on the road), mean over
+seeds. Gemma~4 for reference, same planner settings (no CarRacing planner run).}\label{tab:ctl_resnet}
 \input{tables/controls_resnet.tex}
 \end{table}
 \begin{table}[!htbp]\centering\small\setlength{\tabcolsep}{3pt}

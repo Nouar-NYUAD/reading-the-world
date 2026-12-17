@@ -89,7 +89,7 @@ def compute_table(out):
          r'dinorand_rd_obst_seed[0-2]', r'ob_rd_cnn(?:_seed[12])?'])
     add('CarRacing reader: frozen DINOv2 / DINOv2 all weights / random DINOv2, tuned lr / its lr sweep',
         [r'dinofz_rd_obst_seed[0-2]', r'dinoft_rd_obst_seed[0-2]', r'dinorand_lr3e5_rd_obst_seed[12]', r'sw_dinorand_lr(?:1e4|3e5|1e5)_obst'])
-    add('CarRacing DAgger students (Ours)', [r'ob_dag_(?:ob_(?:vlm|cnn)nz|(?:vlmnz|cnnnz)_seed[12]|(?:gemma|dino|dinorand|dinoft|dinofz|dinorand_lr3e5)(?:_seed[0-2])?)'], True)
+    add('CarRacing DAgger students (Ours and controls)', [r'ob_dag_(?:ob_(?:vlm|cnn)nz|(?:vlmnz|cnnnz)_seed[12]|(?:gemma|dino|dinorand|dinoft|dinofz|dinorand_lr3e5)(?:_seed[0-2])?)'], True)
     add('CarRacing planner: 20 test tracks, both colourings', [r'ob_planner_seed[0-2]'])
     add('Games: world model, Qwen/CNN readers and planner tests', [r'seed_'+g+r'_[12]' for g in ['ll','rc','bic']])
     add('Games: Gemma reader and planner tests', [r'gm_'+g+r'_seed[0-2]' for g in ['lunar','reacher','bic']])

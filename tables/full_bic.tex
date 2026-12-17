@@ -4,23 +4,23 @@
 & train & unseen \\
 \midrule
 planner, VLM reader (Qwen3-VL-2B) (Ours) & 925$\pm$8 & 908$\pm$5 \\
-planner, CNN reader (Ours) & 868$\pm$10 & 648$\pm$101 \\
+planner, CNN reader~\citep{ha2018worldmodels} (control) & 868$\pm$10 & 648$\pm$101 \\
 planner, simulator state (reference) & 952$\pm$4 &  \\
 planner, first settings, VLM reader (Ours) & 704$\pm$117 & 632$\pm$117 \\
 planner, first settings, Gemma reader (Ours) & 781$\pm$27 & 722$\pm$105 \\
 planner, first settings, DINOv2 reader (Ours) & 629$\pm$112 & 555$\pm$122 \\
-planner, first settings, CNN reader (Ours) & 408$\pm$59 & 264$\pm$10 \\
+planner, first settings, CNN reader~\citep{ha2018worldmodels} (control) & 408$\pm$59 & 264$\pm$10 \\
 planner, first settings, simulator state (reference) & 758$\pm$89 &  \\
 DAgger student, VLM reader (Qwen3-VL-2B) (Ours) & 164$\pm$27 & 153$\pm$43 \\
 DAgger student, Gemma reader (Ours) & 234$\pm$76 & 206$\pm$57 \\
-DAgger student, CNN reader (Ours) & 97$\pm$25 & 202$\pm$127 \\
+DAgger student, CNN reader~\citep{ha2018worldmodels} (control) & 97$\pm$25 & 202$\pm$127 \\
 actor in imagination, VLM reader (Ours) & 607$\pm$167 & 606$\pm$180 \\
-actor in imagination, CNN reader (Ours) & 234$\pm$139 & 402$\pm$202 \\
+actor in imagination, CNN reader~\citep{ha2018worldmodels} (control) & 234$\pm$139 & 402$\pm$202 \\
 actor in imagination, simulator state (reference) & 951$\pm$10 &  \\
 planner, first settings, VLM reader without recolouring (Ours) & 653$\pm$128 & 605$\pm$76 \\
-planner, first settings, CNN reader without recolouring (Ours) & 556$\pm$100 & 131$\pm$19 \\
+planner, first settings, CNN reader~\citep{ha2018worldmodels} without recolouring (control) & 556$\pm$100 & 131$\pm$19 \\
 planner, first settings, VLM reader with moved scenes (Ours) & 599$\pm$145 & 564$\pm$158 \\
-planner, first settings, CNN reader with moved scenes (Ours) & 468$\pm$73 & 287$\pm$35 \\
+planner, first settings, CNN reader~\citep{ha2018worldmodels} with moved scenes (control) & 468$\pm$73 & 287$\pm$35 \\
 World Models VAE + planner & 29$\pm$6 & 56$\pm$18 \\
 VAE with recolouring + planner & 43$\pm$14 & 18$\pm$13 \\
 DreamerV3 & 928$\pm$63 & 656$\pm$52 \\

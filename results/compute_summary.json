@@ -63,7 +63,7 @@
       "wall_hours": "0.2 / 0.3 / 0.7 / 0.7"
     },
     {
-      "label": "CarRacing DAgger students (Ours)",
+      "label": "CarRacing DAgger students (Ours and controls)",
       "patterns": [
         "ob_dag_(?:ob_(?:vlm|cnn)nz|(?:vlmnz|cnnnz)_seed[12]|(?:gemma|dino|dinorand|dinoft|dinofz|dinorand_lr3e5)(?:_seed[0-2])?)"
       ],

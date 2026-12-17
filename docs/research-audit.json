@@ -2309,9 +2309,14 @@
     "pdf_validation": {
       "pages": 29,
       "main_content_pages": 9,
-      "references_begin_on_page": 10,
+      "references_begin_on_page": 9,
       "overfull_boxes": 0,
-      "pdf_sha256": "705c696f57aca53b9c432a552f703a0b7d34c9f2c48270912922dbfe38d5ad8d"
-    }
+      "pdf_sha256": "a8fdf36a020f11164dbaf726a32508bc12a9bf51776ab4b26ad92253180fe07f"
+    },
+    "labelling_and_comparison_update": [
+      "'Ours' marks the pretrained-reader method; the CNN (World Models encoder, Ha & Schmidhuber 2018) is labelled 'control' and cited in every table, figure caption and the text",
+      "ResNet-18 reader R^2 added to the ResNet table with a Gemma 4 reference row; Gemma 4 reads LunarLander, Reacher and Ball-in-Cup more accurately than both ResNet-18 variants in every seed (asserted by the generator), and the ImageNet ResNet-18 reads CarRacing better",
+      "Gemma 4 lands four times as often as the ImageNet ResNet-18 on LunarLander (ratio asserted by the generator)"
+    ]
   }
 }

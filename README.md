@@ -58,7 +58,7 @@ Training colours / unseen colours (from `tables/main.tex`):
 | | CarRacing return | LunarLander landed % | Reacher on target % | Ball-in-Cup return |
 |---|:---:|:---:|:---:|:---:|
 | (Ours) planner, VLM reader (Qwen3-VL-2B) | 404 / 445 | 29 / 20 | 44 / 27 | 925 / 908 |
-| (Ours) planner, CNN reader | 238 / 193 | 1 / 1 | 13 / 2 | 868 / 648 |
+| (control) planner, CNN reader (World Models encoder [Ha & Schmidhuber 2018](https://doi.org/10.48550/arXiv.1803.10122)) | 238 / 193 | 1 / 1 | 13 / 2 | 868 / 648 |
 | (Ours) DAgger student, VLM reader | 572 / 580 | 52 / 38 | 19 / 11 | 164 / 153 |
 | (Ours) actor in imagination, VLM reader | 217 / 222 | 13 / 13 | 48 / 28 | 607 / 606 |
 | World Models VAE + planner | 430 / −54 | 0 / 0 | 0 / 0 | 29 / 56 |
@@ -77,18 +77,18 @@ Reader backbones, same recipe (CarRacing: DAgger student; the others: planner; f
 | DINOv2-base, pretrained, all weights trained (no LoRA) | 87 / −28 | 1 / 0 | 61 / 36 | 407 / 421 |
 | DINOv2-base, random init (all weights trained) | 41 / −32 | 0 / 0 | 0 / 0 | 33 / 33 |
 | DINOv2-base, random init, tuned learning rate | 579 / 345 | 0 / 0 | 1 / 1 | 99 / 33 |
-| CNN from scratch | 525 / 549 | 2 / 0 | 11 / 2 | 408 / 264 |
+| CNN from scratch (control, World Models encoder) | 525 / 549 | 2 / 0 | 11 / 2 | 408 / 264 |
 
 What we find:
 
-- Under the shared controller settings, every pretrained reader fine-tuned with LoRA has higher mean performance than our CNN on every task, and the
+- Under the shared controller settings, every pretrained reader fine-tuned with LoRA has higher mean performance than the CNN (World Models encoder) on every task, and the
   vision-only DINOv2 is about as good as the VLMs, so a language model is not required. The same DINOv2-base
   architecture trained from random weights under the same schedule reads the state far less accurately (mean R² −0.09
   to 0.47 against 0.85 to 0.96 pretrained) and fails in control on every task. With its learning rate tuned on
   validation R² (and 3x the epochs) its CarRacing student nearly matches the pretrained one in the training colours
   (579 vs 631) but not in unseen colours (345 vs 625), and it still fails on the other three tasks. Training all weights
   of the pretrained DINOv2 the same way (no LoRA) is worse than LoRA on three tasks. The frozen pretrained DINOv2 with
-  only the head trained reads every task less accurately than with LoRA or our CNN in the training colours (mean R²
+  only the head trained reads every task less accurately than with LoRA or the CNN in the training colours (mean R²
   0.25 to 0.74) and is worse than LoRA in control on every task. In these tested DINOv2 configurations, pretraining and
   encoder adaptation improve control on three tasks and colour robustness on CarRacing; broader training from scratch
   remains untested. Gemma's batch 8 gives it 4x the updates on the three smaller tasks.
@@ -227,6 +227,9 @@ submission snapshot are in [`docs/control-jobs-20261216.json`](docs/control-jobs
 - **ResNet-18** (planner, train / unseen): from scratch CarRacing 394 / 409, LunarLander 4% / 0%, Reacher 53% / 17%,
   Ball-in-Cup 690 / 661; ImageNet init 514 / 497, 13% / 6%, 51% / 38%, 760 / 765. From scratch it is comparable to the
   pretrained readers except on LunarLander; ImageNet initialisation helps in unseen colours on all four tasks.
+  Gemma 4 still reads LunarLander, Reacher and Ball-in-Cup more accurately in every seed (mean R² 0.96 / 0.97 / 0.87
+  vs. 0.94 / 0.96 / 0.86 for the ImageNet ResNet-18) and lands four times as often on LunarLander (53% vs. 13%); the
+  ResNet-18 reads CarRacing better (0.93 vs. 0.86).
 - **DreamerV3 linear probes** (mean R², train / unseen colours): CarRacing 0.42 / −0.42, LunarLander 0.74 / 0.16,
   Reacher 0.91 / −0.02, Ball-in-Cup 0.89 / 0.55; the recoloured DreamerV3 is also far lower in unseen colours.
 - **LunarLander replay**: a fresh seed-0 run lands 50% (unseen 30%) and matches the legacy `results/lunar/main`

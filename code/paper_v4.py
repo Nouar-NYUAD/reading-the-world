@@ -210,9 +210,9 @@ def mval(game, row, mode=""):
 # ------------------------------------------------------------------------------------------------ main table
 def table_main():
     rows = [("(Ours) planner, VLM reader", "planner_vlm"),
-            ("(Ours) planner, CNN reader", "planner_cnn"),
+            ("(control) planner, CNN reader~\\citep{ha2018worldmodels}", "planner_cnn"),
             ("(Ours) DAgger student, VLM reader", "student_vlm"),
-            ("(Ours) DAgger student, CNN reader", "student_cnn"),
+            ("(control) DAgger student, CNN reader~\\citep{ha2018worldmodels}", "student_cnn"),
             ("(Ours) imagination actor, VLM reader", "imag_vlm"),
             ("World Models VAE + planner", "vae"),
             ("VAE with recolouring + planner", "vaedr"),
@@ -252,7 +252,7 @@ def table_backbone():
     rows = [("Qwen3-VL-2B (LoRA)", "vlm"), ("Gemma 4 E2B (LoRA)", "gemma"), ("DINOv2-base (LoRA)", "dino"),
             ("DINOv2-base, frozen", "dinofz"), ("DINOv2-base, all weights", "dinoft"),
             ("DINOv2-base, random init", "dinorand"),
-            ("DINOv2-base, random init, tuned lr", "dinort"), ("CNN from scratch", "cnn")]
+            ("DINOv2-base, random init, tuned lr", "dinort"), ("CNN from scratch~\\citep{ha2018worldmodels}", "cnn")]
     key = {"obst": "student_{}", "lunar": "planner0_{}", "reacher": "planner0_{}", "bic": "planner0_{}"}
     L = ["\\begin{tabular}{l" + "rr" * 4 + "}", "\\toprule",
          " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{GNAME[g]}}}" for g in GAMES) + " \\\\",
@@ -427,12 +427,12 @@ def table_whatif(W):
     L.append("\\quad change persists (reference) & " + " & ".join([f(W["wm_obst"][1])] + [f(W[f"wm_{g}"][1]) for g in ("lunar", "reacher", "bic")]) + " \\\\")
     L.append("\\quad no effect predicted (reference) & " + " & ".join([f([1.0])] + [f(W.get(f"wm_{g}_zero", [])) for g in ("lunar", "reacher", "bic")]) + " \\\\")
     L.append("\\multicolumn{5}{l}{\\emph{Reader on a changed image} (correlation of its change with the true change)} \\\\")
-    for fam, lab in (("vlm", "Qwen3-VL-2B"), ("gemma", "Gemma 4 E2B"), ("dino", "DINOv2-base"), ("cnn", "CNN")):
+    for fam, lab in (("vlm", "Qwen3-VL-2B"), ("gemma", "Gemma 4 E2B"), ("dino", "DINOv2-base"), ("cnn", "CNN~\\citep{ha2018worldmodels}")):
         lab += " (control)" if fam == "cnn" else " (Ours)"
         L.append(f"\\quad {lab} & " + " & ".join(f(W.get(f"reader_{g}_{fam}", ([], []))[0] if W.get(f"reader_{g}_{fam}") else [])
                                                  for g in GAMES) + " \\\\")
     L.append("\\multicolumn{5}{l}{\\emph{\\quad\\ldots\\ change of the other readings, relative to the reader's own error}} \\\\")
-    for fam, lab in (("vlm", "Qwen3-VL-2B"), ("gemma", "Gemma 4 E2B"), ("dino", "DINOv2-base"), ("cnn", "CNN")):
+    for fam, lab in (("vlm", "Qwen3-VL-2B"), ("gemma", "Gemma 4 E2B"), ("dino", "DINOv2-base"), ("cnn", "CNN~\\citep{ha2018worldmodels}")):
         lab += " (control)" if fam == "cnn" else " (Ours)"
         L.append(f"\\quad {lab} & " + " & ".join(f(W.get(f"reader_{g}_{fam}")[1] if W.get(f"reader_{g}_{fam}") else [])
                                                  for g in GAMES) + " \\\\")
@@ -443,7 +443,7 @@ def table_whatif(W):
     blk = lambda fam: [v for k, v in po.get(fam, {}).get("multistep_mlp", []) if k == "block_mirror"]  # noqa: E731
     for fam, lab in (("oracle", "simulator state (reference)"), ("vlm", "Qwen3-VL-2B reader"), ("gemma", "Gemma 4 E2B reader"),
                      ("dino", "DINOv2-base reader"),
-                     ("cnn", "CNN reader")):
+                     ("cnn", "CNN reader~\\citep{ha2018worldmodels}")):
         if fam != "oracle":
             lab += " (control)" if fam == "cnn" else " (Ours)"
         L.append(f"\\quad {lab} & " + " & ".join([f(blk(fam))] + [f(W[f"pipe_{g}"].get(fam, [])) for g in ("lunar", "reacher", "bic")]) + " \\\\")
@@ -550,7 +550,7 @@ def figures(W):
     XLAB = {"obst": "return", "lunar": "landed (%)", "reacher": "on target (%)", "bic": "return"}
     # main results: one row per system, filled = training colours, open = unseen colours, bars = sd over seeds
     ROWS = [("planner_vlm", "VLM planner (Ours)", S.VLM), ("student_vlm", "VLM DAgger student (Ours)", S.VLM),
-            ("planner_cnn", "CNN planner (Ours)", S.CNN), ("vae", "World Models VAE", S.VAE),
+            ("planner_cnn", "CNN planner (control)", S.CNN), ("vae", "World Models VAE", S.VAE),
             ("vaedr", "VAE + recolouring", S.VAE), ("dreamer", "DreamerV3", S.DREAMER),
             ("dreamer_aug", "DreamerV3 + recolouring", S.DREAMER)]
     ys = np.array([0, 1, 2, 3.5, 4.5, 5.5, 6.5])          # gap between ours and the baselines
@@ -599,7 +599,7 @@ def figures(W):
                     ys_.append(np.interp(grid, stm, sm))
                 ax.plot(grid, np.mean(ys_, 0), color=S.DREAMER, lw=1.1, ls=ls, label=lab, zorder=2)
         P = scale_points(g)
-        for r, col, mk, lab in (("vlm", S.VLM, "o", "VLM reader (Ours)"), ("cnn", S.CNN, "s", "CNN reader (Ours)"),
+        for r, col, mk, lab in (("vlm", S.VLM, "o", "VLM reader (Ours)"), ("cnn", S.CNN, "s", "CNN reader (control)"),
                                 ("true", S.REF, "D", "simulator state (reference)")):
             if P.get(r):
                 xs, ms, sds, _ = zip(*P[r])
@@ -613,7 +613,7 @@ def figures(W):
     for ax in axs:
         for h, l in zip(*ax.get_legend_handles_labels()):
             hs.setdefault(l, h)
-    order = ["VLM reader (Ours)", "CNN reader (Ours)", "simulator state (reference)", "DreamerV3 (training episodes)",
+    order = ["VLM reader (Ours)", "CNN reader (control)", "simulator state (reference)", "DreamerV3 (training episodes)",
              "DreamerV3 + recolouring"]
     fig.legend([hs[l] for l in order if l in hs], [l for l in order if l in hs], loc="lower center", ncol=3,
                bbox_to_anchor=(0.5, -0.2), handlelength=1.8, columnspacing=1.4)
@@ -650,7 +650,9 @@ def table_full(game):
         rows = [(lab.replace("planner, first settings,", "planner,"), r) for lab, r in rows]
     for lab, r in rows:
         if r not in ("vae", "vaedr", "dreamer", "dreamer_aug"):
-            lab += " (reference)" if r.endswith("true") else " (Ours)"
+            lab += " (reference)" if r.endswith("true") else (" (control)" if r.endswith("_cnn") else " (Ours)")
+            if r.endswith("_cnn"):
+                lab = lab.replace("CNN reader", "CNN reader~\\citep{ha2018worldmodels}")
         cs = []
         for metric in (["ret", "landed"] if two else ["ret"]):
             for mode in ("", "_rc"):
@@ -665,8 +667,8 @@ def table_full(game):
 def table_perturb():
     L = ["\\begin{tabular}{lrrrrr}", "\\toprule", " & train & unseen colours & pixel noise & blur & triangular blocks \\\\", "\\midrule"]
     for lab, r in (("DAgger student, Qwen3-VL-2B reader", "vlm"), ("DAgger student, Gemma reader", "gemma"),
-                   ("DAgger student, DINOv2 reader", "dino"), ("DAgger student, CNN reader", "cnn")):
-        lab += " (Ours)"
+                   ("DAgger student, DINOv2 reader", "dino"), ("DAgger student, CNN reader~\\citep{ha2018worldmodels}", "cnn")):
+        lab += " (control)" if r == "cnn" else " (Ours)"
         cs = [cell("obst", f"student_{r}", m) for m in ("", "_rc", "_noise", "_blur", "_shape")]
         L.append(lab + " & " + " & ".join(cs) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
@@ -735,7 +737,7 @@ def r2fmt(v):
 READER_FAMS = (("Qwen3-VL-2B", "vlm"), ("Gemma 4 E2B", "gemma"), ("DINOv2-base", "dino"),
                ("DINOv2-base, frozen", "dinofz"), ("DINOv2-base, all weights", "dinoft"),
                ("DINOv2-base, random init", "dinorand"),
-               ("DINOv2-base, random init, tuned lr", "dinort"), ("CNN", "cnn"))
+               ("DINOv2-base, random init, tuned lr", "dinort"), ("CNN~\\citep{ha2018worldmodels}", "cnn"))
 APPENDIX_ONLY = ("dinofz", "dinoft", "dinort")     # DINOv2 controls shown per variable only (Tables readers_full*), not in readers.tex
 VEL = {"obst": ["fwd_speed", "yaw_rate"], "lunar": ["vx", "vy", "angvel"], "reacher": ["dq1", "dq2"],
        "bic": ["cup_vx", "cup_vz", "dvx", "dvz"]}
@@ -917,6 +919,21 @@ def table_controls():
          " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{h}}}" for h in head) + " \\\\",
          " ".join(f"\\cmidrule(lr){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(4)),
          "ResNet-18 & " + " & ".join(["train", "unseen"] * 4) + " \\\\", "\\midrule"]
+    def rn_r2(g, init, s):                            # mean R^2 over the state variables, as reader_r2 (training colours)
+        d = rn["rows"][f"{g}/{init}"]["selection"]["chosen"]["reader"] if s == 0 else \
+            f"results/resnet18_controls/{g}/{init}/seed{s}/reader"
+        m = j(f"{d}/metrics.json")
+        r2 = {k: v for k, v in m["val_onroad_r2" if g == "obst" else "val_r2"].items() if k != "on_grass" and v == v}
+        return float(np.mean(list(r2.values())))
+    rnr2 = {(g, i): [rn_r2(g, i, s) for s in range(3)] for g in GAMES for i in ("scratch", "imagenet")}
+    gem = {g: ALL[f"readers/{g}/gemma/val"][0] for g in GAMES}
+    for g in ("lunar", "reacher", "bic"):             # text: Gemma 4 reads these more accurately in every seed
+        assert min(gem[g]) > max(rnr2[(g, "imagenet")]) and min(gem[g]) > max(rnr2[(g, "scratch")]), g
+    assert np.mean(rnr2[("obst", "imagenet")]) > np.mean(gem["obst"])   # text: the ResNet reads CarRacing better
+    for g in GAMES:
+        for i in ("scratch", "imagenet"):
+            macro(f"RnRtwo{g.capitalize()}{i.capitalize()}", r2fmt(np.mean(rnr2[(g, i)])))
+    ALL["controls/resnet18_r2"] = {f"{g}/{i}": v for (g, i), v in rnr2.items()}
     for init, lab in (("scratch", "from scratch"), ("imagenet", "ImageNet init")):
         cells, lrs = [], []
         for g in GAMES:
@@ -929,7 +946,19 @@ def table_controls():
                 cells.append(pm(x["mean"], x["population_sd"]))
                 macro(f"Rn{g.capitalize()}{init.capitalize()}{'Rc' if mode == 'rc' else ''}", one(x["mean"]))
         L.append(lab + " & " + " & ".join(cells) + " \\\\")
+        L.append("\\quad reader $R^2$ & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{r2fmt(np.mean(rnr2[(g, init)]))}}}"
+                                                    for g in GAMES) + " \\\\")
         L.append("\\quad chosen lr & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{v}}}" for v in lrs) + " \\\\")
+    L.append("\\midrule")                          # reference: Gemma 4 E2B (LoRA) with the same planner settings
+    cells = ["\\multicolumn{2}{c}{--}"]
+    for g in ("lunar", "reacher", "bic"):
+        for mode in ("", "_rc"):
+            x = stat(g, "planner0_gemma", mode)
+            cells.append(pm(x[0], x[1]) if x else "--")
+    L.append("Gemma 4 E2B (Ours) & " + " & ".join(cells) + " \\\\")
+    ratio = stat("lunar", "planner0_gemma")[0] / rn["rows"]["lunar/imagenet"]["scores"]["std"]["success_percent"]["mean"]
+    assert 3.5 <= ratio < 4.5, ratio                  # text: Gemma lands "four times as often" as the ImageNet ResNet-18
+    L.append("\\quad reader $R^2$ & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{r2fmt(np.mean(gem[g]))}}}" for g in GAMES) + " \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
     ALL["controls/resnet18"] = rn["rows"]
     open(f"{TAB}/controls_resnet.tex", "w", newline="\n").write("\n".join(L) + "\n")

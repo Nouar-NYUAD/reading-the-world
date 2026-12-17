@@ -4,20 +4,20 @@
 & train & unseen \\
 \midrule
 planner, VLM reader (Qwen3-VL-2B) (Ours) & 404$\pm$71 & 445$\pm$73 \\
-planner, CNN reader (Ours) & 238$\pm$100 & 193$\pm$79 \\
+planner, CNN reader~\citep{ha2018worldmodels} (control) & 238$\pm$100 & 193$\pm$79 \\
 planner, simulator state (reference) & 562$\pm$81 &  \\
 planner, DINOv2 reader (Ours) & 450$\pm$135 & 462$\pm$129 \\
 DAgger student, DINOv2 reader (Ours) & 631$\pm$108 & 625$\pm$107 \\
 DAgger student, VLM reader (Qwen3-VL-2B) (Ours) & 572$\pm$61 & 580$\pm$52 \\
 DAgger student, Gemma reader (Ours) & 597$\pm$128 & 611$\pm$121 \\
-DAgger student, CNN reader (Ours) & 525$\pm$153 & 549$\pm$114 \\
+DAgger student, CNN reader~\citep{ha2018worldmodels} (control) & 525$\pm$153 & 549$\pm$114 \\
 actor in imagination, VLM reader (Ours) & 217$\pm$86 & 222$\pm$65 \\
-actor in imagination, CNN reader (Ours) & 269$\pm$33 & 389$\pm$141 \\
+actor in imagination, CNN reader~\citep{ha2018worldmodels} (control) & 269$\pm$33 & 389$\pm$141 \\
 actor in imagination, simulator state (reference) & 318$\pm$117 &  \\
 planner, VLM reader without recolouring (Ours) & 374$\pm$32 & 266$\pm$38 \\
-planner, CNN reader without recolouring (Ours) & 311$\pm$184 & $-$31$\pm$33 \\
+planner, CNN reader~\citep{ha2018worldmodels} without recolouring (control) & 311$\pm$184 & $-$31$\pm$33 \\
 planner, VLM reader with moved scenes (Ours) & 523$\pm$62 & 514$\pm$20 \\
-planner, CNN reader with moved scenes (Ours) & 309$\pm$193 & 336$\pm$80 \\
+planner, CNN reader~\citep{ha2018worldmodels} with moved scenes (control) & 309$\pm$193 & 336$\pm$80 \\
 World Models VAE + planner & 430$\pm$66 & $-$54$\pm$8 \\
 VAE with recolouring + planner & 294$\pm$107 & 329$\pm$80 \\
 DreamerV3 & 827$\pm$14 & $-$15$\pm$23 \\
